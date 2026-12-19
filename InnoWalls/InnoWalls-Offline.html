@@ -1,0 +1,4146 @@
+<!DOCTYPE html>
+<html lang="te" data-theme="navy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InnoWalls - AI Family Digital Trust (Plots, Themes, Files & Voice AI)</title>
+  <meta name="description" content="5-Wall Telugu + English Digital Safety app with live working plots, AI Theme & File Studio, bidirectional Voice AI, and Instant Chatbot.">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#10b981">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+/* InnoWalls 2.0 - Dynamic Multi-Theme Trust Design System
+ * Consistent 3-color trust semantics across every theme:
+ * Safe: Emerald Green | Danger: Crimson Red | Clean Surface + High Contrast Text
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap');
+
+:root,
+[data-theme="navy"] {
+  --bg-base: #0a1020;
+  --bg-header: rgba(10, 16, 32, 0.92);
+  --bg-surface: #121c33;
+  --bg-elevated: #1a2744;
+  --bg-input: #0b1326;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: #273654;
+  --accent: #10b981;
+  --accent-contrast: #04150f;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --color-safe: #10b981;
+  --color-safe-soft: rgba(16, 185, 129, 0.16);
+  --color-danger: #ef4444;
+  --color-danger-soft: rgba(239, 68, 68, 0.16);
+  --color-warning: #f59e0b;
+  --color-warning-soft: rgba(245, 158, 11, 0.16);
+  --chart-grid: rgba(148, 163, 184, 0.14);
+  --chart-label: #94a3b8;
+  --shadow-card: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+  --font-scale: 1;
+}
+
+/* Daylight Clean Theme (White background for elders & outdoor sunlight) */
+[data-theme="daylight"] {
+  --bg-base: #f1f5f9;
+  --bg-header: rgba(255, 255, 255, 0.95);
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-input: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-color: #cbd5e1;
+  --accent: #059669;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(5, 150, 105, 0.12);
+  --color-safe: #059669;
+  --color-safe-soft: rgba(5, 150, 105, 0.12);
+  --color-danger: #dc2626;
+  --color-danger-soft: rgba(220, 38, 38, 0.11);
+  --color-warning: #d97706;
+  --color-warning-soft: rgba(217, 119, 6, 0.12);
+  --chart-grid: rgba(71, 85, 105, 0.15);
+  --chart-label: #475569;
+  --shadow-card: 0 8px 24px -8px rgba(15, 23, 42, 0.12);
+}
+
+/* Royal Sapphire Theme */
+[data-theme="sapphire"] {
+  --bg-base: #071329;
+  --bg-header: rgba(7, 19, 41, 0.94);
+  --bg-surface: #0e2245;
+  --bg-elevated: #15305f;
+  --bg-input: #081833;
+  --text-primary: #eff6ff;
+  --text-secondary: #93c5fd;
+  --border-color: #1e427c;
+  --accent: #38bdf8;
+  --accent-contrast: #061426;
+  --accent-soft: rgba(56, 189, 248, 0.15);
+  --color-safe: #10b981;
+  --color-safe-soft: rgba(16, 185, 129, 0.16);
+  --color-danger: #f43f5e;
+  --color-danger-soft: rgba(244, 63, 94, 0.16);
+  --color-warning: #f59e0b;
+  --color-warning-soft: rgba(245, 158, 11, 0.16);
+  --chart-grid: rgba(147, 197, 253, 0.14);
+  --chart-label: #93c5fd;
+  --shadow-card: 0 12px 30px -10px rgba(2, 6, 23, 0.55);
+}
+
+/* Warm Heritage Theme */
+[data-theme="heritage"] {
+  --bg-base: #181310;
+  --bg-header: rgba(24, 19, 16, 0.94);
+  --bg-surface: #241c17;
+  --bg-elevated: #31261f;
+  --bg-input: #140f0c;
+  --text-primary: #fef7ee;
+  --text-secondary: #d6c3b2;
+  --border-color: #4a3a2f;
+  --accent: #f59e0b;
+  --accent-contrast: #1a120b;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+  --color-safe: #10b981;
+  --color-safe-soft: rgba(16, 185, 129, 0.16);
+  --color-danger: #ef4444;
+  --color-danger-soft: rgba(239, 68, 68, 0.16);
+  --color-warning: #fbbf24;
+  --color-warning-soft: rgba(251, 191, 36, 0.16);
+  --chart-grid: rgba(214, 195, 178, 0.14);
+  --chart-label: #d6c3b2;
+  --shadow-card: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* High Contrast Accessibility Theme */
+[data-theme="highcontrast"] {
+  --bg-base: #000000;
+  --bg-header: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-elevated: #171717;
+  --bg-input: #000000;
+  --text-primary: #ffffff;
+  --text-secondary: #e5e5e5;
+  --border-color: #ffffff;
+  --accent: #00ff9d;
+  --accent-contrast: #000000;
+  --accent-soft: rgba(0, 255, 157, 0.18);
+  --color-safe: #00ff9d;
+  --color-safe-soft: rgba(0, 255, 157, 0.16);
+  --color-danger: #ff4444;
+  --color-danger-soft: rgba(255, 68, 68, 0.22);
+  --color-warning: #ffdd00;
+  --color-warning-soft: rgba(255, 221, 0, 0.2);
+  --chart-grid: rgba(255, 255, 255, 0.22);
+  --chart-label: #ffffff;
+  --shadow-card: none;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+}
+
+body {
+  font-family: 'Noto Sans Telugu', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Semantic Theme Components */
+.iw-header {
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.iw-subnav {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.iw-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  border-radius: 1.25rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.18s ease;
+}
+
+.iw-card-elevated {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 0.9rem;
+}
+
+.iw-text {
+  color: var(--text-primary);
+}
+
+.iw-muted {
+  color: var(--text-secondary);
+}
+
+.iw-border {
+  border-color: var(--border-color);
+}
+
+.iw-input {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 0.85rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.iw-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.iw-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.72;
+}
+
+.iw-btn-primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 800;
+  border-radius: 0.85rem;
+  transition: transform 0.12s ease, filter 0.2s ease;
+}
+
+.iw-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.iw-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.iw-btn-ghost {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 0.85rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.iw-btn-ghost:hover {
+  border-color: var(--accent);
+}
+
+.iw-btn-safe {
+  background: var(--color-safe);
+  color: #ffffff;
+  font-weight: 800;
+  border-radius: 0.85rem;
+}
+
+.iw-btn-danger {
+  background: var(--color-danger);
+  color: #ffffff;
+  font-weight: 800;
+  border-radius: 0.85rem;
+}
+
+.iw-badge-safe {
+  background: var(--color-safe-soft);
+  color: var(--color-safe);
+  border: 1px solid var(--color-safe);
+}
+
+.iw-badge-danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+}
+
+.iw-badge-warning {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Navigation Pills */
+.nav-pill {
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.nav-pill:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+}
+
+.nav-pill.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 800;
+  box-shadow: 0 4px 14px var(--accent-soft);
+}
+
+.nav-pill.active i {
+  color: var(--accent-contrast) !important;
+}
+
+/* Mode Buttons */
+.mode-btn {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+}
+
+.mode-btn.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px var(--accent-soft);
+}
+
+/* Elder Mode Oversized Accessibility */
+body.mode-elder {
+  --font-scale: 1.12;
+}
+
+body.mode-elder .elder-oversized-btn {
+  min-height: 76px !important;
+  font-size: 1.25rem !important;
+  border-width: 3px !important;
+}
+
+body.mode-kid .iw-card {
+  border-radius: 1.5rem;
+}
+
+/* Emergency Strobe */
+@keyframes emergencyStrobe {
+  0%, 100% {
+    box-shadow: inset 0 0 80px rgba(239, 68, 68, 0.55);
+  }
+  50% {
+    box-shadow: inset 0 0 180px rgba(239, 68, 68, 0.95);
+  }
+}
+
+body.sos-active {
+  animation: emergencyStrobe 0.75s infinite;
+}
+
+@keyframes pulseDanger {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { box-shadow: 0 0 0 18px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+@keyframes pulseAccent {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+  70% { box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.pulse-danger-ring {
+  animation: pulseDanger 1.25s infinite;
+}
+
+.pulse-accent-ring {
+  animation: pulseAccent 2s infinite;
+}
+
+/* Trust Gauge */
+.trust-gauge {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+
+.trust-gauge svg {
+  transform: rotate(-90deg);
+}
+
+.trust-gauge circle {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.35s ease;
+}
+
+/* Charts */
+.chart-box {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+}
+
+.chart-box canvas {
+  width: 100%;
+  height: 220px;
+  display: block;
+}
+
+.chart-tooltip {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--accent);
+  box-shadow: var(--shadow-card);
+  border-radius: 0.65rem;
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.chart-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sound Wave Bars */
+.sound-wave-bar {
+  animation: soundBar 0.9s infinite ease-in-out;
+}
+@keyframes soundBar {
+  0%, 100% { height: 6px; }
+  50% { height: 26px; }
+}
+
+/* Floating Chatbot Drawer */
+.chat-fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 45;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 768px) {
+  .chat-fab {
+    bottom: 84px;
+    right: 16px;
+  }
+}
+
+.chat-drawer {
+  position: fixed;
+  bottom: 88px;
+  right: 20px;
+  z-index: 50;
+  width: min(410px, calc(100vw - 24px));
+  height: min(600px, calc(100vh - 120px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.4rem;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+}
+
+@media (max-width: 768px) {
+  .chat-drawer {
+    bottom: 12px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    height: min(82vh, 620px);
+  }
+}
+
+.chat-bubble-user {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-radius: 1rem 1rem 0.25rem 1rem;
+}
+
+.chat-bubble-ai {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem 1rem 1rem 0.25rem;
+}
+
+/* Bottom Mobile Navigation */
+.mobile-bottom-nav {
+  background: var(--bg-header);
+  border-top: 1px solid var(--border-color);
+  backdrop-filter: blur(14px);
+}
+
+/* Theme Swatch */
+.theme-swatch {
+  border: 2px solid var(--border-color);
+  border-radius: 0.9rem;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.theme-swatch.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.theme-swatch:hover {
+  transform: translateY(-2px);
+}
+
+/* Code Editor */
+.iw-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 0.85rem;
+}
+
+/* QR Scanner */
+#qr-reader {
+  width: 100% !important;
+  border: 2px solid var(--accent) !important;
+  background: var(--bg-input);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#qr-reader video {
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+</style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-0">
+
+  <!-- Toast Notification -->
+  <div id="iw-toast" class="hidden"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="iw-header sticky top-0 z-40 px-3 sm:px-5 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-lg" style="background:var(--accent);color:var(--accent-contrast)">
+          <i class="fa-solid fa-shield-halved text-lg"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-black tracking-tight iw-text truncate" data-i18n="app_title">ఇన్నో వాల్స్</h1>
+            <span class="hidden sm:inline text-[10px] px-2 py-0.5 rounded-full font-bold iw-badge-safe">AI 2.0</span>
+          </div>
+          <p class="text-[11px] iw-muted hidden md:block truncate" data-i18n="app_subtitle">10 నుండి 70 ఏళ్ల వరకు ప్రతి ఒక్కరికీ AI డిజిటల్ రక్షణ గోడ</p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Bilingual Switch -->
+        <div class="iw-card-elevated p-0.5 flex items-center gap-0.5">
+          <button id="lang-btn-te" onclick="setLanguage('te')" class="px-2.5 py-1 rounded-md text-xs font-extrabold iw-btn-primary">తెలుగు</button>
+          <button id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md text-xs font-semibold iw-muted">EN</button>
+        </div>
+
+        <!-- Quick Voice AI Mic -->
+        <button id="header-voice-btn" onclick="InnoMitraAI.toggleVoiceInput()" title="Voice AI Assistant (Speak Telugu or English)" class="iw-btn-ghost w-9 h-9 flex items-center justify-center text-sm" aria-label="Voice AI">
+          <i class="fa-solid fa-microphone"></i>
+        </button>
+
+        <!-- Quick AI Theme & Files -->
+        <button onclick="switchWall('studio')" title="AI Theme & File Studio" class="iw-btn-ghost w-9 h-9 hidden sm:flex items-center justify-center text-sm" aria-label="AI Theme & Files">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </button>
+
+        <!-- No Signal Mode -->
+        <button id="no-signal-toggle-btn" onclick="SosManager.toggleNoSignalMode()" title="No Signal Area / Offline Mode" class="iw-btn-ghost px-2.5 h-9 text-xs font-bold flex items-center gap-1.5">
+          <i class="fa-solid fa-tower-broadcast"></i>
+          <span class="hidden lg:inline" data-i18n="btn_no_signal">సిగ్నల్ లేదు</span>
+        </button>
+
+        <!-- One-Tap Reset -->
+        <button onclick="resetDemoForJudge()" title="Reset Demo for Next Judge" class="iw-btn-ghost w-9 h-9 flex items-center justify-center text-sm" aria-label="Reset Demo">
+          <i class="fa-solid fa-rotate-left"></i>
+        </button>
+
+        <!-- Pitch Guide -->
+        <button onclick="openPitchGuideModal()" title="Judge Pitch Guide" class="iw-btn-ghost w-9 h-9 hidden sm:flex items-center justify-center text-sm" aria-label="Pitch Guide">
+          <i class="fa-solid fa-lightbulb"></i>
+        </button>
+
+        <!-- Download / Install App -->
+        <button onclick="openDownloadModal()" title="Download or Install InnoWalls App" class="iw-btn-primary px-2.5 h-9 text-xs font-extrabold flex items-center gap-1.5" aria-label="Download App">
+          <i class="fa-solid fa-download"></i>
+          <span class="hidden sm:inline">App</span>
+        </button>
+
+        <!-- Profile Switcher -->
+        <button onclick="openLoginModal()" class="iw-btn-ghost pl-2 pr-2.5 h-9 flex items-center gap-1.5 text-xs">
+          <span id="current-user-avatar" class="text-base">👨</span>
+          <span id="current-user-name" class="font-bold hidden lg:inline max-w-[92px] truncate">Ravi</span>
+          <span id="current-user-role" class="hidden"></span>
+          <i class="fa-solid fa-chevron-down text-[10px] iw-muted"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= AGE MODE BAR ================= -->
+  <section class="iw-subnav py-2 px-3 sm:px-5">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs iw-muted">
+        <i class="fa-solid fa-users-gear" style="color:var(--accent)"></i>
+        <span>Age Mode (10–70):</span>
+      </div>
+      <div class="grid grid-cols-4 gap-1.5 w-full sm:w-auto">
+        <button onclick="switchAgeMode('kid')" data-mode="kid" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1"><span>👦</span><span data-i18n="mode_kid">పిల్లలు</span></button>
+        <button onclick="switchAgeMode('youth')" data-mode="youth" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1"><span>👩</span><span data-i18n="mode_youth">యువత</span></button>
+        <button onclick="switchAgeMode('parent')" data-mode="parent" class="mode-btn active px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1"><span>👨</span><span data-i18n="mode_parent">పెద్దలు</span></button>
+        <button onclick="switchAgeMode('elder')" data-mode="elder" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1"><span>👴</span><span data-i18n="mode_elder">వృద్ధులు</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DYNAMIC MODE & OFFLINE BANNERS ================= -->
+  <div class="max-w-7xl mx-auto w-full px-3 sm:px-5 space-y-3 mt-3">
+    <!-- Elder Mode -->
+    <div id="elder-sos-oversized-card" class="hidden iw-card p-5 border-2" style="border-color:var(--color-danger)">
+      <div class="text-center mb-3 font-black text-lg" style="color:var(--color-danger)">
+        <i class="fa-solid fa-person-cane mr-1.5"></i> వృద్ధుల రక్షణ మోడ్ (ELDER MODE)
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <button onclick="SosManager.triggerEmergency()" class="elder-oversized-btn iw-btn-danger py-4 px-5 flex items-center justify-center gap-3 pulse-danger-ring">
+          <i class="fa-solid fa-bell text-2xl"></i> <span>అత్యవసర SOS సైరన్</span>
+        </button>
+        <button onclick="speakMessage('నమస్కారం తాతగారు. ఎవరికీ బ్యాంక్ OTP లేదా పాస్‌వర్డ్ చెప్పకండి. ఏదైనా అనుమానం ఉంటే ఇన్నోమిత్ర AI ని అడగండి.', 'Hello Elder. Never share OTP or passwords. Ask InnoMitra AI anytime.')" class="elder-oversized-btn iw-btn-safe py-4 px-5 flex items-center justify-center gap-3">
+          <i class="fa-solid fa-volume-high text-2xl"></i> <span>వాయిస్ సలహా వినండి</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Kid Banner -->
+    <div id="kid-mode-banner" class="hidden iw-card p-4 flex flex-col sm:flex-row items-center justify-between gap-3" style="border-color:var(--accent)">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl">🎮</span>
+        <div>
+          <div class="font-extrabold text-sm iw-text">పిల్లల గేమింగ్ & వెబ్ షీల్డ్ (KID SHIELD)</div>
+          <div class="text-xs iw-muted">ఫేక్ ఫ్రీ-ఫైర్ డైమండ్స్ లింక్స్ & ప్రమాదకర APKలు ఆటోమేటిక్‌గా బ్లాక్ చేయబడతాయి.</div>
+        </div>
+      </div>
+      <button onclick="switchWall('wall1')" class="iw-btn-primary px-4 py-2 text-xs">Firewall చూడండి</button>
+    </div>
+
+    <!-- Youth Banner -->
+    <div id="youth-mode-banner" class="hidden iw-card p-4 flex flex-col sm:flex-row items-center justify-between gap-3" style="border-color:var(--color-warning)">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl">🛡️</span>
+        <div>
+          <div class="font-extrabold text-sm iw-text">యువత యాంటీ-బ్లాక్‌మెయిల్ & మార్ఫింగ్ రక్షణ</div>
+          <div class="text-xs iw-muted">ఫేక్ జాబ్ ఆఫర్లు లేదా ఫోటో మార్ఫింగ్ బెదిరింపులకు భయపడకండి — 1930 సహాయం సిద్ధం.</div>
+        </div>
+      </div>
+      <a href="tel:1930" class="iw-btn-danger px-4 py-2 text-xs"><i class="fa-solid fa-phone mr-1"></i> డయల్ 1930</a>
+    </div>
+
+    <!-- No Signal Banner -->
+    <div id="no-signal-panel" class="hidden iw-card p-4 flex flex-col sm:flex-row items-center justify-between gap-3 iw-badge-warning">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        <div>
+          <div class="font-extrabold text-sm">సిగ్నల్ లేని ప్రాంతం (OFFLINE SOS RELAY ACTIVE)</div>
+          <div class="text-xs opacity-90">ఇంటర్నెట్ లేకపోయినా SMS 112 & ఆఫ్‌లైన్ మోర్స్ వైబ్రేషన్ సిద్ధంగా ఉన్నాయి.</div>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <a href="sms:112?body=SOS%20Emergency%20from%20InnoWalls" class="iw-btn-primary px-3 py-2 text-xs">112 SMS</a>
+        <a href="tel:112" class="iw-btn-danger px-3 py-2 text-xs">112 Call</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DESKTOP TAB NAV ================= -->
+  <nav class="hidden md:block max-w-7xl mx-auto w-full px-5 mt-4">
+    <div class="iw-card p-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar">
+      <button onclick="switchWall('wall4')" data-wall="wall4" class="nav-pill active flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-qrcode"></i> <span data-i18n="wall_trust">వాల్ 4: నమ్మక స్కోర్</span>
+      </button>
+      <button onclick="switchWall('wall1')" data-wall="wall1" class="nav-pill flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-fire"></i> <span data-i18n="wall_firewall">వాల్ 1: ఫైర్‌వాల్</span>
+      </button>
+      <button onclick="switchWall('wall2')" data-wall="wall2" class="nav-pill flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-bell"></i> <span data-i18n="wall_safety">వాల్ 2: భద్రత & SOS</span>
+      </button>
+      <button onclick="switchWall('wall3')" data-wall="wall3" class="nav-pill flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-building-columns"></i> <span data-i18n="wall_fintech">వాల్ 3: బ్యాంక్ రక్షణ</span>
+      </button>
+      <button onclick="switchWall('wall5')" data-wall="wall5" class="nav-pill flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-key"></i> <span data-i18n="wall_privacy">వాల్ 5: గోప్యత</span>
+      </button>
+      <button onclick="switchWall('family')" data-wall="family" class="nav-pill flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-chart-pie"></i> <span data-i18n="nav_family">కుటుంబం & ప్లాట్స్</span>
+      </button>
+      <button onclick="switchWall('studio')" data-wall="studio" class="nav-pill flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="nav_studio">AI థీమ్ & ఫైల్స్</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="max-w-7xl mx-auto w-full px-3 sm:px-5 py-5 flex-1">
+
+    <!-- ============ WALL 4: TRUST SCORE & SCANNER ============ -->
+    <section id="section-wall4" class="wall-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Input + Props -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="iw-card p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="text-lg sm:text-xl font-black iw-text flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved" style="color:var(--color-safe)"></i>
+                <span>Real-Time Trust Score & QR Scanner</span>
+              </h2>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold iw-badge-safe">Regex + Voice</span>
+            </div>
+            <p class="text-xs iw-muted mb-3">ఏదైనా అనుమానాస్పద లింక్, SMS, UPI QR లేదా ఫోన్ నంబర్ పేస్ట్ చేయండి లేదా కెమెరాతో స్కాన్ చేయండి.</p>
+
+            <div id="qr-reader" class="hidden mb-4"></div>
+
+            <textarea id="trust-input" rows="3" class="iw-input w-full p-3 text-sm resize-none mb-3" data-i18n-ph="input_trust_placeholder" placeholder="ఏదైనా లింక్, వెబ్‌సైట్, ఫోన్ నంబర్ లేదా SMS ఇక్కడ పేస్ట్ చేయండి..."></textarea>
+
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="runTrustAnalysis()" class="iw-btn-primary flex-1 py-3 px-4 text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span data-i18n="btn_analyze">వెరిఫై చేయండి</span>
+              </button>
+              <button id="start-qr-btn" class="iw-btn-ghost py-3 px-4 text-sm font-bold flex items-center gap-2">
+                <i class="fa-solid fa-camera" style="color:var(--accent)"></i>
+                <span data-i18n="btn_scan_qr">కెమెరా QR స్కాన్</span>
+              </button>
+              <button id="stop-qr-btn" class="hidden iw-btn-danger py-3 px-4 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-stop"></i>
+                <span data-i18n="btn_stop_scan">కెమెరా ఆపండి</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Demo Prop Cards -->
+          <div class="iw-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold iw-text" data-i18n="props_title">హ్యాకథాన్ జడ్జ్ టెస్ట్ కార్డ్స్:</h3>
+              <a href="qr-props.html" target="_blank" class="text-xs font-bold underline" style="color:var(--accent)">Printable QR Cards ↗</a>
+            </div>
+            <div class="space-y-2.5">
+              <button id="prop-1-btn" class="w-full text-left p-3 iw-card-elevated flex items-center justify-between gap-2 hover:border-red-500">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold" style="color:var(--color-danger)">1. Fake Free-Fire Diamonds Link (Kids Scam)</div>
+                  <div class="text-[11px] iw-muted font-mono truncate">http://free-fire-free-diamonds.top/claim</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold iw-badge-danger shrink-0">Scam Test</span>
+              </button>
+              <button id="prop-2-btn" class="w-full text-left p-3 iw-card-elevated flex items-center justify-between gap-2 hover:border-red-500">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold" style="color:var(--color-danger)">2. Fake SBI KYC SMS (Elders Scam)</div>
+                  <div class="text-[11px] iw-muted font-mono truncate">"Your SBI account is blocked... http://sbi-kyc-update.xyz/verify"</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold iw-badge-danger shrink-0">Scam Test</span>
+              </button>
+              <button id="prop-3-btn" class="w-full text-left p-3 iw-card-elevated flex items-center justify-between gap-2 hover:border-emerald-500">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold" style="color:var(--color-safe)">3. Safe Local Kirana UPI QR (Benchmark)</div>
+                  <div class="text-[11px] iw-muted font-mono truncate">upi://pay?pa=raghavakirana@icici&pn=Raghava%20Kirana</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold iw-badge-safe shrink-0">Safe Test</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gauge + Risk Factor Plot -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="iw-card p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-3 pb-2.5 border-b iw-border">
+              <h3 class="text-sm font-extrabold iw-text" data-i18n="trust_score_label">నమ్మక స్కోర్ విశ్లేషణ</h3>
+              <button onclick="speakMessage(document.getElementById('trust-verdict-title').textContent, document.getElementById('trust-verdict-title').textContent)" class="iw-btn-ghost px-2.5 py-1 text-[11px] font-bold">
+                <i class="fa-solid fa-volume-high mr-1" style="color:var(--accent)"></i> Voice
+              </button>
+            </div>
+
+            <div class="flex flex-col items-center my-2">
+              <div class="trust-gauge">
+                <svg width="150" height="150">
+                  <circle cx="75" cy="75" r="56" stroke="var(--chart-grid)" />
+                  <circle id="trust-gauge-circle" cx="75" cy="75" r="56" stroke="var(--color-safe)" stroke-dasharray="351.86" stroke-dashoffset="10" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="trust-gauge-score" class="text-4xl font-black" style="color:var(--color-safe)">98</span>
+                  <span class="text-[10px] iw-muted font-bold uppercase tracking-wider">/ 100</span>
+                </div>
+              </div>
+              <div id="trust-verdict-title" class="text-lg font-black mt-2 text-center" style="color:var(--color-safe)">సురక్షితం (SAFE)</div>
+            </div>
+
+            <div class="iw-card-elevated p-3 mt-3">
+              <ul id="trust-reasons-list" class="space-y-1.5">
+                <li class="flex items-start gap-2 text-xs iw-text">
+                  <i class="fa-solid fa-circle-check mt-0.5" style="color:var(--color-safe)"></i>
+                  <span>ధృవీకరించబడిన వ్యాపారి UPI ID. ఇది సురక్షితం.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Live Risk Factor Plot -->
+            <div class="mt-4">
+              <div class="text-xs font-extrabold iw-muted uppercase tracking-wider mb-1.5">Live Risk Factor Plot (Hover bars)</div>
+              <div class="chart-box">
+                <canvas id="chart-trust-factors"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WALL 1: FIREWALL & LIVE STREAMING PLOT ============ -->
+    <section id="section-wall1" class="wall-section hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 iw-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-black iw-text" data-i18n="firewall_title">లైవ్ ఫైర్‌వాల్ రక్షణ స్థితి</h2>
+              <p class="text-xs iw-muted" data-i18n="firewall_subtitle">ఫోన్‌లోకి వచ్చే హానికరమైన డేటాను ఆటోమేటిక్‌గా అడ్డుకుంటుంది</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold iw-badge-safe">Active 24/7</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <label class="p-3 iw-card-elevated flex items-center justify-between gap-3 cursor-pointer">
+              <div><div class="text-xs font-extrabold iw-text">Kids Gaming Scam Shield</div><div class="text-[11px] iw-muted">Blocks fake diamonds, UC & mod APKs</div></div>
+              <input type="checkbox" checked class="w-5 h-5 accent-emerald-500">
+            </label>
+            <label class="p-3 iw-card-elevated flex items-center justify-between gap-3 cursor-pointer">
+              <div><div class="text-xs font-extrabold iw-text">Unsafe APK Guard</div><div class="text-[11px] iw-muted">Stops sideloaded OTP-stealing APKs</div></div>
+              <input type="checkbox" checked class="w-5 h-5 accent-emerald-500">
+            </label>
+            <label class="p-3 iw-card-elevated flex items-center justify-between gap-3 cursor-pointer">
+              <div><div class="text-xs font-extrabold iw-text">Adult & Phishing Site Filter</div><div class="text-[11px] iw-muted">Safe browsing for kids & students</div></div>
+              <input type="checkbox" checked class="w-5 h-5 accent-emerald-500">
+            </label>
+          </div>
+
+          <div class="pt-3 border-t iw-border">
+            <label class="text-xs font-extrabold iw-muted block mb-1.5">Test Any App / Domain</label>
+            <div class="flex gap-2">
+              <input id="firewall-test-input" type="text" class="iw-input flex-1 px-3 py-2.5 text-sm" data-i18n-ph="firewall_test_placeholder" placeholder="e.g., hack-diamonds.apk">
+              <button onclick="FirewallManager.testDomain(document.getElementById('firewall-test-input').value)" class="iw-btn-primary px-4 text-xs" data-i18n="firewall_test_btn">Test</button>
+            </div>
+            <div id="firewall-result" class="mt-3"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5">
+          <div class="iw-card p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-sm font-extrabold iw-text">Live Network Traffic Plot</h3>
+                <p class="text-[11px] iw-muted">Streaming allowed vs blocked packets (updates every 2.4s)</p>
+              </div>
+              <div class="text-right">
+                <div id="threats-blocked-counter" class="text-2xl font-black" style="color:var(--color-danger)">47</div>
+                <div class="text-[10px] iw-muted font-bold uppercase">Blocked</div>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="chart-firewall-live"></canvas>
+            </div>
+          </div>
+
+          <div class="iw-card p-5">
+            <h4 class="text-xs font-extrabold iw-muted uppercase tracking-wider mb-2.5">Recent Firewall Events</h4>
+            <div id="firewall-log-list" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WALL 2: PERSONAL SAFETY, SOS & PLOT ============ -->
+    <section id="section-wall2" class="wall-section hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="iw-card p-6 text-center" style="border-color:var(--color-danger)">
+            <h2 class="text-xl font-black iw-text mb-1" data-i18n="safety_title">వ్యక్తిగత రక్షణ & అత్యవసర సహాయం</h2>
+            <p class="text-xs iw-muted mb-5">Dual-tone offline siren + live WhatsApp GPS coordinates + 112 SMS fallback</p>
+            <button onclick="SosManager.triggerEmergency()" class="w-44 h-44 mx-auto rounded-full iw-btn-danger pulse-danger-ring flex flex-col items-center justify-center gap-2 border-4 border-white/40 shadow-2xl">
+              <i class="fa-solid fa-bell text-4xl"></i>
+              <span class="text-lg font-black" data-i18n="btn_sos">SOS</span>
+              <span class="text-[10px] opacity-90">Siren + Live GPS</span>
+            </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+              <a href="#" onclick="window.open(SosManager.getWhatsAppLink(), '_blank'); return false;" class="iw-btn-safe py-3 px-4 text-xs flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Share Live Location
+              </a>
+              <a href="tel:112" class="iw-btn-ghost py-3 px-4 text-xs font-bold flex items-center justify-center gap-2">
+                <i class="fa-solid fa-phone" style="color:var(--color-danger)"></i> Call Police 112
+              </a>
+            </div>
+          </div>
+
+          <div class="iw-card p-5">
+            <h3 class="text-sm font-extrabold iw-text mb-1">Safety Readiness & Signal Plot</h3>
+            <p class="text-[11px] iw-muted mb-2">Updates dynamically with GPS lock & No-Signal Offline queue</p>
+            <div class="chart-box">
+              <canvas id="chart-safety-readiness"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-5">
+          <div class="iw-card p-5 sm:p-6">
+            <h3 class="text-base font-extrabold iw-text mb-1" data-i18n="btn_fake_call">నకిలీ కాల్ ఎస్కేప్ (Fake Call)</h3>
+            <p class="text-xs iw-muted mb-3">Escape uncomfortable situations with a realistic ringtone & Telugu caller dialogue.</p>
+            <select id="fake-call-caller-select" class="iw-input w-full px-3 py-2.5 text-xs mb-3">
+              <option value="Mother (అమ్మ)">Mother (అమ్మ)</option>
+              <option value="Police Inspector (ఇన్‌స్పెక్టర్ రాజేష్)">Police Inspector (ఇన్‌స్పెక్టర్ రాజేష్)</option>
+              <option value="Father (నాన్నగారు)">Father (నాన్నగారు)</option>
+              <option value="Office Boss (ఆఫీస్ బాస్)">Office Boss (ఆఫీస్ బాస్)</option>
+            </select>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="FakeCallSimulator.schedule(document.getElementById('fake-call-caller-select').value, 5)" class="iw-btn-primary py-2.5 text-xs">Ring in 5s</button>
+              <button onclick="FakeCallSimulator.schedule(document.getElementById('fake-call-caller-select').value, 10)" class="iw-btn-ghost py-2.5 text-xs font-bold">Ring in 10s</button>
+            </div>
+            <div id="fake-call-status" class="hidden mt-3 p-2.5 rounded-xl iw-badge-safe text-xs text-center font-bold"></div>
+          </div>
+
+          <div class="iw-card p-5 sm:p-6 space-y-3">
+            <h3 class="text-sm font-extrabold iw-text"><i class="fa-solid fa-shield-cat mr-1.5" style="color:var(--accent)"></i> Anti-Morphing & Cyber Helpline</h3>
+            <p class="text-xs iw-muted">Never pay blackmailers. Save evidence and report immediately.</p>
+            <a href="tel:1930" class="iw-btn-danger w-full py-3 text-xs flex items-center justify-center gap-2">
+              <i class="fa-solid fa-phone"></i> <span data-i18n="safety_helpline">Dial 1930 Cyber Crime</span>
+            </a>
+            <a href="https://cybercrime.gov.in" target="_blank" class="iw-btn-ghost w-full py-2.5 text-xs font-bold flex items-center justify-center gap-2">
+              <i class="fa-solid fa-globe"></i> cybercrime.gov.in
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WALL 3: FINTECH & BANK SHIELD ============ -->
+    <section id="section-wall3" class="wall-section hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="iw-card p-5 sm:p-6 space-y-4">
+            <div>
+              <h2 class="text-lg font-black iw-text" data-i18n="fintech_title">బ్యాంక్, లోన్ & UPI మోసాల నివారణ</h2>
+              <p class="text-xs iw-muted" data-i18n="fintech_desc">Detect fake KYC SMS, 7-day extortion loan apps, and UPI traps</p>
+            </div>
+
+            <div>
+              <label class="text-xs font-bold iw-muted block mb-1">Bank SMS Sender / Mobile Number</label>
+              <div class="flex gap-2">
+                <input id="fintech-sender-input" type="text" class="iw-input flex-1 px-3 py-2.5 text-sm" placeholder="e.g., 9876543210 or VK-SBIINB">
+                <button onclick="FintechManager.testBankSender(document.getElementById('fintech-sender-input').value)" class="iw-btn-primary px-4 text-xs">Check</button>
+              </div>
+              <div class="flex flex-wrap gap-2 mt-2">
+                <button onclick="document.getElementById('fintech-sender-input').value='9876543210';FintechManager.testBankSender('9876543210')" class="iw-btn-ghost px-2.5 py-1 text-[11px] font-bold">Test Fake SIM</button>
+                <button onclick="document.getElementById('fintech-sender-input').value='VK-SBIINB';FintechManager.testBankSender('VK-SBIINB')" class="iw-btn-ghost px-2.5 py-1 text-[11px] font-bold">Test TRAI Header</button>
+              </div>
+              <div id="fintech-result" class="mt-3"></div>
+            </div>
+
+            <div class="pt-3 border-t iw-border">
+              <label class="text-xs font-bold iw-muted block mb-1">Instant Loan App Verifier</label>
+              <div class="flex gap-2">
+                <input id="fintech-loan-input" type="text" class="iw-input flex-1 px-3 py-2.5 text-sm" placeholder="e.g., 7 Days Speed Cash or Cred">
+                <button onclick="FintechManager.verifyLoanApp(document.getElementById('fintech-loan-input').value)" class="iw-btn-danger px-4 text-xs">Verify</button>
+              </div>
+              <div class="flex flex-wrap gap-2 mt-2">
+                <button onclick="document.getElementById('fintech-loan-input').value='7 Days Speed Cash';FintechManager.verifyLoanApp('7 Days Speed Cash')" class="iw-btn-ghost px-2.5 py-1 text-[11px] font-bold">Test Scam Loan</button>
+                <button onclick="document.getElementById('fintech-loan-input').value='Cred';FintechManager.verifyLoanApp('Cred')" class="iw-btn-ghost px-2.5 py-1 text-[11px] font-bold">Test Cred (RBI)</button>
+              </div>
+              <div id="fintech-loan-result" class="mt-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5">
+          <div class="iw-card p-5 sm:p-6">
+            <h3 class="text-sm font-extrabold iw-text mb-1">Fintech Fraud Verification Plot</h3>
+            <p class="text-[11px] iw-muted mb-2">Updates live each time you test a bank sender or loan app</p>
+            <div class="chart-box">
+              <canvas id="chart-fintech-risk"></canvas>
+            </div>
+          </div>
+          <div class="iw-card p-5 iw-badge-warning">
+            <div class="font-extrabold text-sm mb-1"><i class="fa-solid fa-shield-halved mr-1"></i> Golden UPI Rule</div>
+            <p class="text-xs">డబ్బులు స్వీకరించడానికి ఎప్పుడూ UPI PIN అవసరం లేదు! You NEVER enter your UPI PIN to receive money.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WALL 5: PRIVACY & PASSWORD ENTROPY PLOT ============ -->
+    <section id="section-wall5" class="wall-section hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="iw-card p-5 sm:p-6">
+            <h2 class="text-lg font-black iw-text mb-1" data-i18n="privacy_title">గోప్యత & పాస్‌వర్డ్ రక్షణ</h2>
+            <p class="text-xs iw-muted mb-4" data-i18n="privacy_desc">Password entropy analyzer and photo EXIF geotag sanitizer</p>
+
+            <label class="text-xs font-bold iw-muted block mb-1">Test Password Strength (Real-time Entropy Bits)</label>
+            <input id="password-input" type="text" oninput="PrivacyManager.checkPassword(this.value)" class="iw-input w-full px-3 py-2.5 text-sm" placeholder="Type e.g. Shiva@123 or VjW#9mQ!2xLp">
+
+            <div class="w-full h-2.5 rounded-full mt-3 overflow-hidden" style="background:var(--chart-grid)">
+              <div id="pw-strength-bar" class="h-full rounded-full w-0 transition-all duration-300"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs mt-2">
+              <span id="pw-strength-label" class="font-extrabold"></span>
+              <span id="pw-strength-tip" class="font-bold text-[11px]" style="color:var(--color-danger)"></span>
+            </div>
+
+            <div class="mt-5 pt-4 border-t iw-border flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-extrabold iw-text">Need to clean a photo's GPS metadata?</div>
+                <div class="text-[11px] iw-muted">Use the AI File Studio for real canvas EXIF stripping & download.</div>
+              </div>
+              <button onclick="switchWall('studio')" class="iw-btn-primary px-3 py-2 text-xs shrink-0">Open AI Files</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="iw-card p-5 sm:p-6">
+            <h3 class="text-sm font-extrabold iw-text mb-1">Password Entropy Benchmark Plot</h3>
+            <p class="text-[11px] iw-muted mb-2">Live comparison of your password vs industry security baselines</p>
+            <div class="chart-box">
+              <canvas id="chart-password-entropy"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAMILY DASHBOARD: 3 WORKING PLOTS ============ -->
+    <section id="section-family" class="wall-section hidden space-y-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="iw-card p-4">
+          <div class="text-[11px] iw-muted font-bold">Family Score</div>
+          <div class="text-2xl font-black mt-0.5" style="color:var(--color-safe)">96<span class="text-sm iw-muted">/100</span></div>
+        </div>
+        <div class="iw-card p-4">
+          <div class="text-[11px] iw-muted font-bold">Threats Blocked</div>
+          <div id="family-threats-counter" class="text-2xl font-black mt-0.5" style="color:var(--color-danger)">47</div>
+        </div>
+        <div class="iw-card p-4">
+          <div class="text-[11px] iw-muted font-bold">Trust Scans</div>
+          <div id="family-scans-counter" class="text-2xl font-black mt-0.5" style="color:var(--accent)">128</div>
+        </div>
+        <div class="iw-card p-4">
+          <div class="text-[11px] iw-muted font-bold">Active Members</div>
+          <div class="text-2xl font-black mt-0.5 iw-text">4 <span class="text-xs font-bold" style="color:var(--color-safe)">All Safe</span></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 iw-card p-5">
+          <h3 class="text-sm font-extrabold iw-text mb-1">Weekly Cyber Threat Trends Plot</h3>
+          <p class="text-[11px] iw-muted mb-2">Updates immediately as you scan links or block threats</p>
+          <div class="chart-box">
+            <canvas id="chart-family-weekly"></canvas>
+          </div>
+        </div>
+        <div class="lg:col-span-5 iw-card p-5">
+          <h3 class="text-sm font-extrabold iw-text mb-1">Threat Category Donut Plot</h3>
+          <p class="text-[11px] iw-muted mb-2">Hover slices for exact percentages</p>
+          <div class="chart-box">
+            <canvas id="chart-family-donut"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 iw-card p-5">
+          <h3 class="text-sm font-extrabold iw-text mb-1">Household Member Safety Score Plot</h3>
+          <p class="text-[11px] iw-muted mb-2">Ages 11 to 68 in one dashboard</p>
+          <div class="chart-box">
+            <canvas id="chart-family-members"></canvas>
+          </div>
+        </div>
+        <div class="lg:col-span-6 grid grid-cols-2 gap-3">
+          <button onclick="switchUser('arjun')" class="iw-card p-4 text-left hover:border-emerald-500">
+            <div class="flex justify-between items-center mb-2"><span class="text-2xl">👦</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full iw-badge-safe">92%</span></div>
+            <div class="text-sm font-extrabold iw-text">Arjun (11)</div>
+            <div class="text-[11px] iw-muted">Kid Mode · Gaming Shield</div>
+          </button>
+          <button onclick="switchUser('sneha')" class="iw-card p-4 text-left hover:border-emerald-500">
+            <div class="flex justify-between items-center mb-2"><span class="text-2xl">👩</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full iw-badge-safe">98%</span></div>
+            <div class="text-sm font-extrabold iw-text">Sneha (19)</div>
+            <div class="text-[11px] iw-muted">Youth Mode · Anti-Morphing</div>
+          </button>
+          <button onclick="switchUser('ravi')" class="iw-card p-4 text-left hover:border-emerald-500">
+            <div class="flex justify-between items-center mb-2"><span class="text-2xl">👨</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full iw-badge-safe">99%</span></div>
+            <div class="text-sm font-extrabold iw-text">Ravi (42)</div>
+            <div class="text-[11px] iw-muted">Parent Admin · Full Shield</div>
+          </button>
+          <button onclick="switchUser('venkat')" class="iw-card p-4 text-left hover:border-emerald-500">
+            <div class="flex justify-between items-center mb-2"><span class="text-2xl">👴</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full iw-badge-safe">94%</span></div>
+            <div class="text-sm font-extrabold iw-text">Venkat Rao (68)</div>
+            <div class="text-[11px] iw-muted">Elder Mode · Voice Alerts</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AI THEME & FILE STUDIO ============ -->
+    <section id="section-studio" class="wall-section hidden space-y-5">
+      <div class="iw-card p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-xl font-black iw-text flex items-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles" style="color:var(--accent)"></i>
+              <span data-i18n="studio_title">AI థీమ్ & ఫైల్ స్టూడియో</span>
+            </h2>
+            <p class="text-xs iw-muted" data-i18n="studio_subtitle">Switch themes with AI, sanitize uploaded photos/text files, and export live config/CSS/reports</p>
+          </div>
+          <button onclick="InnoMitraAI.toggleVoiceInput()" class="iw-btn-primary px-4 py-2 text-xs flex items-center gap-2 shrink-0">
+            <i class="fa-solid fa-microphone"></i> Speak Theme / File Command
+          </button>
+        </div>
+
+        <!-- Theme Preset Swatches -->
+        <div id="theme-swatches" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-4"></div>
+
+        <!-- Natural Language AI Theme Designer -->
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="ai-theme-prompt" type="text" class="iw-input flex-1 px-3 py-2.5 text-sm" placeholder="Ask AI: 'daylight bright big text for grandfather', 'purple cyber #c084fc', 'calm teal'...">
+          <button onclick="ThemeStudio.generateFromPrompt(document.getElementById('ai-theme-prompt').value)" class="iw-btn-primary px-5 py-2.5 text-xs shrink-0">
+            <i class="fa-solid fa-palette mr-1"></i> Generate Theme with AI
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Real File Scanner & Sanitizer -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="iw-card p-5 sm:p-6">
+            <h3 class="text-sm font-extrabold iw-text mb-1"><i class="fa-solid fa-file-shield mr-1.5" style="color:var(--color-safe)"></i> AI File Scanner & Safe Cleaner</h3>
+            <p class="text-[11px] iw-muted mb-3">Upload any <strong>photo</strong> (real EXIF GPS strip) or <strong>.txt / .csv / .json / .html / .log</strong> file (auto-redacts scam URLs, phones & secrets).</p>
+            <input id="ai-file-upload" type="file" accept="image/*,.txt,.csv,.json,.html,.log,.md,.css,.js" class="hidden">
+            <button onclick="AiFileStudio.triggerFileUpload()" class="w-full py-6 border-2 border-dashed rounded-xl iw-border hover:border-emerald-500 transition flex flex-col items-center gap-1.5">
+              <i class="fa-solid fa-cloud-arrow-up text-3xl" style="color:var(--accent)"></i>
+              <span class="text-xs font-extrabold iw-text">Choose Photo or Text File</span>
+              <span class="text-[10px] iw-muted">100% private in-browser AI inspection</span>
+            </button>
+            <div id="ai-file-scan-output" class="mt-3"></div>
+            <a id="ai-file-download-clean" href="#" download class="hidden iw-btn-safe w-full py-2.5 mt-3 text-xs flex items-center justify-center gap-2">
+              <i class="fa-solid fa-download"></i> Download AI-Cleaned File
+            </a>
+          </div>
+
+          <div class="iw-card p-5">
+            <h3 class="text-sm font-extrabold iw-text mb-1">File Inspection Breakdown Plot</h3>
+            <p class="text-[11px] iw-muted mb-2">Counts clean lines, risky links, phone traps, secrets & EXIF metadata</p>
+            <div class="chart-box">
+              <canvas id="chart-file-scan"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Live File Editor & Exporter -->
+        <div class="lg:col-span-7 iw-card p-5 sm:p-6 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-extrabold iw-text"><i class="fa-solid fa-code mr-1.5" style="color:var(--accent)"></i> AI Live File Editor & Exporter</h3>
+              <p class="text-[11px] iw-muted">Editing: <strong id="ai-editor-filename">innowalls-config.json</strong></p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="AiFileStudio.loadTemplate('config')" class="iw-btn-ghost px-2.5 py-1 text-[11px] font-bold">Config JSON</button>
+              <button onclick="AiFileStudio.loadTemplate('css')" class="iw-btn-ghost px-2.5 py-1 text-[11px] font-bold">Theme CSS</button>
+              <button onclick="AiFileStudio.loadTemplate('report')" class="iw-btn-ghost px-2.5 py-1 text-[11px] font-bold">Report HTML</button>
+            </div>
+          </div>
+
+          <div class="flex gap-2 mb-3">
+            <input id="ai-file-prompt" type="text" class="iw-input flex-1 px-3 py-2 text-xs" placeholder="Ask AI to edit file: 'block evilgambling.xyz', 'switch theme to daylight', 'generate report'...">
+            <button onclick="AiFileStudio.modifyEditorWithAI(document.getElementById('ai-file-prompt').value)" class="iw-btn-primary px-3.5 py-2 text-xs shrink-0">AI Edit</button>
+          </div>
+
+          <textarea id="ai-file-editor" rows="13" class="iw-code w-full p-3 flex-1 min-h-[260px] focus:outline-none"></textarea>
+
+          <div class="flex flex-wrap gap-2.5 mt-3">
+            <button onclick="AiFileStudio.applyEditorLive()" class="iw-btn-primary flex-1 py-2.5 text-xs flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-bolt"></i> Apply Live to App
+            </button>
+            <button onclick="AiFileStudio.downloadEditorFile()" class="iw-btn-ghost flex-1 py-2.5 text-xs font-bold flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-download"></i> Download File
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="iw-subnav py-4 px-5 text-center text-xs iw-muted mt-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span><strong class="iw-text">InnoWalls</strong> — Designed to protect over 1 crore smartphone-using households across Andhra Pradesh.</span>
+      <div class="flex items-center gap-3">
+        <a href="qr-props.html" target="_blank" class="underline" style="color:var(--accent)">QR Props</a>
+        <button onclick="openPitchGuideModal()" class="underline" style="color:var(--accent)">Pitch Guide</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MOBILE BOTTOM NAV ================= -->
+  <nav class="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 px-2 py-1.5">
+    <div class="grid grid-cols-5 gap-1">
+      <button onclick="switchWall('wall4')" data-wall="wall4" class="mobile-nav-btn nav-pill active py-1.5 rounded-xl flex flex-col items-center text-[10px] font-bold"><i class="fa-solid fa-qrcode text-sm mb-0.5"></i>Trust</button>
+      <button onclick="switchWall('wall1')" data-wall="wall1" class="mobile-nav-btn nav-pill py-1.5 rounded-xl flex flex-col items-center text-[10px] font-bold"><i class="fa-solid fa-fire text-sm mb-0.5"></i>Firewall</button>
+      <button onclick="switchWall('wall2')" data-wall="wall2" class="mobile-nav-btn nav-pill py-1.5 rounded-xl flex flex-col items-center text-[10px] font-bold"><i class="fa-solid fa-bell text-sm mb-0.5"></i>SOS</button>
+      <button onclick="switchWall('family')" data-wall="family" class="mobile-nav-btn nav-pill py-1.5 rounded-xl flex flex-col items-center text-[10px] font-bold"><i class="fa-solid fa-chart-pie text-sm mb-0.5"></i>Plots</button>
+      <button onclick="switchWall('studio')" data-wall="studio" class="mobile-nav-btn nav-pill py-1.5 rounded-xl flex flex-col items-center text-[10px] font-bold"><i class="fa-solid fa-wand-magic-sparkles text-sm mb-0.5"></i>AI Studio</button>
+    </div>
+  </nav>
+
+  <!-- ================= FLOATING CHATBOT FAB & DRAWER ================= -->
+  <button onclick="InnoMitraAI.toggleDrawer()" class="chat-fab iw-btn-primary pulse-accent-ring h-14 px-4 rounded-full flex items-center gap-2 text-sm" aria-label="Open InnoMitra AI Chatbot">
+    <i class="fa-solid fa-robot text-lg"></i>
+    <span class="hidden sm:inline font-black">InnoMitra AI</span>
+  </button>
+
+  <aside id="chat-drawer" class="chat-drawer hidden" aria-label="InnoMitra AI Chatbot">
+    <!-- Header -->
+    <div class="px-4 py-3 flex items-center justify-between border-b iw-border" style="background:var(--bg-elevated)">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:var(--accent);color:var(--accent-contrast)">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div>
+          <div class="text-sm font-black iw-text flex items-center gap-1.5">
+            InnoMitra AI <span id="chat-engine-badge" class="text-[9px] px-1.5 py-0.5 rounded-full iw-badge-safe font-bold">Instant AI</span>
+          </div>
+          <div class="text-[10px] iw-muted">Voice AI + Chatbot (తెలుగు & English)</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button id="chat-speak-toggle" onclick="InnoMitraAI.toggleAutoSpeak()" title="Toggle Voice Output" class="iw-btn-ghost w-8 h-8 text-xs flex items-center justify-center"><i class="fa-solid fa-volume-high"></i></button>
+        <button onclick="InnoMitraAI.toggleSettings()" title="Optional Gemini Live API Key" class="iw-btn-ghost w-8 h-8 text-xs flex items-center justify-center"><i class="fa-solid fa-gear"></i></button>
+        <button onclick="InnoMitraAI.toggleDrawer(false)" title="Close" class="iw-btn-ghost w-8 h-8 text-xs flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <!-- Optional Live Gemini API Settings -->
+    <div id="chat-settings-panel" class="hidden px-4 py-2.5 border-b iw-border text-[11px]" style="background:var(--bg-input)">
+      <div class="font-bold iw-text mb-1">Optional: Live Gemini AI Key (Saved locally in browser)</div>
+      <div class="flex gap-1.5">
+        <input id="ai-gemini-key-input" type="password" class="iw-input flex-1 px-2.5 py-1.5 text-[11px]" placeholder="Paste Gemini API key (optional)...">
+        <button onclick="InnoMitraAI.saveApiKey()" class="iw-btn-primary px-3 py-1.5 text-[11px]">Save</button>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5"></div>
+
+    <!-- Quick Prompt Chips -->
+    <div class="px-3 py-2 flex gap-1.5 overflow-x-auto no-scrollbar border-t iw-border">
+      <button onclick="InnoMitraAI.sendMessage('Change theme to daylight')" class="iw-btn-ghost px-2.5 py-1 text-[10px] font-bold whitespace-nowrap">☀️ Daylight Theme</button>
+      <button onclick="InnoMitraAI.sendMessage('Check http://free-fire-free-diamonds.top/claim')" class="iw-btn-ghost px-2.5 py-1 text-[10px] font-bold whitespace-nowrap">🔍 Scan Scam Link</button>
+      <button onclick="InnoMitraAI.sendMessage('Show family threat plots')" class="iw-btn-ghost px-2.5 py-1 text-[10px] font-bold whitespace-nowrap">📊 Show Plots</button>
+      <button onclick="InnoMitraAI.sendMessage('Open AI file studio')" class="iw-btn-ghost px-2.5 py-1 text-[10px] font-bold whitespace-nowrap">📁 Clean File</button>
+      <button onclick="InnoMitraAI.sendMessage('Switch to elder mode')" class="iw-btn-ghost px-2.5 py-1 text-[10px] font-bold whitespace-nowrap">👴 Elder Mode</button>
+    </div>
+
+    <!-- Listening Wave Bar -->
+    <div id="voice-listening-bar" class="hidden px-4 py-2 flex items-center justify-center gap-2 text-xs font-bold iw-badge-danger">
+      <span class="sound-wave-bar w-1 rounded" style="background:var(--color-danger)"></span>
+      <span class="sound-wave-bar w-1 rounded" style="background:var(--color-danger);animation-delay:.18s"></span>
+      <span class="sound-wave-bar w-1 rounded" style="background:var(--color-danger);animation-delay:.35s"></span>
+      <span>Listening (Speak Telugu or English)...</span>
+    </div>
+
+    <!-- Input Row -->
+    <div class="p-3 border-t iw-border flex items-center gap-2" style="background:var(--bg-elevated)">
+      <button id="chat-mic-btn" onclick="InnoMitraAI.toggleVoiceInput()" title="Speak Voice Command" class="iw-btn-ghost w-10 h-10 shrink-0 flex items-center justify-center text-sm" aria-label="Voice Input">
+        <i class="fa-solid fa-microphone"></i>
+      </button>
+      <input id="chat-input" type="text" class="iw-input flex-1 px-3 py-2.5 text-xs" placeholder="Ask or command in Telugu / English...">
+      <button onclick="InnoMitraAI.sendMessage()" class="iw-btn-primary w-10 h-10 shrink-0 flex items-center justify-center text-sm" aria-label="Send">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= MODALS ================= -->
+  <!-- Login Modal -->
+  <div id="login-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="iw-card p-6 sm:p-7 max-w-md w-full relative">
+      <button onclick="closeLoginModal()" class="absolute top-4 right-4 iw-muted hover:opacity-100"><i class="fa-solid fa-xmark text-lg"></i></button>
+      <div class="text-center mb-5">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-2" style="background:var(--accent);color:var(--accent-contrast)"><i class="fa-solid fa-shield-halved text-xl"></i></div>
+        <h3 class="text-xl font-black iw-text" data-i18n="login_title">ఇన్నో వాల్స్ లాగిన్</h3>
+        <p class="text-xs iw-muted" data-i18n="login_subtitle">మీ కుటుంబ భద్రతా ఖాతాలోకి ప్రవేశించండి</p>
+      </div>
+      <div class="mb-4">
+        <div class="text-xs font-bold iw-muted mb-2" data-i18n="login_demo_profiles">డెమో ప్రొఫైల్ ఎంచుకోండి:</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="switchUser('arjun')" class="iw-card-elevated p-2.5 text-left text-xs hover:border-emerald-500"><strong>👦 Arjun (11)</strong><div class="text-[10px] iw-muted">Kid Mode</div></button>
+          <button onclick="switchUser('sneha')" class="iw-card-elevated p-2.5 text-left text-xs hover:border-emerald-500"><strong>👩 Sneha (19)</strong><div class="text-[10px] iw-muted">Youth Mode</div></button>
+          <button onclick="switchUser('ravi')" class="iw-card-elevated p-2.5 text-left text-xs hover:border-emerald-500"><strong>👨 Ravi (42)</strong><div class="text-[10px] iw-muted">Parent Admin</div></button>
+          <button onclick="switchUser('venkat')" class="iw-card-elevated p-2.5 text-left text-xs hover:border-emerald-500"><strong>👴 Venkat (68)</strong><div class="text-[10px] iw-muted">Elder Mode</div></button>
+        </div>
+      </div>
+      <form onsubmit="handleCustomLogin(event)" class="space-y-2.5">
+        <input id="login-email" type="text" value="family@innowalls.in" class="iw-input w-full px-3 py-2 text-xs">
+        <input id="login-password" type="password" value="aptrust2026" class="iw-input w-full px-3 py-2 text-xs">
+        <button type="submit" class="iw-btn-primary w-full py-2.5 text-xs">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SOS Active Modal -->
+  <div id="sos-active-modal" class="fixed inset-0 z-50 bg-red-950/90 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="iw-card p-6 sm:p-8 max-w-md w-full text-center border-4" style="border-color:var(--color-danger)">
+      <div class="w-20 h-20 rounded-full flex items-center justify-center text-3xl mx-auto mb-3 pulse-danger-ring iw-btn-danger"><i class="fa-solid fa-bell"></i></div>
+      <h3 class="text-2xl font-black" style="color:var(--color-danger)">SOS SIREN ACTIVE!</h3>
+      <p class="text-xs iw-muted mt-1">Offline dual-tone alarm & Morse vibration active.</p>
+      <div id="sos-modal-location" class="iw-card-elevated p-3 my-4 text-xs iw-text">Acquiring GPS...</div>
+      <div class="grid grid-cols-2 gap-2.5 mb-3">
+        <a id="sos-whatsapp-btn" href="#" target="_blank" class="iw-btn-safe py-3 text-xs flex items-center justify-center gap-1.5"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a id="sos-sms-btn" href="#" class="iw-btn-primary py-3 text-xs flex items-center justify-center gap-1.5"><i class="fa-solid fa-comment-sms"></i> SMS 112</a>
+      </div>
+      <button onclick="SosManager.silenceEmergency()" class="iw-btn-ghost w-full py-2.5 text-xs font-extrabold"><i class="fa-solid fa-volume-xmark mr-1"></i> Silence Siren</button>
+    </div>
+  </div>
+
+  <!-- Fake Call Modals -->
+  <div id="fake-call-incoming-modal" class="fixed inset-0 z-50 bg-black/95 text-white flex flex-col justify-between p-8 hidden">
+    <div class="text-center pt-12">
+      <div class="w-24 h-24 rounded-full bg-slate-800 mx-auto flex items-center justify-center text-4xl mb-4">👤</div>
+      <h3 id="fake-call-caller-name" class="text-2xl font-extrabold">Mother (అమ్మ)</h3>
+      <p class="text-sm text-emerald-400 animate-pulse mt-1">Incoming Call...</p>
+    </div>
+    <div class="flex justify-around pb-12 max-w-xs mx-auto w-full">
+      <button onclick="FakeCallSimulator.decline()" class="w-20 h-20 rounded-full bg-red-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-phone-slash"></i></button>
+      <button onclick="FakeCallSimulator.accept()" class="w-20 h-20 rounded-full bg-emerald-600 flex items-center justify-center text-2xl animate-bounce"><i class="fa-solid fa-phone"></i></button>
+    </div>
+  </div>
+  <div id="fake-call-active-modal" class="fixed inset-0 z-50 bg-slate-950 text-white flex flex-col justify-between p-8 hidden">
+    <div class="text-center pt-12">
+      <h3 class="text-2xl font-bold">Call Connected</h3>
+      <div class="flex items-center justify-center gap-1.5 my-8">
+        <span class="sound-wave-bar w-1.5 bg-emerald-400 rounded"></span>
+        <span class="sound-wave-bar w-1.5 bg-emerald-400 rounded" style="animation-delay:.2s"></span>
+        <span class="sound-wave-bar w-1.5 bg-emerald-400 rounded" style="animation-delay:.4s"></span>
+      </div>
+    </div>
+    <div class="text-center pb-12">
+      <button onclick="FakeCallSimulator.decline()" class="w-20 h-20 rounded-full bg-red-600 mx-auto flex items-center justify-center text-2xl"><i class="fa-solid fa-phone-slash"></i></button>
+    </div>
+  </div>
+
+  <!-- Pitch Guide Modal -->
+  <div id="pitch-guide-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="iw-card p-6 max-w-xl w-full relative max-h-[85vh] overflow-y-auto">
+      <button onclick="closePitchGuideModal()" class="absolute top-4 right-4 iw-muted"><i class="fa-solid fa-xmark text-lg"></i></button>
+      <h3 class="text-lg font-black iw-text mb-3"><i class="fa-solid fa-trophy mr-1.5" style="color:var(--color-warning)"></i> InnoWalls 2.0 Hackathon Demo Flow</h3>
+      <ol class="list-decimal list-inside space-y-2 text-xs iw-text">
+        <li><strong>Trust Wall + Plot:</strong> Click Prop 1 (Free Fire) → Live gauge drops to Crimson Danger, Risk Factor plot draws, Telugu voice warns.</li>
+        <li><strong>Voice AI & Instant Chatbot:</strong> Tap <strong>InnoMitra AI</strong> → say or type <em>"Change theme to daylight"</em> or <em>"Switch to elder mode"</em>.</li>
+        <li><strong>AI File Studio:</strong> Upload any photo (real EXIF stripped & downloadable) or <code>.txt</code> log (scam links/secrets auto-redacted & plotted). Edit config/CSS/report live!</li>
+        <li><strong>Live Telemetry Plots:</strong> Open Wall 1 Firewall (streaming packets), Wall 3 Fintech risk plot, Wall 5 Password entropy benchmark, and Family Dashboard (3 live charts).</li>
+        <li><strong>Reset:</strong> Tap the circular reset button in the top bar for the next judge!</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Download & Install App Modal -->
+  <div id="download-app-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="iw-card p-6 sm:p-7 max-w-lg w-full relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeDownloadModal()" class="absolute top-4 right-4 iw-muted hover:opacity-100"><i class="fa-solid fa-xmark text-lg"></i></button>
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background:var(--accent);color:var(--accent-contrast)">
+          <i class="fa-solid fa-mobile-screen-button text-2xl"></i>
+        </div>
+        <div>
+          <h3 class="text-xl font-black iw-text">Download & Install InnoWalls</h3>
+          <p class="text-xs iw-muted">Install on Android, iPhone, or Windows PC (Works Offline)</p>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Option 1: Direct PWA Install -->
+        <button id="pwa-install-btn" onclick="triggerPwaInstall()" class="iw-btn-primary w-full py-3 px-4 text-xs flex items-center justify-between gap-3">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-rocket text-base"></i> <strong>Install Native App (PWA)</strong></span>
+          <span id="pwa-install-status" class="text-[10px] opacity-85">Chrome / Edge / Android</span>
+        </button>
+
+        <!-- Option 2: Self-contained single-file offline app -->
+        <a href="./InnoWalls-Offline.html" download="InnoWalls-Offline.html" class="iw-btn-safe w-full py-3 px-4 text-xs flex items-center justify-between gap-3">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-file-arrow-down text-base"></i> <strong>Download Offline App (.html)</strong></span>
+          <span class="text-[10px] opacity-90">1 File · Send via WhatsApp/USB</span>
+        </a>
+
+        <!-- Option 3: Complete ZIP package -->
+        <a href="./InnoWalls-App.zip" download="InnoWalls-App.zip" class="iw-btn-ghost w-full py-3 px-4 text-xs font-bold flex items-center justify-between gap-3">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-file-zipper text-base" style="color:var(--accent)"></i> <strong>Download Full Bundle (.zip)</strong></span>
+          <span class="text-[10px] iw-muted">Includes Windows Launcher + QR Cards</span>
+        </a>
+      </div>
+
+      <div class="iw-card-elevated p-4 mt-4 text-xs space-y-2 iw-text">
+        <div class="font-extrabold" style="color:var(--accent)"><i class="fa-solid fa-circle-info mr-1"></i> Phone Home Screen Install Steps:</div>
+        <p><strong>Android (Chrome):</strong> Tap menu <strong>⋮</strong> → <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</p>
+        <p><strong>iPhone (Safari):</strong> Tap <strong>Share</strong> icon → <strong>"Add to Home Screen"</strong>.</p>
+        <p class="iw-muted text-[11px]">Note: Over local Wi-Fi HTTP, Android Chrome shows "Add to Home screen". For full app-store-style PWA install prompt, deploy to any free HTTPS host (Netlify, Vercel, or Firebase Hosting).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+/**
+ * InnoWalls 2.0 - Zero-Dependency Interactive Canvas Charting Engine
+ * - Retina (HiDPI) crisp rendering
+ * - Automatically adapts to any active theme or AI-generated CSS palette
+ * - Hover tooltips across bars, points, and donut slices
+ * - 100% offline capable
+ */
+
+const InnoCharts = {
+  tooltipEl: null,
+  liveTimer: null,
+  hitBoxes: {},
+
+  getVar(name, fallback) {
+    const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return val || fallback;
+  },
+
+  ensureTooltip() {
+    if (!this.tooltipEl) {
+      this.tooltipEl = document.createElement('div');
+      this.tooltipEl.className = 'chart-tooltip';
+      document.body.appendChild(this.tooltipEl);
+    }
+    return this.tooltipEl;
+  },
+
+  hideTooltip() {
+    if (this.tooltipEl) this.tooltipEl.classList.remove('visible');
+  },
+
+  showTooltip(x, y, html) {
+    const el = this.ensureTooltip();
+    el.innerHTML = html;
+    const pad = 14;
+    const left = Math.min(window.innerWidth - 190, Math.max(8, x + pad));
+    const top = Math.max(8, y - 42);
+    el.style.left = `${left}px`;
+    el.style.top = `${top}px`;
+    el.classList.add('visible');
+  },
+
+  prepCanvas(id, height = 220) {
+    const canvas = document.getElementById(id);
+    if (!canvas) return null;
+    const parent = canvas.parentElement;
+    const width = Math.max(240, (parent ? parent.clientWidth : 400));
+    if (width === 0) return null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    if (!canvas.dataset.tooltipBound) {
+      canvas.dataset.tooltipBound = '1';
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const boxes = this.hitBoxes[id] || [];
+        let found = null;
+        for (const b of boxes) {
+          if (b.type === 'arc') {
+            const dx = mx - b.cx;
+            const dy = my - b.cy;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist >= b.rIn && dist <= b.rOut) {
+              let ang = Math.atan2(dy, dx);
+              if (ang < -Math.PI / 2) ang += Math.PI * 2;
+              if (ang >= b.start && ang <= b.end) {
+                found = b;
+                break;
+              }
+            }
+          } else if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h) {
+            found = b;
+            break;
+          }
+        }
+        if (found) {
+          this.showTooltip(e.clientX, e.clientY, found.label);
+        } else {
+          this.hideTooltip();
+        }
+      });
+      canvas.addEventListener('mouseleave', () => this.hideTooltip());
+    }
+
+    this.hitBoxes[id] = [];
+    return { ctx, width, height };
+  },
+
+  roundRect(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+  },
+
+  drawHorizontalBars(id, items, options = {}) {
+    const h = options.height || Math.max(180, items.length * 42 + 30);
+    const prep = this.prepCanvas(id, h);
+    if (!prep) return;
+    const { ctx, width } = prep;
+
+    const textColor = this.getVar('--text-primary', '#f8fafc');
+    const labelColor = this.getVar('--chart-label', '#94a3b8');
+    const gridColor = this.getVar('--chart-grid', 'rgba(148,163,184,0.14)');
+    const maxVal = options.maxVal || Math.max(10, ...items.map((i) => Math.abs(i.value)));
+    const suffix = options.suffix || '';
+    const leftPad = options.leftPad || Math.min(148, width * 0.36);
+    const rightPad = 56;
+    const topPad = 18;
+    const plotW = Math.max(80, width - leftPad - rightPad);
+    const rowH = (h - topPad - 12) / Math.max(1, items.length);
+
+    // Subtle vertical grid lines
+    ctx.strokeStyle = gridColor;
+    ctx.lineWidth = 1;
+    for (let g = 0; g <= 4; g++) {
+      const gx = leftPad + (plotW * g) / 4;
+      ctx.beginPath();
+      ctx.moveTo(gx, topPad - 4);
+      ctx.lineTo(gx, h - 14);
+      ctx.stroke();
+    }
+
+    ctx.font = '600 11px Inter, Noto Sans Telugu, sans-serif';
+    items.forEach((item, idx) => {
+      const cy = topPad + idx * rowH + rowH / 2;
+      const barH = Math.min(20, rowH * 0.56);
+      const y = cy - barH / 2;
+      const ratio = Math.min(1, Math.max(0.02, Math.abs(item.value) / maxVal));
+      const bw = plotW * ratio;
+
+      // Track
+      ctx.fillStyle = gridColor;
+      this.roundRect(ctx, leftPad, y, plotW, barH, 6);
+      ctx.fill();
+
+      // Bar fill
+      ctx.fillStyle = item.color;
+      this.roundRect(ctx, leftPad, y, bw, barH, 6);
+      ctx.fill();
+
+      // Left label
+      ctx.fillStyle = labelColor;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      const lbl = item.label.length > 20 ? item.label.slice(0, 19) + '…' : item.label;
+      ctx.fillText(lbl, leftPad - 10, cy);
+
+      // Right value
+      ctx.fillStyle = textColor;
+      ctx.textAlign = 'left';
+      ctx.font = '700 11px Inter, sans-serif';
+      ctx.fillText(`${item.display !== undefined ? item.display : item.value}${suffix}`, leftPad + plotW + 8, cy);
+      ctx.font = '600 11px Inter, Noto Sans Telugu, sans-serif';
+
+      this.hitBoxes[id].push({
+        x: leftPad,
+        y: y - 4,
+        w: plotW,
+        h: barH + 8,
+        label: `${item.label}: <strong>${item.display !== undefined ? item.display : item.value}${suffix}</strong>${item.note ? `<br><span style="opacity:0.8">${item.note}</span>` : ''}`
+      });
+    });
+  },
+
+  drawVerticalBars(id, items, options = {}) {
+    const h = options.height || 220;
+    const prep = this.prepCanvas(id, h);
+    if (!prep) return;
+    const { ctx, width } = prep;
+
+    const textColor = this.getVar('--text-primary', '#f8fafc');
+    const labelColor = this.getVar('--chart-label', '#94a3b8');
+    const gridColor = this.getVar('--chart-grid', 'rgba(148,163,184,0.14)');
+    const maxVal = options.maxVal || Math.max(5, ...items.map((i) => i.value));
+    const padL = 38;
+    const padR = 14;
+    const padT = 22;
+    const padB = 34;
+    const plotW = width - padL - padR;
+    const plotH = h - padT - padB;
+
+    // Horizontal grid
+    ctx.strokeStyle = gridColor;
+    ctx.fillStyle = labelColor;
+    ctx.font = '500 10px Inter, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (let g = 0; g <= 4; g++) {
+      const val = Math.round((maxVal * g) / 4);
+      const y = padT + plotH - (plotH * g) / 4;
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(width - padR, y);
+      ctx.stroke();
+      ctx.fillText(String(val), padL - 6, y);
+    }
+
+    const slot = plotW / Math.max(1, items.length);
+    const barW = Math.min(44, slot * 0.56);
+
+    items.forEach((item, i) => {
+      const x = padL + i * slot + (slot - barW) / 2;
+      const ratio = Math.min(1, Math.max(0, item.value / maxVal));
+      const bh = Math.max(item.value > 0 ? 4 : 0, plotH * ratio);
+      const y = padT + plotH - bh;
+
+      ctx.fillStyle = item.color;
+      this.roundRect(ctx, x, y, barW, bh, 6);
+      ctx.fill();
+
+      // Value above bar
+      ctx.fillStyle = textColor;
+      ctx.textAlign = 'center';
+      ctx.font = '700 11px Inter, sans-serif';
+      ctx.fillText(`${item.value}${options.suffix || ''}`, x + barW / 2, Math.max(10, y - 9));
+
+      // Label below bar
+      ctx.fillStyle = labelColor;
+      ctx.font = '600 10px Inter, Noto Sans Telugu, sans-serif';
+      const lbl = item.label.length > 12 ? item.label.slice(0, 11) + '…' : item.label;
+      ctx.fillText(lbl, x + barW / 2, h - 14);
+
+      this.hitBoxes[id].push({
+        x: x - 4,
+        y: padT,
+        w: barW + 8,
+        h: plotH,
+        label: `${item.label}: <strong>${item.value}${options.suffix || ''}</strong>`
+      });
+    });
+  },
+
+  drawAreaLines(id, labels, series, options = {}) {
+    const h = options.height || 225;
+    const prep = this.prepCanvas(id, h);
+    if (!prep) return;
+    const { ctx, width } = prep;
+
+    const labelColor = this.getVar('--chart-label', '#94a3b8');
+    const gridColor = this.getVar('--chart-grid', 'rgba(148,163,184,0.14)');
+    const allVals = series.flatMap((s) => s.data);
+    const maxVal = options.maxVal || Math.max(10, Math.ceil(Math.max(...allVals, 1) * 1.18));
+    const padL = 36;
+    const padR = 16;
+    const padT = 26;
+    const padB = 30;
+    const plotW = width - padL - padR;
+    const plotH = h - padT - padB;
+
+    // Grid
+    ctx.strokeStyle = gridColor;
+    ctx.fillStyle = labelColor;
+    ctx.font = '500 10px Inter, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (let g = 0; g <= 4; g++) {
+      const y = padT + plotH - (plotH * g) / 4;
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(width - padR, y);
+      ctx.stroke();
+      ctx.fillText(String(Math.round((maxVal * g) / 4)), padL - 6, y);
+    }
+
+    // Legend
+    let lx = padL;
+    ctx.font = '600 10px Inter, Noto Sans Telugu, sans-serif';
+    ctx.textAlign = 'left';
+    series.forEach((s) => {
+      ctx.fillStyle = s.color;
+      ctx.beginPath();
+      ctx.arc(lx + 4, 10, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = labelColor;
+      ctx.fillText(s.name, lx + 12, 10);
+      lx += ctx.measureText(s.name).width + 28;
+    });
+
+    const stepX = labels.length > 1 ? plotW / (labels.length - 1) : plotW;
+
+    // X Labels
+    ctx.fillStyle = labelColor;
+    ctx.textAlign = 'center';
+    const skip = Math.max(1, Math.ceil(labels.length / 8));
+    labels.forEach((lbl, idx) => {
+      if (idx % skip !== 0 && idx !== labels.length - 1) return;
+      const x = padL + idx * stepX;
+      ctx.fillText(lbl, x, h - 12);
+    });
+
+    // Draw each series
+    series.forEach((s) => {
+      const pts = s.data.map((v, i) => ({
+        x: padL + i * stepX,
+        y: padT + plotH - (Math.min(maxVal, Math.max(0, v)) / maxVal) * plotH,
+        v
+      }));
+
+      // Area fill
+      ctx.beginPath();
+      pts.forEach((p, i) => {
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      });
+      ctx.lineTo(pts[pts.length - 1].x, padT + plotH);
+      ctx.lineTo(pts[0].x, padT + plotH);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+      grad.addColorStop(0, this.hexToRgba(s.color, 0.28));
+      grad.addColorStop(1, this.hexToRgba(s.color, 0.02));
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Stroke
+      ctx.beginPath();
+      pts.forEach((p, i) => {
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      });
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      // Dots & tooltip hitboxes
+      pts.forEach((p, i) => {
+        if (pts.length <= 16) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = s.color;
+          ctx.fill();
+        }
+        this.hitBoxes[id].push({
+          x: p.x - 10,
+          y: p.y - 10,
+          w: 20,
+          h: 20,
+          label: `${labels[i]} · ${s.name}: <strong>${p.v}</strong>`
+        });
+      });
+    });
+  },
+
+  drawDonut(id, segments, options = {}) {
+    const h = options.height || 225;
+    const prep = this.prepCanvas(id, h);
+    if (!prep) return;
+    const { ctx, width } = prep;
+
+    const textColor = this.getVar('--text-primary', '#f8fafc');
+    const labelColor = this.getVar('--chart-label', '#94a3b8');
+    const total = Math.max(1, segments.reduce((a, b) => a + b.value, 0));
+
+    const compact = width < 360;
+    const rOut = compact ? Math.min(62, h * 0.34) : Math.min(72, h * 0.36);
+    const rIn = rOut * 0.58;
+    const cx = compact ? width / 2 : Math.min(width * 0.32, 118);
+    const cy = compact ? rOut + 18 : h / 2;
+
+    let angle = -Math.PI / 2;
+    segments.forEach((seg) => {
+      const slice = (seg.value / total) * Math.PI * 2;
+      if (slice <= 0) return;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rOut, angle, angle + slice - 0.02);
+      ctx.arc(cx, cy, rIn, angle + slice - 0.02, angle, true);
+      ctx.closePath();
+      ctx.fillStyle = seg.color;
+      ctx.fill();
+
+      const pct = Math.round((seg.value / total) * 100);
+      this.hitBoxes[id].push({
+        type: 'arc',
+        cx,
+        cy,
+        rIn,
+        rOut,
+        start: angle,
+        end: angle + slice,
+        label: `${seg.label}: <strong>${seg.value} (${pct}%)</strong>`
+      });
+      angle += slice;
+    });
+
+    // Center total
+    ctx.fillStyle = textColor;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '800 22px Inter, sans-serif';
+    ctx.fillText(String(total), cx, cy - 6);
+    ctx.fillStyle = labelColor;
+    ctx.font = '600 10px Inter, sans-serif';
+    ctx.fillText(options.centerLabel || 'EVENTS', cx, cy + 13);
+
+    // Legend
+    ctx.textAlign = 'left';
+    ctx.font = '600 11px Inter, Noto Sans Telugu, sans-serif';
+    if (!compact) {
+      const lx = cx + rOut + 24;
+      const startY = Math.max(24, cy - (segments.length * 24) / 2);
+      segments.forEach((seg, i) => {
+        const ly = startY + i * 24;
+        ctx.fillStyle = seg.color;
+        this.roundRect(ctx, lx, ly - 5, 10, 10, 3);
+        ctx.fill();
+        ctx.fillStyle = textColor;
+        const pct = Math.round((seg.value / total) * 100);
+        ctx.fillText(`${seg.label} (${pct}%)`, lx + 16, ly);
+      });
+    } else {
+      let lx = 12;
+      let ly = cy + rOut + 22;
+      segments.forEach((seg) => {
+        const txt = `${seg.label}: ${seg.value}`;
+        const tw = ctx.measureText(txt).width + 24;
+        if (lx + tw > width - 8) {
+          lx = 12;
+          ly += 18;
+        }
+        ctx.fillStyle = seg.color;
+        ctx.fillRect(lx, ly - 4, 8, 8);
+        ctx.fillStyle = textColor;
+        ctx.fillText(txt, lx + 12, ly);
+        lx += tw;
+      });
+    }
+  },
+
+  hexToRgba(hex, alpha) {
+    if (!hex || !hex.startsWith('#')) return `rgba(16,185,129,${alpha})`;
+    const clean = hex.replace('#', '');
+    const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+    const num = parseInt(full, 16);
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const b = num & 255;
+    return `rgba(${r},${g},${b},${alpha})`;
+  },
+
+  // ================= APP-SPECIFIC PLOT RENDERERS =================
+
+  renderAll() {
+    if (typeof AppState === 'undefined') return;
+    const safe = this.getVar('--color-safe', '#10b981');
+    const danger = this.getVar('--color-danger', '#ef4444');
+    const warning = this.getVar('--color-warning', '#f59e0b');
+    const accent = this.getVar('--accent', '#10b981');
+    const te = AppState.lang === 'te';
+
+    // 1. Trust Factor Breakdown (Wall 4)
+    if (AppState.lastTrustFactors && AppState.lastTrustFactors.length) {
+      this.drawHorizontalBars(
+        'chart-trust-factors',
+        AppState.lastTrustFactors.map((f) => ({
+          label: te ? f.labelTe : f.labelEn,
+          value: f.points,
+          display: f.points > 0 ? `+${f.points}` : `${f.points}`,
+          color: f.kind === 'safe' ? safe : f.kind === 'danger' ? danger : warning,
+          note: te ? f.noteTe : f.noteEn
+        })),
+        { maxVal: 60, leftPad: 132, height: Math.max(165, AppState.lastTrustFactors.length * 40 + 20) }
+      );
+    }
+
+    // 2. Firewall Live Streaming Traffic (Wall 1)
+    this.drawAreaLines(
+      'chart-firewall-live',
+      AppState.telemetry.labels,
+      [
+        { name: te ? 'సురక్షిత ప్యాకెట్లు' : 'Allowed', color: safe, data: AppState.telemetry.allowed },
+        { name: te ? 'బ్లాక్ చేసినవి' : 'Blocked', color: danger, data: AppState.telemetry.blocked }
+      ],
+      { height: 220 }
+    );
+
+    // 3. Safety Readiness Plot (Wall 2)
+    this.drawVerticalBars(
+      'chart-safety-readiness',
+      [
+        { label: te ? 'SOS సైరన్' : 'SOS Siren', value: 100, color: safe },
+        { label: te ? 'GPS లాక్' : 'GPS Lock', value: SosManager.hasRealGps ? 98 : 82, color: SosManager.hasRealGps ? safe : warning },
+        { label: te ? 'SMS 112' : 'SMS 112', value: AppState.isNoSignal ? 100 : 94, color: accent },
+        { label: te ? 'ఫేక్ కాల్' : 'Fake Call', value: 96, color: safe },
+        { label: te ? 'ఆఫ్‌లైన్ క్యూ' : 'Mesh Queue', value: Math.min(100, 60 + AppState.offlineQueue.length * 10), color: warning }
+      ],
+      { maxVal: 100, suffix: '%', height: 215 }
+    );
+
+    // 4. Fintech Scam Risk Breakdown (Wall 3)
+    const f = AppState.fintechMetrics;
+    this.drawVerticalBars(
+      'chart-fintech-risk',
+      [
+        { label: te ? 'అధికారిక బ్యాంక్' : 'TRAI Safe', value: f.safeHeaders, color: safe },
+        { label: te ? 'నకిలీ SMS' : 'Fake Bank', value: f.fakeBanks, color: danger },
+        { label: te ? 'అక్రమ లోన్' : 'Loan Traps', value: f.illegalLoans, color: danger },
+        { label: te ? 'RBI ఆమోదం' : 'RBI NBFC', value: f.approvedLoans, color: safe },
+        { label: te ? 'అనుమానం' : 'Unverified', value: f.unverified, color: warning }
+      ],
+      { height: 215 }
+    );
+
+    // 5. Password Entropy Comparison Plot (Wall 5)
+    const ent = AppState.lastPasswordEntropy || 0;
+    const entColor = ent >= 70 ? safe : ent >= 42 ? warning : danger;
+    this.drawHorizontalBars(
+      'chart-password-entropy',
+      [
+        { label: te ? 'మీ పాస్‌వర్డ్' : 'Your Password', value: Math.round(ent), color: entColor, note: te ? 'ప్రస్తుత బలం' : 'Current input strength' },
+        { label: te ? 'బలహీన స్థాయి' : 'Weak Baseline', value: 28, color: danger },
+        { label: te ? 'మధ్యస్థ స్థాయి' : 'Moderate', value: 52, color: warning },
+        { label: te ? 'బలమైన స్థాయి' : 'Strong Safe', value: 75, color: safe },
+        { label: te ? 'బ్యాంక్ స్థాయి' : 'Bank Grade', value: 96, color: accent }
+      ],
+      { maxVal: 110, suffix: ' bits', leftPad: 118, height: 215 }
+    );
+
+    // 6. AI File Scanner Breakdown Plot (AI Studio)
+    if (AppState.lastFileReport && AppState.lastFileReport.metrics) {
+      const m = AppState.lastFileReport.metrics;
+      this.drawVerticalBars(
+        'chart-file-scan',
+        [
+          { label: te ? 'శుభ్రమైనవి' : 'Clean Items', value: m.clean, color: safe },
+          { label: te ? 'ప్రమాద లింక్' : 'Scam Links', value: m.links, color: danger },
+          { label: te ? 'ఫోన్/OTP' : 'Phone/OTP', value: m.phones, color: warning },
+          { label: te ? 'రహస్య డేటా' : 'Secrets', value: m.secrets, color: danger },
+          { label: te ? 'మెటాడేటా' : 'Metadata', value: m.metadata, color: accent }
+        ],
+        { height: 210 }
+      );
+    }
+
+    // 7. Family Dashboard Plots
+    this.drawAreaLines(
+      'chart-family-weekly',
+      te ? ['సోమ', 'మంగళ', 'బుధ', 'గురు', 'శుక్ర', 'శని', 'ఆది'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      [
+        { name: te ? 'సురక్షిత స్కాన్‌లు' : 'Safe Scans', color: safe, data: AppState.weekly.safe },
+        { name: te ? 'బ్లాక్ చేసిన మోసాలు' : 'Threats Blocked', color: danger, data: AppState.weekly.blocked }
+      ],
+      { height: 225 }
+    );
+
+    const cat = AppState.threatCategories;
+    this.drawDonut(
+      'chart-family-donut',
+      [
+        { label: te ? 'ఫిషింగ్ లింక్స్' : 'Phishing', value: cat.phishing, color: danger },
+        { label: te ? 'నకిలీ బ్యాంక్/KYC' : 'Fake KYC', value: cat.kyc, color: warning },
+        { label: te ? 'గేమింగ్ స్కామ్' : 'Gaming', value: cat.gaming, color: '#f97316' },
+        { label: te ? 'లోన్ యాప్స్' : 'Loan Apps', value: cat.loans, color: '#a855f7' },
+        { label: te ? 'సురక్షితమైనవి' : 'Safe Verified', value: cat.safe, color: safe }
+      ],
+      { height: 225, centerLabel: te ? 'మొత్తం' : 'TOTAL' }
+    );
+
+    this.drawHorizontalBars(
+      'chart-family-members',
+      AppState.familyMembers.map((m) => ({
+        label: `${m.avatar} ${m.name} (${m.age})`,
+        value: m.score,
+        color: m.score >= 90 ? safe : m.score >= 70 ? warning : danger,
+        note: te ? m.threatTe : m.threatEn
+      })),
+      { maxVal: 100, suffix: '%', leftPad: 132, height: 205 }
+    );
+  },
+
+  startLiveTelemetry() {
+    if (this.liveTimer) clearInterval(this.liveTimer);
+    this.liveTimer = setInterval(() => {
+      if (typeof AppState === 'undefined') return;
+      const now = new Date();
+      const stamp = `${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+      const allowedVal = 18 + Math.floor(Math.random() * 14);
+      const blockedVal = AppState.pendingBlockedSpike > 0
+        ? AppState.pendingBlockedSpike
+        : (Math.random() > 0.72 ? 2 + Math.floor(Math.random() * 3) : Math.floor(Math.random() * 2));
+      AppState.pendingBlockedSpike = 0;
+
+      AppState.telemetry.labels.push(stamp);
+      AppState.telemetry.allowed.push(allowedVal);
+      AppState.telemetry.blocked.push(blockedVal);
+      if (AppState.telemetry.labels.length > 12) {
+        AppState.telemetry.labels.shift();
+        AppState.telemetry.allowed.shift();
+        AppState.telemetry.blocked.shift();
+      }
+      if (AppState.activeWall === 'wall1') {
+        const safe = this.getVar('--color-safe', '#10b981');
+        const danger = this.getVar('--color-danger', '#ef4444');
+        const te = AppState.lang === 'te';
+        this.drawAreaLines(
+          'chart-firewall-live',
+          AppState.telemetry.labels,
+          [
+            { name: te ? 'సురక్షిత ప్యాకెట్లు' : 'Allowed', color: safe, data: AppState.telemetry.allowed },
+            { name: te ? 'బ్లాక్ చేసినవి' : 'Blocked', color: danger, data: AppState.telemetry.blocked }
+          ],
+          { height: 220 }
+        );
+      }
+    }, 2400);
+  }
+};
+
+window.addEventListener('resize', () => {
+  InnoCharts.renderAll();
+});
+
+</script>
+  <script>
+/**
+ * InnoWalls 2.0 - AI Theme Studio, AI File Inspector/Cleaner,
+ * Instant Bilingual Chatbot & Bidirectional Voice AI (InnoMitra)
+ */
+
+// ==========================================
+// 1. AI THEME STUDIO
+// ==========================================
+
+const ThemeStudio = {
+  presets: {
+    navy: {
+      id: 'navy',
+      nameEn: 'Trust Navy',
+      nameTe: 'ట్రస్ట్ నేవీ',
+      descEn: 'Deep Navy + Emerald',
+      descTe: 'డీప్ నేవీ + ఎమరాల్డ్',
+      preview: ['#0a1020', '#121c33', '#10b981', '#ef4444']
+    },
+    daylight: {
+      id: 'daylight',
+      nameEn: 'Daylight Clean',
+      nameTe: 'డేలైట్ క్లీన్',
+      descEn: 'Bright White (Sunlight/Elders)',
+      descTe: 'తెలుపు (బయట & పెద్దలకు)',
+      preview: ['#f1f5f9', '#ffffff', '#059669', '#dc2626']
+    },
+    sapphire: {
+      id: 'sapphire',
+      nameEn: 'Royal Sapphire',
+      nameTe: 'రాయల్ సఫైర్',
+      descEn: 'Midnight Blue + Cyan',
+      descTe: 'బ్లూ + సియాన్',
+      preview: ['#071329', '#0e2245', '#38bdf8', '#f43f5e']
+    },
+    heritage: {
+      id: 'heritage',
+      nameEn: 'Warm Heritage',
+      nameTe: 'వార్మ్ హెరిటేజ్',
+      descEn: 'Warm Dark + Gold',
+      descTe: 'వెచ్చని డార్క్ + గోల్డ్',
+      preview: ['#181310', '#241c17', '#f59e0b', '#ef4444']
+    },
+    highcontrast: {
+      id: 'highcontrast',
+      nameEn: 'High Contrast',
+      nameTe: 'హై కాంట్రాస్ట్',
+      descEn: 'Black + Neon Safe/Danger',
+      descTe: 'నలుపు + స్పష్టమైన రంగులు',
+      preview: ['#000000', '#0a0a0a', '#00ff9d', '#ff4444']
+    }
+  },
+
+  customVars: null,
+
+  init() {
+    const savedTheme = localStorage.getItem('innowalls_theme') || 'navy';
+    const savedCustom = localStorage.getItem('innowalls_custom_vars');
+    if (savedCustom) {
+      try {
+        this.customVars = JSON.parse(savedCustom);
+      } catch (e) {
+        this.customVars = null;
+      }
+    }
+    this.applyTheme(savedTheme, this.customVars, true);
+    this.renderSwatches();
+  },
+
+  applyTheme(themeId, customOverrides = null, silent = false) {
+    const valid = this.presets[themeId] ? themeId : 'navy';
+    document.documentElement.setAttribute('data-theme', valid);
+
+    // Clear previous inline custom overrides
+    const varKeys = ['--bg-base', '--bg-header', '--bg-surface', '--bg-elevated', '--bg-input', '--text-primary', '--text-secondary', '--border-color', '--accent', '--accent-contrast', '--accent-soft', '--color-safe', '--font-scale'];
+    varKeys.forEach((k) => document.documentElement.style.removeProperty(k));
+
+    if (customOverrides && Object.keys(customOverrides).length) {
+      this.customVars = customOverrides;
+      Object.entries(customOverrides).forEach(([k, v]) => {
+        document.documentElement.style.setProperty(k, v);
+      });
+      localStorage.setItem('innowalls_custom_vars', JSON.stringify(customOverrides));
+    } else {
+      this.customVars = null;
+      localStorage.removeItem('innowalls_custom_vars');
+    }
+
+    localStorage.setItem('innowalls_theme', valid);
+    AppState.theme = valid;
+
+    this.renderSwatches();
+    if (typeof InnoCharts !== 'undefined') {
+      setTimeout(() => InnoCharts.renderAll(), 40);
+    }
+
+    if (!silent) {
+      const p = this.presets[valid];
+      const msg = AppState.lang === 'te' ? `థీమ్ "${p.nameTe}" కు మార్చబడింది!` : `Theme switched to ${p.nameEn}!`;
+      if (typeof showToast === 'function') showToast(msg, 'safe');
+    }
+  },
+
+  renderSwatches() {
+    const wrap = document.getElementById('theme-swatches');
+    if (!wrap) return;
+    const te = AppState.lang === 'te';
+    const active = AppState.theme || 'navy';
+    wrap.innerHTML = Object.values(this.presets).map((p) => `
+      <button onclick="ThemeStudio.applyTheme('${p.id}')" class="theme-swatch ${active === p.id ? 'active' : ''} p-3 iw-card-elevated text-left w-full">
+        <div class="flex items-center gap-1.5 mb-2">
+          ${p.preview.map((c) => `<span class="w-4 h-4 rounded-full border border-black/20" style="background:${c}"></span>`).join('')}
+        </div>
+        <div class="text-xs font-extrabold iw-text">${te ? p.nameTe : p.nameEn}</div>
+        <div class="text-[10px] iw-muted">${te ? p.descTe : p.descEn}</div>
+      </button>
+    `).join('');
+  },
+
+  // Natural-language AI Theme Generator (English + Telugu + hex codes)
+  generateFromPrompt(promptText) {
+    const p = (promptText || '').toLowerCase().trim();
+    if (!p) return null;
+
+    let base = 'navy';
+    const overrides = {};
+    let labelEn = 'AI Custom Theme';
+    let labelTe = 'AI కస్టమ్ థీమ్';
+
+    if (/light|white|day|sun|bright|తెలుపు|పగలు|లైట్|డేలైట్/i.test(p)) {
+      base = 'daylight';
+      labelEn = 'Daylight Clean';
+      labelTe = 'డేలైట్ క్లీన్';
+    } else if (/high\s*contrast|black|blind|vision|నలుపు|హై\s*కాంట్రాస్ట్/i.test(p)) {
+      base = 'highcontrast';
+      labelEn = 'High Contrast';
+      labelTe = 'హై కాంట్రాస్ట్';
+    } else if (/blue|ocean|sapphire|water|sea|sky|నీలం|బ్లూ/i.test(p)) {
+      base = 'sapphire';
+      labelEn = 'Royal Sapphire';
+      labelTe = 'రాయల్ సఫైర్';
+    } else if (/warm|gold|amber|sunset|orange|heritage|బంగారు|నారింజ|వెచ్చని/i.test(p)) {
+      base = 'heritage';
+      labelEn = 'Warm Heritage';
+      labelTe = 'వార్మ్ హెరిటేజ్';
+    } else if (/green|emerald|forest|nature|ఆకుపచ్చ|పచ్చ/i.test(p)) {
+      base = 'navy';
+      overrides['--bg-base'] = '#071712';
+      overrides['--bg-surface'] = '#0e2820';
+      overrides['--bg-elevated'] = '#153a2e';
+      overrides['--border-color'] = '#235947';
+      overrides['--accent'] = '#10b981';
+      labelEn = 'Emerald Forest';
+      labelTe = 'ఎమరాల్డ్ ఫారెస్ట్';
+    } else if (/purple|violet|lavender|cyber|neon|పర్పుల్|ఊదా/i.test(p)) {
+      base = 'navy';
+      overrides['--bg-base'] = '#120a24';
+      overrides['--bg-surface'] = '#1e123b';
+      overrides['--bg-elevated'] = '#2b1b52';
+      overrides['--border-color'] = '#442b80';
+      overrides['--accent'] = '#a855f7';
+      overrides['--accent-contrast'] = '#ffffff';
+      overrides['--accent-soft'] = 'rgba(168, 85, 247, 0.2)';
+      labelEn = 'Cyber Violet';
+      labelTe = 'సైబర్ వయోలెట్';
+    } else if (/teal|mint|aqua|calm/i.test(p)) {
+      base = 'navy';
+      overrides['--bg-base'] = '#07191f';
+      overrides['--bg-surface'] = '#0e2933';
+      overrides['--bg-elevated'] = '#153a47';
+      overrides['--border-color'] = '#22596b';
+      overrides['--accent'] = '#14b8a6';
+      labelEn = 'Calm Teal';
+      labelTe = 'కామ్ టీల్';
+    } else if (/rose|pink|magenta|గులాబీ/i.test(p)) {
+      base = 'navy';
+      overrides['--bg-base'] = '#1b0a14';
+      overrides['--bg-surface'] = '#2b1220';
+      overrides['--bg-elevated'] = '#3c1a2d';
+      overrides['--border-color'] = '#5e2846';
+      overrides['--accent'] = '#f43f5e';
+      overrides['--accent-contrast'] = '#ffffff';
+      labelEn = 'Rose Shield';
+      labelTe = 'రోజ్ షీల్డ్';
+    }
+
+    // Check explicit hex color in user prompt
+    const hexMatch = p.match(/#[0-9a-f]{6}\b/i);
+    if (hexMatch) {
+      overrides['--accent'] = hexMatch[0];
+      labelEn += ` (${hexMatch[0]})`;
+      labelTe += ` (${hexMatch[0]})`;
+    }
+
+    // Accessibility / font sizing cues
+    if (/big|large|elder|grand|huge|పెద్ద|తాత|అమ్మమ్మ/i.test(p)) {
+      overrides['--font-scale'] = '1.14';
+      if (typeof switchAgeMode === 'function') switchAgeMode('elder', true);
+    } else if (/compact|small|dense|చిన్న/i.test(p)) {
+      overrides['--font-scale'] = '0.94';
+    }
+
+    this.applyTheme(base, Object.keys(overrides).length ? overrides : null, true);
+    this.syncEditorToCss();
+    const msg = AppState.lang === 'te'
+      ? `AI థీమ్ "${labelTe}" అప్లై చేయబడింది!`
+      : `AI generated and applied "${labelEn}"!`;
+    if (typeof showToast === 'function') showToast(msg, 'safe');
+    return { base, overrides, labelEn, labelTe };
+  },
+
+  exportThemeCss() {
+    const cs = getComputedStyle(document.documentElement);
+    const vars = [
+      '--bg-base', '--bg-surface', '--bg-elevated', '--bg-input',
+      '--text-primary', '--text-secondary', '--border-color',
+      '--accent', '--accent-contrast', '--color-safe', '--color-danger', '--color-warning', '--font-scale'
+    ];
+    const lines = vars.map((v) => `  ${v}: ${cs.getPropertyValue(v).trim()};`).join('\n');
+    return `/* Generated by InnoWalls AI Theme Studio */\n:root {\n${lines}\n}\n`;
+  },
+
+  syncEditorToCss() {
+    const editor = document.getElementById('ai-file-editor');
+    const nameEl = document.getElementById('ai-editor-filename');
+    if (editor && nameEl && nameEl.textContent.endsWith('.css')) {
+      editor.value = this.exportThemeCss();
+    }
+  }
+};
+
+// ==========================================
+// 2. AI FILE INSPECTOR, CLEANER & EDITOR STUDIO
+// ==========================================
+
+const AiFileStudio = {
+  currentFileType: 'config', // 'config' | 'css' | 'report'
+  sanitizedBlobUrl: null,
+  sanitizedFilename: 'innowalls-cleaned.txt',
+
+  triggerFileUpload() {
+    const input = document.getElementById('ai-file-upload');
+    if (input) input.click();
+  },
+
+  async handleFileUpload(file) {
+    if (!file) return;
+    const statusBox = document.getElementById('ai-file-scan-output');
+    const dlBtn = document.getElementById('ai-file-download-clean');
+    if (this.sanitizedBlobUrl) {
+      URL.revokeObjectURL(this.sanitizedBlobUrl);
+      this.sanitizedBlobUrl = null;
+    }
+
+    const isImage = file.type.startsWith('image/');
+    if (isImage) {
+      this.processImageFile(file, statusBox, dlBtn);
+      return;
+    }
+
+    // Text / CSV / JSON / HTML / Log file inspection & sanitization
+    const text = await file.text();
+    this.processTextFile(file, text, statusBox, dlBtn);
+  },
+
+  processImageFile(file, statusBox, dlBtn) {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        const outType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          const savedBytes = Math.max(0, file.size - blob.size);
+          this.sanitizedBlobUrl = URL.createObjectURL(blob);
+          this.sanitizedFilename = `safe-${file.name.replace(/[^\w.-]/g, '_')}`;
+
+          AppState.lastFileReport = {
+            name: file.name,
+            metrics: { clean: 10, links: 0, phones: 0, secrets: 0, metadata: Math.max(1, Math.round(savedBytes / 1024) + 2) }
+          };
+          if (typeof InnoCharts !== 'undefined') InnoCharts.renderAll();
+
+          const te = AppState.lang === 'te';
+          if (statusBox) {
+            statusBox.innerHTML = `
+              <div class="p-4 rounded-xl iw-badge-safe text-xs space-y-1.5">
+                <div class="font-extrabold text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-shield-check"></i>
+                  ${te ? 'ఫోటో EXIF మెటాడేటా AI ద్వారా తొలగించబడింది!' : 'Image EXIF Metadata Stripped & Sanitized!'}
+                </div>
+                <div>${te ? 'ఫైల్' : 'File'}: <strong>${this.escapeHtml(file.name)}</strong> (${img.width}×${img.height}px)</div>
+                <div>${te ? 'అసలు సైజు' : 'Original'}: <strong>${(file.size / 1024).toFixed(1)} KB</strong> → ${te ? 'క్లీన్ సైజు' : 'Clean'}: <strong>${(blob.size / 1024).toFixed(1)} KB</strong></div>
+                <div class="opacity-85">${te ? 'GPS లొకేషన్, కెమెరా సీరియల్ మరియు టైమ్‌స్టాంప్ పూర్తిగా తొలగించబడ్డాయి.' : 'GPS coordinates, device model, and embedded EXIF headers removed via canvas re-encoding.'}</div>
+              </div>`;
+          }
+          if (dlBtn) {
+            dlBtn.href = this.sanitizedBlobUrl;
+            dlBtn.download = this.sanitizedFilename;
+            dlBtn.classList.remove('hidden');
+          }
+          if (typeof AudioSys !== 'undefined') AudioSys.playFeedbackChime(true);
+        }, outType, 0.92);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  },
+
+  processTextFile(file, rawText, statusBox, dlBtn) {
+    const lines = rawText.split(/\r?\n/);
+    let linksFound = 0;
+    let phonesFound = 0;
+    let secretsFound = 0;
+    let cleanLines = 0;
+    const findings = [];
+
+    const urlRegex = /https?:\/\/[^\s"'<>)]+/gi;
+    const phoneRegex = /\b(?:\+91[-\s]?)?[6-9]\d{9}\b/g;
+    const secretRegex = /(password\s*[:=]\s*\S+|api[_-]?key\s*[:=]\s*\S+|AKIA[0-9A-Z]{16}|\b\d{4}\s\d{4}\s\d{4}\b|\b[A-Z]{5}\d{4}[A-Z]\b)/gi;
+
+    let sanitized = rawText;
+
+    lines.forEach((line, idx) => {
+      let flagged = false;
+      const urls = line.match(urlRegex) || [];
+      urls.forEach((u) => {
+        const rep = PhishingEngine.analyze(u);
+        if (rep.score < 70) {
+          linksFound++;
+          flagged = true;
+          findings.push(`Line ${idx + 1}: Risky URL (${u.slice(0, 48)}) — Score ${rep.score}/100`);
+          sanitized = sanitized.replaceAll(u, '[BLOCKED_UNSAFE_URL]');
+        }
+      });
+
+      const phones = line.match(phoneRegex) || [];
+      if (phones.length && /sbi|kyc|bank|bill|otp|loan|free|win/i.test(line)) {
+        phonesFound += phones.length;
+        flagged = true;
+        findings.push(`Line ${idx + 1}: Suspicious bank/scam mobile number(s)`);
+        phones.forEach((ph) => { sanitized = sanitized.replaceAll(ph, '[REDACTED_PHONE]'); });
+      }
+
+      const secs = line.match(secretRegex) || [];
+      if (secs.length) {
+        secretsFound += secs.length;
+        flagged = true;
+        findings.push(`Line ${idx + 1}: Sensitive credential / Aadhaar / PAN pattern`);
+        secs.forEach((s) => { sanitized = sanitized.replaceAll(s, '[AI_REDACTED_SECRET]'); });
+      }
+
+      if (!flagged && line.trim()) cleanLines++;
+    });
+
+    const totalIssues = linksFound + phonesFound + secretsFound;
+    const blob = new Blob([sanitized], { type: 'text/plain;charset=utf-8' });
+    this.sanitizedBlobUrl = URL.createObjectURL(blob);
+    this.sanitizedFilename = `ai-safe-${file.name}`;
+
+    AppState.lastFileReport = {
+      name: file.name,
+      metrics: {
+        clean: Math.max(1, cleanLines),
+        links: linksFound,
+        phones: phonesFound,
+        secrets: secretsFound,
+        metadata: 0
+      }
+    };
+    if (typeof InnoCharts !== 'undefined') InnoCharts.renderAll();
+
+    const te = AppState.lang === 'te';
+    const badgeCls = totalIssues > 0 ? 'iw-badge-danger' : 'iw-badge-safe';
+    if (statusBox) {
+      statusBox.innerHTML = `
+        <div class="p-4 rounded-xl ${badgeCls} text-xs space-y-2">
+          <div class="font-extrabold text-sm flex items-center gap-2">
+            <i class="fa-solid fa-${totalIssues > 0 ? 'triangle-exclamation' : 'circle-check'}"></i>
+            ${totalIssues > 0
+              ? (te ? `${totalIssues} ప్రమాదకర అంశాలు గుర్తించి శుభ్రపరిచాం!` : `${totalIssues} Risks Found & Auto-Sanitized!`)
+              : (te ? 'ఫైల్ సురక్షితంగా ఉంది!' : 'File Looks Clean & Safe!')}
+          </div>
+          <div>${te ? 'ఫైల్' : 'File'}: <strong>${this.escapeHtml(file.name)}</strong> (${lines.length} lines)</div>
+          ${findings.length ? `<ul class="list-disc list-inside space-y-0.5 opacity-90 max-h-28 overflow-y-auto">${findings.slice(0, 8).map((f) => `<li>${this.escapeHtml(f)}</li>`).join('')}</ul>` : ''}
+        </div>`;
+    }
+
+    if (dlBtn) {
+      dlBtn.href = this.sanitizedBlobUrl;
+      dlBtn.download = this.sanitizedFilename;
+      dlBtn.classList.remove('hidden');
+    }
+
+    if (typeof AudioSys !== 'undefined') AudioSys.playFeedbackChime(totalIssues === 0);
+    if (typeof speakMessage === 'function') {
+      speakMessage(
+        totalIssues > 0 ? `ఫైల్ స్కాన్ పూర్తయింది. ${totalIssues} అనుమానాస్పద అంశాలు తొలగించబడ్డాయి.` : 'మీ ఫైల్ సురక్షితంగా ఉంది.',
+        totalIssues > 0 ? `File scan complete. ${totalIssues} risky items were sanitized.` : 'Your file is clean and safe.'
+      );
+    }
+  },
+
+  loadTemplate(type) {
+    this.currentFileType = type;
+    const editor = document.getElementById('ai-file-editor');
+    const nameEl = document.getElementById('ai-editor-filename');
+    if (!editor || !nameEl) return;
+
+    if (type === 'config') {
+      nameEl.textContent = 'innowalls-config.json';
+      editor.value = JSON.stringify({
+        appName: 'InnoWalls',
+        language: AppState.lang,
+        theme: AppState.theme,
+        ageMode: AppState.ageMode,
+        firewallRules: AppState.firewallRules,
+        customBlockedDomains: AppState.customBlockedDomains || [],
+        emergencyContacts: ['112', '1930'],
+        updatedAt: new Date().toISOString()
+      }, null, 2);
+    } else if (type === 'css') {
+      nameEl.textContent = 'innowalls-theme.css';
+      editor.value = ThemeStudio.exportThemeCss();
+    } else if (type === 'report') {
+      nameEl.textContent = 'innowalls-safety-report.html';
+      editor.value = this.buildReportHtml();
+    }
+  },
+
+  buildReportHtml() {
+    const memberRows = AppState.familyMembers.map((m) =>
+      `<tr><td>${m.avatar} ${m.name} (${m.age})</td><td>${m.score}/100</td><td>${m.threatEn}</td></tr>`
+    ).join('');
+    const logRows = AppState.securityLogs.slice(0, 12).map((l) =>
+      `<li><strong>${l.time}</strong> [${l.type.toUpperCase()}] ${this.escapeHtml(l.text)}</li>`
+    ).join('');
+    return `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>InnoWalls Safety Report</title>
+<style>body{font-family:Arial,sans-serif;max-width:760px;margin:2rem auto;padding:1rem;background:#f8fafc;color:#0f172a}
+h1{color:#059669}table{width:100%;border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #cbd5e1;padding:8px;text-align:left}</style></head>
+<body>
+<h1>InnoWalls Family Digital Safety Report</h1>
+<p>Generated: ${new Date().toLocaleString()} | Family Score: <strong>${AppState.stats.familyScore}/100</strong> | Threats Blocked: <strong>${AppState.stats.threatsBlocked}</strong></p>
+<h2>Household Members</h2>
+<table><tr><th>Member</th><th>Safety Score</th><th>Latest Note</th></tr>${memberRows}</table>
+<h2>Recent Security Logs</h2>
+<ul>${logRows}</ul>
+</body></html>`;
+  },
+
+  // Let AI rewrite the active config/CSS file from natural language instructions
+  modifyEditorWithAI(promptText) {
+    const p = (promptText || '').trim();
+    const editor = document.getElementById('ai-file-editor');
+    if (!p || !editor) return;
+
+    const lower = p.toLowerCase();
+
+    // Theme changes inside file editor
+    if (/theme|color|light|dark|blue|green|purple|gold|warm|contrast|daylight|big|font/i.test(lower)) {
+      ThemeStudio.generateFromPrompt(p);
+      this.loadTemplate('css');
+      return;
+    }
+
+    // Add blocked domain rule
+    const blockMatch = lower.match(/block\s+([a-z0-9.-]+\.[a-z]{2,}|[a-z0-9_-]+)/i);
+    if (blockMatch && this.currentFileType === 'config') {
+      const dom = blockMatch[1].toLowerCase();
+      AppState.customBlockedDomains = AppState.customBlockedDomains || [];
+      if (!AppState.customBlockedDomains.includes(dom)) {
+        AppState.customBlockedDomains.push(dom);
+        localStorage.setItem('innowalls_blocked_domains', JSON.stringify(AppState.customBlockedDomains));
+      }
+      this.loadTemplate('config');
+      if (typeof showToast === 'function') showToast(`AI added "${dom}" to firewall blocklist file!`, 'safe');
+      return;
+    }
+
+    // Language switch inside config
+    if (/telugu|english/i.test(lower)) {
+      const targetLang = /telugu/i.test(lower) ? 'te' : 'en';
+      setLanguage(targetLang);
+      this.loadTemplate('config');
+      return;
+    }
+
+    // Generate report
+    if (/report|summary|export|log/i.test(lower)) {
+      this.loadTemplate('report');
+      if (typeof showToast === 'function') showToast('AI generated live HTML safety report!', 'safe');
+      return;
+    }
+
+    // Default: refresh current config with updated timestamp & note
+    if (this.currentFileType === 'config') {
+      try {
+        const obj = JSON.parse(editor.value);
+        obj.aiLastInstruction = p;
+        obj.updatedAt = new Date().toISOString();
+        editor.value = JSON.stringify(obj, null, 2);
+      } catch (e) {
+        this.loadTemplate('config');
+      }
+    } else if (this.currentFileType === 'css') {
+      editor.value += `\n/* AI Note: ${p} */\n`;
+    } else {
+      this.loadTemplate('report');
+    }
+    if (typeof showToast === 'function') showToast('AI updated the file editor!', 'safe');
+  },
+
+  applyEditorLive() {
+    const editor = document.getElementById('ai-file-editor');
+    if (!editor) return;
+    const content = editor.value;
+
+    if (this.currentFileType === 'config') {
+      try {
+        const cfg = JSON.parse(content);
+        if (cfg.language === 'te' || cfg.language === 'en') setLanguage(cfg.language);
+        if (cfg.theme) ThemeStudio.applyTheme(cfg.theme, null, true);
+        if (cfg.ageMode) switchAgeMode(cfg.ageMode, true);
+        if (Array.isArray(cfg.customBlockedDomains)) {
+          AppState.customBlockedDomains = cfg.customBlockedDomains;
+          localStorage.setItem('innowalls_blocked_domains', JSON.stringify(cfg.customBlockedDomains));
+        }
+        if (typeof showToast === 'function') showToast('Applied JSON config live to InnoWalls!', 'safe');
+      } catch (e) {
+        if (typeof showToast === 'function') showToast('Invalid JSON syntax — please fix before applying.', 'danger');
+      }
+    } else if (this.currentFileType === 'css') {
+      let tag = document.getElementById('ai-live-css-override');
+      if (!tag) {
+        tag = document.createElement('style');
+        tag.id = 'ai-live-css-override';
+        document.head.appendChild(tag);
+      }
+      tag.textContent = content;
+      setTimeout(() => InnoCharts.renderAll(), 40);
+      if (typeof showToast === 'function') showToast('Applied CSS theme file live!', 'safe');
+    } else {
+      const win = window.open('', '_blank');
+      if (win) {
+        win.document.write(content);
+        win.document.close();
+      }
+    }
+  },
+
+  downloadEditorFile() {
+    const editor = document.getElementById('ai-file-editor');
+    const nameEl = document.getElementById('ai-editor-filename');
+    if (!editor || !nameEl) return;
+    const blob = new Blob([editor.value], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nameEl.textContent.trim();
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  },
+
+  escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+};
+
+// ==========================================
+// 3. INNOMITRA: INSTANT CHATBOT + VOICE AI
+// ==========================================
+
+const InnoMitraAI = {
+  isOpen: false,
+  isListening: false,
+  autoSpeak: true,
+  recognition: null,
+  history: [],
+
+  init() {
+    this.apiKey = localStorage.getItem('innowalls_gemini_key') || '';
+    const keyInput = document.getElementById('ai-gemini-key-input');
+    if (keyInput && this.apiKey) keyInput.value = this.apiKey;
+    this.updateEngineBadge();
+
+    // Seed welcome message
+    if (!this.history.length) {
+      const te = AppState.lang === 'te';
+      this.appendMessage(
+        'ai',
+        te
+          ? 'నమస్కారం! నేను ఇన్నోమిత్ర AI. మీరు టైప్ చేయండి లేదా మైక్ నొక్కి మాట్లాడండి — నేను థీమ్ మార్చగలను, ఫైల్స్ స్కాన్/ఎడిట్ చేయగలను, లింక్‌లు చెక్ చేయగలను, SOS సైరన్ ఆన్ చేయగలను!'
+          : 'Hello! I am InnoMitra AI. Type or tap the mic to speak — I can change themes, edit & clean files, scan scam links, explain plots, switch age modes, or trigger SOS!'
+      );
+    }
+
+    this.setupSpeechRecognition();
+  },
+
+  setupSpeechRecognition() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) return;
+    this.recognition = new SpeechRecognition();
+    this.recognition.continuous = false;
+    this.recognition.interimResults = true;
+
+    this.recognition.onresult = (event) => {
+      let transcript = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        transcript += event.results[i][0].transcript;
+      }
+      const input = document.getElementById('chat-input');
+      if (input) input.value = transcript;
+      if (event.results[event.results.length - 1].isFinal && transcript.trim()) {
+        this.sendMessage(transcript.trim(), true);
+      }
+    };
+
+    this.recognition.onerror = (err) => {
+      this.setListeningState(false);
+      if (err.error === 'not-allowed') {
+        showToast('Microphone permission denied — please allow mic access.', 'danger');
+      }
+    };
+
+    this.recognition.onend = () => {
+      this.setListeningState(false);
+    };
+  },
+
+  toggleVoiceInput() {
+    if (!this.recognition) {
+      const te = AppState.lang === 'te';
+      showToast(te ? 'ఈ బ్రౌజర్‌లో వాయిస్ ఇన్‌పుట్ సపోర్ట్ లేదు. Chrome/Edge వాడండి.' : 'Voice recognition not supported here. Use Chrome/Edge.', 'warning');
+      return;
+    }
+    if (!this.isOpen) this.toggleDrawer(true);
+    if (this.isListening) {
+      this.recognition.stop();
+      this.setListeningState(false);
+    } else {
+      try {
+        this.recognition.lang = AppState.lang === 'te' ? 'te-IN' : 'en-IN';
+        this.recognition.start();
+        this.setListeningState(true);
+      } catch (e) {
+        this.setListeningState(false);
+      }
+    }
+  },
+
+  setListeningState(active) {
+    this.isListening = active;
+    const micBtn = document.getElementById('chat-mic-btn');
+    const wave = document.getElementById('voice-listening-bar');
+    const headerMic = document.getElementById('header-voice-btn');
+    if (micBtn) {
+      micBtn.classList.toggle('iw-btn-danger', active);
+      micBtn.classList.toggle('pulse-danger-ring', active);
+    }
+    if (headerMic) {
+      headerMic.classList.toggle('iw-badge-danger', active);
+    }
+    if (wave) wave.classList.toggle('hidden', !active);
+  },
+
+  toggleDrawer(forceState) {
+    const drawer = document.getElementById('chat-drawer');
+    if (!drawer) return;
+    this.isOpen = typeof forceState === 'boolean' ? forceState : !this.isOpen;
+    drawer.classList.toggle('hidden', !this.isOpen);
+    if (this.isOpen) {
+      setTimeout(() => {
+        const inp = document.getElementById('chat-input');
+        if (inp) inp.focus();
+      }, 120);
+    }
+  },
+
+  toggleAutoSpeak() {
+    this.autoSpeak = !this.autoSpeak;
+    const btn = document.getElementById('chat-speak-toggle');
+    if (btn) {
+      btn.innerHTML = this.autoSpeak
+        ? '<i class="fa-solid fa-volume-high"></i>'
+        : '<i class="fa-solid fa-volume-xmark"></i>';
+    }
+  },
+
+  toggleSettings() {
+    const panel = document.getElementById('chat-settings-panel');
+    if (panel) panel.classList.toggle('hidden');
+  },
+
+  saveApiKey() {
+    const inp = document.getElementById('ai-gemini-key-input');
+    this.apiKey = inp ? inp.value.trim() : '';
+    if (this.apiKey) localStorage.setItem('innowalls_gemini_key', this.apiKey);
+    else localStorage.removeItem('innowalls_gemini_key');
+    this.updateEngineBadge();
+    showToast(this.apiKey ? 'Gemini Live AI enabled!' : 'Using Instant Offline AI Engine.', 'safe');
+  },
+
+  updateEngineBadge() {
+    const badge = document.getElementById('chat-engine-badge');
+    if (!badge) return;
+    badge.textContent = this.apiKey ? 'Gemini Live' : 'Instant AI';
+  },
+
+  appendMessage(role, text, actionChips = []) {
+    const body = document.getElementById('chat-messages');
+    if (!body) return;
+    const div = document.createElement('div');
+    div.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'}`;
+
+    const bubble = document.createElement('div');
+    bubble.className = `${role === 'user' ? 'chat-bubble-user' : 'chat-bubble-ai'} px-3.5 py-2.5 text-xs leading-relaxed max-w-[88%] whitespace-pre-wrap`;
+    bubble.textContent = text;
+
+    if (actionChips.length && role === 'ai') {
+      const chipWrap = document.createElement('div');
+      chipWrap.className = 'flex flex-wrap gap-1.5 mt-2';
+      actionChips.forEach((chip) => {
+        const b = document.createElement('button');
+        b.className = 'px-2 py-1 rounded-lg text-[10px] font-bold iw-btn-ghost';
+        b.textContent = chip.label;
+        b.onclick = chip.onClick;
+        chipWrap.appendChild(b);
+      });
+      bubble.appendChild(chipWrap);
+    }
+
+    div.appendChild(bubble);
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+    this.history.push({ role, text });
+  },
+
+  async sendMessage(rawText, fromVoice = false) {
+    const input = document.getElementById('chat-input');
+    const text = (rawText !== undefined ? rawText : (input ? input.value : '')).trim();
+    if (!text) return;
+    if (input) input.value = '';
+
+    this.appendMessage('user', text);
+
+    // 1. First execute local instant intents/commands (themes, files, navigation, scans, SOS)
+    const localReply = this.handleLocalIntent(text);
+    if (localReply) {
+      this.appendMessage('ai', localReply.text, localReply.chips || []);
+      if (this.autoSpeak || fromVoice) {
+        speakMessage(localReply.speakTe || localReply.text, localReply.speakEn || localReply.text);
+      }
+      return;
+    }
+
+    // 2. If user configured a Gemini API key, call live Gemini Interactions API
+    if (this.apiKey) {
+      this.appendMessage('ai', AppState.lang === 'te' ? 'ఆలోచిస్తున్నాను...' : 'Thinking...');
+      const body = document.getElementById('chat-messages');
+      const loadingNode = body ? body.lastChild : null;
+      const cloudText = await this.callGeminiRest(text);
+      if (loadingNode) loadingNode.remove();
+      this.appendMessage('ai', cloudText);
+      if (this.autoSpeak || fromVoice) speakMessage(cloudText, cloudText);
+      return;
+    }
+
+    // 3. Smart fallback knowledge response
+    const fallback = AppState.lang === 'te'
+      ? 'నేను ఇన్నోమిత్ర AI. మీరు ఇవి అడగవచ్చు:\n• "డేలైట్ థీమ్ పెట్టు" లేదా "నీలం థీమ్"\n• "SBI KYC SMS నిజమా?"\n• "http://free-fire-free-diamonds.top చెక్ చేయి"\n• "పెద్దల మోడ్ ఆన్ చేయి"\n• "ఫైల్ స్కాన్ ఓపెన్ చేయి"\n• "SOS సైరన్ మోగించు"'
+      : 'I can help right away! Try asking:\n• "Change theme to daylight" or "cyber purple theme"\n• "Check http://free-fire-free-diamonds.top"\n• "Open AI file studio" or "export report"\n• "Switch to elder mode"\n• "Is SBI KYC SMS real?"\n• "Show threat plots" or "trigger SOS"';
+    this.appendMessage('ai', fallback);
+    if (this.autoSpeak || fromVoice) speakMessage(fallback, fallback);
+  },
+
+  async callGeminiRest(userText) {
+    try {
+      const sys = `You are InnoMitra, a concise helpful cyber safety assistant inside InnoWalls (a bilingual Telugu + English family digital safety app for ages 10 to 70 in Andhra Pradesh). Reply clearly in ${AppState.lang === 'te' ? 'Telugu' : 'English'} in under 80 words. Current stats: Family Score ${AppState.stats.familyScore}/100, Threats Blocked ${AppState.stats.threatsBlocked}.`;
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': this.apiKey
+        },
+        body: JSON.stringify({
+          model: 'gemini-3.8-flash',
+          input: `${sys}\n\nUser: ${userText}`
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (Array.isArray(data.steps)) {
+        const parts = [];
+        data.steps.forEach((step) => {
+          if (step.type === 'model_output' && Array.isArray(step.content)) {
+            step.content.forEach((c) => { if (c.type === 'text' && c.text) parts.push(c.text); });
+          }
+        });
+        if (parts.length) return parts.join('\n').trim();
+      }
+      if (Array.isArray(data.outputs) && data.outputs.length && data.outputs[data.outputs.length - 1].text) {
+        return data.outputs[data.outputs.length - 1].text;
+      }
+      return 'Received an unexpected response format from Gemini API.';
+    } catch (err) {
+      return `Live Gemini error (${err.message}). Check your API key or internet — local instant commands still work offline!`;
+    }
+  },
+
+  handleLocalIntent(text) {
+    const t = text.toLowerCase();
+    const te = AppState.lang === 'te';
+
+    // 1. Direct URL / UPI scan inside chat
+    if (/https?:\/\/\S+|upi:\/\/\S+|\.(xyz|top|click|apk|tk|site)/i.test(text)) {
+      const input = document.getElementById('trust-input');
+      if (input) input.value = text;
+      switchWall('wall4');
+      const report = runTrustAnalysis(text);
+      return {
+        text: te
+          ? `స్కాన్ ఫలితం: ${report.score}/100 — ${report.verdictTe}\n${report.reasonsTe[0]}`
+          : `Scan Result: ${report.score}/100 — ${report.verdictEn}\n${report.reasonsEn[0]}`,
+        speakTe: report.voiceTe,
+        speakEn: report.voiceEn
+      };
+    }
+
+    // 2. Theme commands
+    if (/theme|color|colour|daylight|dark mode|light mode|sapphire|heritage|high contrast|purple|forest|teal|rose|pink|థీమ్|రంగు|తెలుపు|నలుపు|నీలం/i.test(t)) {
+      const res = ThemeStudio.generateFromPrompt(text);
+      const name = te ? res.labelTe : res.labelEn;
+      return {
+        text: te
+          ? `అద్భుతం! "${name}" థీమ్ అప్లై చేయబడింది. అన్ని గ్రాఫ్‌లు మరియు కార్డ్స్ కొత్త రంగులకు మారాయి.`
+          : `Done! Applied "${name}" theme across the whole app and updated every live plot.`,
+        chips: [{ label: te ? 'CSS ఫైల్ డౌన్‌లోడ్' : 'Open Theme CSS', onClick: () => { switchWall('studio'); AiFileStudio.loadTemplate('css'); } }]
+      };
+    }
+
+    // 3. File editing / cleaning / export commands
+    if (/file|exif|photo|report|export|config|css|json|clean|sanitize|ఫైల్|ఫోటో|రిపోర్ట్/i.test(t)) {
+      switchWall('studio');
+      if (/report|summary|రిపోర్ట్/i.test(t)) {
+        AiFileStudio.loadTemplate('report');
+      } else if (/css|theme/i.test(t)) {
+        AiFileStudio.loadTemplate('css');
+      } else {
+        AiFileStudio.modifyEditorWithAI(text);
+      }
+      return {
+        text: te
+          ? 'AI ఫైల్ & థీమ్ స్టూడియో ఓపెన్ చేశాను! అక్కడ ఫోటో EXIF తొలగించవచ్చు, టెక్స్ట్/SMS ఫైల్స్ స్కాన్ చేయవచ్చు లేదా కస్టమ్ ఫైల్ డౌన్‌లోడ్ చేయవచ్చు.'
+          : 'Opened AI File & Theme Studio! Upload a photo to strip EXIF metadata, scan a .txt/SMS log, or customize & download your config/CSS/report files.',
+        chips: [{ label: te ? 'ఫైల్ అప్‌లోడ్' : 'Upload File', onClick: () => AiFileStudio.triggerFileUpload() }]
+      };
+    }
+
+    // 4. SOS / Emergency / Siren
+    if (/stop siren|silence|ఆపు|సైరన్ ఆపు/i.test(t)) {
+      SosManager.silenceEmergency();
+      return { text: te ? 'SOS సైరన్ ఆపబడింది.' : 'Emergency siren silenced.' };
+    }
+    if (/\bsos\b|emergency|help me|siren|danger|సైరన్|అత్యవసర|సహాయం/i.test(t)) {
+      SosManager.triggerEmergency();
+      return { text: te ? 'అత్యవసర SOS సైరన్ ప్రారంభమైంది! వాట్సాప్ & SMS 112 లింక్స్ సిద్ధంగా ఉన్నాయి.' : 'Emergency SOS triggered! Siren active with WhatsApp GPS & SMS 112 ready.' };
+    }
+
+    // 5. Fake Call
+    if (/fake call|escape call|నకిలీ కాల్|ఫేక్ కాల్/i.test(t)) {
+      switchWall('wall2');
+      FakeCallSimulator.schedule('Mother (అమ్మ)', 5);
+      return { text: te ? '5 సెకన్లలో అమ్మ నుండి నకిలీ కాల్ వస్తుంది!' : 'Scheduling a fake escape call from Mother in 5 seconds!' };
+    }
+
+    // 6. No signal mode
+    if (/no signal|offline mode|సిగ్నల్ లేదు|ఆఫ్‌లైన్/i.test(t)) {
+      if (!AppState.isNoSignal) SosManager.toggleNoSignalMode();
+      return { text: te ? 'సిగ్నల్ లేని ప్రాంతం (ఆఫ్‌లైన్ SOS) మోడ్ ఆన్ చేయబడింది.' : 'No-Signal Offline Relay mode is now active.' };
+    }
+
+    // 7. Age Modes
+    if (/elder|grand|old|senior|పెద్దల|తాత|వృద్ధుల/i.test(t)) {
+      switchAgeMode('elder');
+      return { text: te ? 'పెద్దల మోడ్ ఆన్ చేయబడింది — పెద్ద బటన్లు మరియు వాయిస్ అలర్ట్స్ సిద్ధం.' : 'Switched to Elder Mode with oversized buttons and voice alerts.' };
+    }
+    if (/kid|child|gaming mode|పిల్లల/i.test(t)) {
+      switchAgeMode('kid');
+      return { text: te ? 'పిల్లల మోడ్ ఆన్ చేయబడింది — గేమింగ్ స్కామ్ రక్షణ సిద్ధం.' : 'Switched to Kid Mode with Gaming Scam Shield.' };
+    }
+    if (/youth|teen|college|యువత/i.test(t)) {
+      switchAgeMode('youth');
+      return { text: te ? 'యువత మోడ్ ఆన్ చేయబడింది — యాంటీ-మార్ఫింగ్ & 1930 సహాయం సిద్ధం.' : 'Switched to Youth Mode with Anti-Morphing defense & 1930 helpline.' };
+    }
+    if (/parent|admin|తల్లిదండ్రుల/i.test(t)) {
+      switchAgeMode('parent');
+      return { text: te ? 'తల్లిదండ్రుల అడ్మిన్ మోడ్ ఆన్ చేయబడింది.' : 'Switched to Parent Admin Mode.' };
+    }
+
+    // 8. Language switch
+    if (/speak telugu|switch.*telugu|in telugu|తెలుగులో/i.test(t)) {
+      setLanguage('te');
+      return { text: 'భాష తెలుగులోకి మార్చబడింది! నేను మీకు ఎలా సహాయం చేయగలను?' };
+    }
+    if (/speak english|switch.*english|in english|ఇంగ్లీష్/i.test(t)) {
+      setLanguage('en');
+      return { text: 'Language switched to English! How can I help protect your family?' };
+    }
+
+    // 9. Navigation & plots
+    if (/firewall|traffic|block|ఫైర్‌వాల్/i.test(t)) {
+      switchWall('wall1');
+      return { text: te ? 'వాల్ 1 ఫైర్‌వాల్ మరియు లైవ్ ట్రాఫిక్ గ్రాఫ్ ఓపెన్ చేశాను.' : 'Opened Wall 1 Firewall with the live streaming traffic plot.' };
+    }
+    if (/family|dashboard|chart|plot|graph|stats|గ్రాఫ్|ప్లాట్|కుటుంబం/i.test(t)) {
+      switchWall('family');
+      return {
+        text: te
+          ? `కుటుంబ డాష్‌బోర్డ్ ఓపెన్ చేశాను! కుటుంబ స్కోర్: ${AppState.stats.familyScore}/100, బ్లాక్ చేసిన ముప్పులు: ${AppState.stats.threatsBlocked}.`
+          : `Opened Family Dashboard! Overall Score: ${AppState.stats.familyScore}/100, Threats Blocked: ${AppState.stats.threatsBlocked}. All 3 live plots are updated.`
+      };
+    }
+    if (/bank|fintech|loan|kyc|upi|బ్యాంక్|లోన్/i.test(t)) {
+      if (/real|safe|fake|how|ఎలా|నిజమా/i.test(t)) {
+        return {
+          text: te
+            ? 'అసలు బ్యాంకులు ఎప్పుడూ 10 అంకెల మొబైల్ నంబర్ నుండి KYC లింక్ పంపవు లేదా డబ్బులు రావడానికి UPI PIN అడగవు. అధికారిక TRAI హెడర్ (ఉదా: VK-SBIINB) మాత్రమే నమ్మండి.'
+            : 'Real banks NEVER send KYC links from 10-digit mobile numbers or ask for your UPI PIN to receive money. Trust only official TRAI headers (e.g., VK-SBIINB).',
+          chips: [{ label: te ? 'వాల్ 3 ఓపెన్ చేయి' : 'Open Fintech Wall', onClick: () => switchWall('wall3') }]
+        };
+      }
+      switchWall('wall3');
+      return { text: te ? 'వాల్ 3 బ్యాంక్ & లోన్ యాప్ రక్షణ ఓపెన్ చేశాను.' : 'Opened Wall 3 Fintech & Bank Shield.' };
+    }
+    if (/password|privacy|morph|1930|పాస్‌వర్డ్|గోప్యత/i.test(t)) {
+      if (/1930|morph|blackmail|బ్లాక్‌మెయిల్/i.test(t)) {
+        return {
+          text: te
+            ? 'ఫోటో మార్ఫింగ్ లేదా బ్లాక్‌మెయిల్ జరిగితే ఒక్క రూపాయి కూడా చెల్లించకండి. వెంటనే 1930 హెల్ప్‌లైన్‌కు కాల్ చేసి cybercrime.gov.in లో ఫిర్యాదు చేయండి.'
+            : 'If someone blackmails you with morphed photos, NEVER pay them. Save screenshots and immediately call 1930 or report at cybercrime.gov.in.'
+        };
+      }
+      switchWall('wall5');
+      return { text: te ? 'వాల్ 5 గోప్యత మరియు పాస్‌వర్డ్ ఎంట్రోపీ గ్రాఫ్ ఓపెన్ చేశాను.' : 'Opened Wall 5 Privacy & Password Entropy Plot.' };
+    }
+
+    // 10. Quick reset
+    if (/reset|రీసెట్/i.test(t)) {
+      resetDemoForJudge();
+      return { text: te ? 'డెమో రీసెట్ పూర్తయింది!' : 'Demo state reset for the next judge!' };
+    }
+
+    // 11. Greetings
+    if (/^(hi|hello|hey|namaste|namaskaram|హలో|నమస్కారం)/i.test(t)) {
+      return {
+        text: te
+          ? 'నమస్కారం! నేను ఇన్నోమిత్ర AI. మీ కుటుంబాన్ని సైబర్ మోసాల నుండి రక్షించడానికి సిద్ధంగా ఉన్నాను.'
+          : 'Namaste! I am InnoMitra AI. Ask me to change themes, scan links, clean files, explain plots, or switch modes!'
+      };
+    }
+
+    return null;
+  }
+};
+
+</script>
+  <script>
+/**
+ * InnoWalls 2.0 - Core Application Engine
+ * 5 Protection Walls + Live Working Plots + Multi-Theme + AI Files + Voice AI + Instant Chatbot
+ */
+
+// ==========================================
+// 1. STATE & USER PROFILES
+// ==========================================
+
+const DEFAULT_USERS = {
+  arjun: { id: 'arjun', name: 'Arjun (అర్జున్)', age: 11, role: 'kid', mode: 'kid', avatar: '👦', titleEn: 'School Student', titleTe: 'విద్యార్థి' },
+  sneha: { id: 'sneha', name: 'Sneha (స్నేహ)', age: 19, role: 'youth', mode: 'youth', avatar: '👩', titleEn: 'College Student', titleTe: 'కాలేజీ విద్యార్థి' },
+  ravi: { id: 'ravi', name: 'Ravi (రవి)', age: 42, role: 'parent', mode: 'parent', avatar: '👨', titleEn: 'Family Admin', titleTe: 'కుటుంబ పెద్ద' },
+  venkat: { id: 'venkat', name: 'Venkat Rao (వెంకట్రావు)', age: 68, role: 'elder', mode: 'elder', avatar: '👴', titleEn: 'Grandparent', titleTe: 'తాతగారు' }
+};
+
+function safeJsonParse(str, fallback) {
+  try {
+    return str ? JSON.parse(str) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+const AppState = {
+  lang: localStorage.getItem('innowalls_lang') || 'te',
+  theme: localStorage.getItem('innowalls_theme') || 'navy',
+  currentUser: safeJsonParse(localStorage.getItem('innowalls_user'), DEFAULT_USERS.ravi),
+  ageMode: localStorage.getItem('innowalls_mode') || 'parent',
+  activeWall: 'wall4',
+  isSosActive: false,
+  isNoSignal: false,
+  firewallRules: { malicious: true, gamingScams: true, adult: true, apkGuard: true },
+  customBlockedDomains: safeJsonParse(localStorage.getItem('innowalls_blocked_domains'), []),
+  stats: { threatsBlocked: 47, trustScans: 128, familyScore: 96 },
+  fintechMetrics: { safeHeaders: 9, fakeBanks: 6, illegalLoans: 4, approvedLoans: 7, unverified: 3 },
+  threatCategories: { phishing: 16, kyc: 12, gaming: 11, loans: 8, safe: 54 },
+  weekly: {
+    safe: [14, 18, 16, 22, 25, 29, 24],
+    blocked: [5, 7, 4, 9, 8, 11, 6]
+  },
+  telemetry: {
+    labels: ['10s', '20s', '30s', '40s', '50s', '60s', '70s', '80s'],
+    allowed: [22, 26, 19, 24, 28, 25, 21, 27],
+    blocked: [1, 2, 0, 3, 1, 2, 1, 1]
+  },
+  pendingBlockedSpike: 0,
+  lastTrustFactors: [
+    { labelEn: 'Verified UPI VPA', labelTe: 'ధృవీకరించిన UPI', points: 48, kind: 'safe', noteEn: 'Known local merchant pattern', noteTe: 'స్థానిక వ్యాపారి ధృవీకరణ' },
+    { labelEn: 'Clean Protocol', labelTe: 'సురక్షిత ప్రోటోకాల్', points: 30, kind: 'safe', noteEn: 'No HTTP downgrade found', noteTe: 'ప్రమాదకర HTTP లేదు' },
+    { labelEn: 'No Urgency Traps', labelTe: 'భయపెట్టే పదాలు లేవు', points: 20, kind: 'safe', noteEn: 'Zero KYC/lottery keywords', noteTe: 'మోసపూరిత పదాలు లేవు' }
+  ],
+  lastPasswordEntropy: 0,
+  lastFileReport: {
+    name: 'sample-sms-log.txt',
+    metrics: { clean: 18, links: 3, phones: 2, secrets: 1, metadata: 4 }
+  },
+  familyMembers: [
+    { id: 'arjun', name: 'Arjun', age: 11, role: 'kid', score: 92, avatar: '👦', threatEn: '1 gaming scam blocked today', threatTe: '1 గేమింగ్ స్కామ్ బ్లాక్ చేయబడింది' },
+    { id: 'sneha', name: 'Sneha', age: 19, role: 'youth', score: 98, avatar: '👩', threatEn: 'Photo privacy active', threatTe: 'ఫోటో ప్రైవసీ ఆన్‌లో ఉంది' },
+    { id: 'ravi', name: 'Ravi', age: 42, role: 'parent', score: 99, avatar: '👨', threatEn: 'Firewall 100% active', threatTe: 'ఫైర్‌వాల్ 100% యాక్టివ్' },
+    { id: 'venkat', name: 'Venkat Rao', age: 68, role: 'elder', score: 94, avatar: '👴', threatEn: '1 fake SBI call blocked', threatTe: 'నకిలీ SBI కాల్ బ్లాక్ చేయబడింది' }
+  ],
+  securityLogs: [
+    { time: '14:32', type: 'block', text: 'Blocked malicious APK: free-fire-unlimited-diamonds.apk' },
+    { time: '13:10', type: 'warn', text: 'Flagged SMS from +91 9482012345 (Fake Electricity Bill)' },
+    { time: '10:05', type: 'safe', text: 'Verified UPI Merchant: Raghava Kirana Store (Trust: 98/100)' }
+  ],
+  offlineQueue: safeJsonParse(localStorage.getItem('innowalls_offline_queue'), [])
+};
+
+// ==========================================
+// 2. BILINGUAL DICTIONARY (Telugu & English)
+// ==========================================
+
+const I18N = {
+  te: {
+    app_title: 'ఇన్నో వాల్స్',
+    app_subtitle: '10 నుండి 70 ఏళ్ల వరకు ప్రతి ఒక్కరికీ AI డిజిటల్ రక్షణ గోడ',
+    wall_trust: 'వాల్ 4: నమ్మక స్కోర్',
+    wall_firewall: 'వాల్ 1: ఫైర్‌వాల్',
+    wall_safety: 'వాల్ 2: భద్రత & SOS',
+    wall_fintech: 'వాల్ 3: బ్యాంక్ రక్షణ',
+    wall_privacy: 'వాల్ 5: గోప్యత',
+    nav_family: 'కుటుంబం & ప్లాట్స్',
+    nav_studio: 'AI థీమ్ & ఫైల్స్',
+    mode_kid: 'పిల్లలు',
+    mode_youth: 'యువత',
+    mode_parent: 'పెద్దలు',
+    mode_elder: 'వృద్ధులు',
+    btn_sos: 'అత్యవసర SOS',
+    btn_no_signal: 'సిగ్నల్ లేదు',
+    btn_scan_qr: 'కెమెరా QR స్కాన్',
+    btn_stop_scan: 'కెమెరా ఆపండి',
+    btn_analyze: 'వెరిఫై చేయండి',
+    btn_fake_call: 'నకిలీ కాల్ ఎస్కేప్ (Fake Call)',
+    input_trust_placeholder: 'ఏదైనా లింక్, వెబ్‌సైట్, ఫోన్ నంబర్ లేదా SMS ఇక్కడ పేస్ట్ చేయండి...',
+    trust_score_label: 'నమ్మక స్కోర్ విశ్లేషణ',
+    props_title: 'హ్యాకథాన్ జడ్జ్ టెస్ట్ కార్డ్స్:',
+    firewall_title: 'లైవ్ ఫైర్‌వాల్ రక్షణ స్థితి',
+    firewall_subtitle: 'ఫోన్‌లోకి వచ్చే హానికరమైన డేటాను ఆటోమేటిక్‌గా అడ్డుకుంటుంది',
+    firewall_test_placeholder: 'యాప్ లేదా వెబ్‌సైట్ పేరు (ఉదా: hack-diamonds.apk)...',
+    firewall_test_btn: 'ట్రాఫిక్ టెస్ట్',
+    safety_title: 'వ్యక్తిగత రక్షణ & అత్యవసర సహాయం',
+    safety_helpline: 'జాతీయ సైబర్ క్రైమ్ హెల్ప్‌లైన్: 1930',
+    fintech_title: 'బ్యాంక్, లోన్ & UPI మోసాల నివారణ',
+    fintech_desc: 'నకిలీ కరెంట్ బిల్లు, ఫేక్ లోన్ యాప్‌లు మరియు నకిలీ కాల్స్ నుండి రక్షణ',
+    privacy_title: 'గోప్యత & ఫోటో మార్ఫింగ్ నివారణ',
+    privacy_desc: 'పాస్‌వర్డ్ బలం తనిఖీ మరియు ఫోటో లొకేషన్ తొలగింపు',
+    studio_title: 'AI థీమ్ & ఫైల్ స్టూడియో',
+    studio_subtitle: 'థీమ్ మార్చండి, ఫైల్స్ స్కాన్/క్లీన్ చేయండి మరియు AI తో కాన్ఫిగ్/రిపోర్ట్ ఫైల్స్ డౌన్‌లోడ్ చేయండి',
+    login_title: 'ఇన్నో వాల్స్ లాగిన్',
+    login_subtitle: 'మీ కుటుంబ భద్రతా ఖాతాలోకి ప్రవేశించండి',
+    login_demo_profiles: 'డెమో ప్రొఫైల్ ఎంచుకోండి (1-క్లిక్):'
+  },
+  en: {
+    app_title: 'InnoWalls',
+    app_subtitle: "India's First Vernacular AI Digital Trust App (Ages 10 to 70)",
+    wall_trust: 'Wall 4: Trust Score',
+    wall_firewall: 'Wall 1: Firewall',
+    wall_safety: 'Wall 2: Safety & SOS',
+    wall_fintech: 'Wall 3: Bank Shield',
+    wall_privacy: 'Wall 5: Privacy',
+    nav_family: 'Family & Plots',
+    nav_studio: 'AI Theme & Files',
+    mode_kid: 'Kid Mode',
+    mode_youth: 'Youth',
+    mode_parent: 'Parent',
+    mode_elder: 'Elder',
+    btn_sos: 'Emergency SOS',
+    btn_no_signal: 'No Signal',
+    btn_scan_qr: 'Scan QR Camera',
+    btn_stop_scan: 'Stop Camera',
+    btn_analyze: 'Verify Link / SMS',
+    btn_fake_call: 'Fake Call Escape',
+    input_trust_placeholder: 'Paste any link, website, phone number, UPI ID or SMS here...',
+    trust_score_label: 'Trust Score Analysis',
+    props_title: 'Hackathon Judge Test Cards:',
+    firewall_title: 'Live Firewall Protection',
+    firewall_subtitle: 'Active packet inspection shielding every device connection',
+    firewall_test_placeholder: 'Type domain or APK (e.g., hack-diamonds.apk)...',
+    firewall_test_btn: 'Test Traffic',
+    safety_title: 'Personal Safety & SOS Shield',
+    safety_helpline: 'National Cyber Crime Helpline: 1930',
+    fintech_title: 'Fintech, Loan & Bank Protection',
+    fintech_desc: 'Detect fake KYC SMS, 7-day extortion loan apps, and UPI traps',
+    privacy_title: 'Privacy & Password Shield',
+    privacy_desc: 'Password entropy analyzer and photo EXIF geotag sanitizer',
+    studio_title: 'AI Theme & File Studio',
+    studio_subtitle: 'Switch themes with AI, sanitize uploaded photos/text files, and export live config/CSS/reports',
+    login_title: 'InnoWalls Sign In',
+    login_subtitle: 'Access your family digital trust dashboard',
+    login_demo_profiles: 'Quick Demo Profile (1-Click):'
+  }
+};
+
+// ==========================================
+// 3. TOAST NOTIFICATION HELPER
+// ==========================================
+
+let toastTimer = null;
+function showToast(message, kind = 'safe') {
+  const el = document.getElementById('iw-toast');
+  if (!el) return;
+  el.textContent = message;
+  el.className = `fixed top-20 left-1/2 -translate-x-1/2 z-[80] px-4 py-2.5 rounded-xl text-xs font-bold shadow-2xl transition-all duration-200 ${
+    kind === 'danger' ? 'iw-badge-danger' : kind === 'warning' ? 'iw-badge-warning' : 'iw-badge-safe'
+  }`;
+  el.style.backgroundColor = 'var(--bg-surface)';
+  el.classList.remove('hidden');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+// ==========================================
+// 4. WEB AUDIO SYNTHESIZER (100% OFFLINE)
+// ==========================================
+
+class AudioSynthesizer {
+  constructor() {
+    this.ctx = null;
+    this.sirenOsc = null;
+    this.sirenModulator = null;
+    this.sirenGain = null;
+    this.ringInterval = null;
+  }
+
+  init() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  }
+
+  startEmergencySiren() {
+    this.init();
+    if (!this.ctx) return;
+    this.stopEmergencySiren();
+    const t = this.ctx.currentTime;
+    this.sirenOsc = this.ctx.createOscillator();
+    this.sirenOsc.type = 'sawtooth';
+    this.sirenOsc.frequency.setValueAtTime(700, t);
+
+    this.sirenModulator = this.ctx.createOscillator();
+    this.sirenModulator.type = 'sine';
+    this.sirenModulator.frequency.setValueAtTime(2.5, t);
+    const modGain = this.ctx.createGain();
+    modGain.gain.setValueAtTime(260, t);
+    this.sirenModulator.connect(modGain);
+    modGain.connect(this.sirenOsc.frequency);
+
+    this.sirenGain = this.ctx.createGain();
+    this.sirenGain.gain.setValueAtTime(0.32, t);
+    this.sirenOsc.connect(this.sirenGain);
+    this.sirenGain.connect(this.ctx.destination);
+
+    this.sirenModulator.start();
+    this.sirenOsc.start();
+  }
+
+  stopEmergencySiren() {
+    ['sirenOsc', 'sirenModulator', 'sirenGain'].forEach((k) => {
+      if (this[k]) {
+        try { if (this[k].stop) this[k].stop(); this[k].disconnect(); } catch (e) {}
+        this[k] = null;
+      }
+    });
+  }
+
+  startPhoneRingtone() {
+    this.init();
+    if (!this.ctx) return;
+    this.stopPhoneRingtone();
+    const burst = () => {
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime;
+      const o1 = this.ctx.createOscillator();
+      const o2 = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      o1.frequency.setValueAtTime(400, t);
+      o2.frequency.setValueAtTime(450, t);
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.18, t + 0.08);
+      g.gain.setValueAtTime(0.18, t + 1.7);
+      g.gain.linearRampToValueAtTime(0, t + 1.9);
+      o1.connect(g); o2.connect(g); g.connect(this.ctx.destination);
+      o1.start(t); o2.start(t); o1.stop(t + 1.95); o2.stop(t + 1.95);
+    };
+    burst();
+    this.ringInterval = setInterval(burst, 3800);
+  }
+
+  stopPhoneRingtone() {
+    if (this.ringInterval) { clearInterval(this.ringInterval); this.ringInterval = null; }
+  }
+
+  playFeedbackChime(isSafe) {
+    this.init();
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    if (isSafe) {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, t);
+      osc.frequency.setValueAtTime(659.25, t + 0.11);
+      osc.frequency.setValueAtTime(783.99, t + 0.22);
+      gain.gain.setValueAtTime(0.22, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.65);
+      osc.connect(gain); gain.connect(this.ctx.destination);
+      osc.start(t); osc.stop(t + 0.7);
+    } else {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, t);
+      osc.frequency.linearRampToValueAtTime(140, t + 0.3);
+      gain.gain.setValueAtTime(0.26, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+      osc.connect(gain); gain.connect(this.ctx.destination);
+      osc.start(t); osc.stop(t + 0.48);
+    }
+  }
+}
+
+const AudioSys = new AudioSynthesizer();
+
+// ==========================================
+// 5. SPEECH SYNTHESIS (Telugu & English)
+// ==========================================
+
+function speakMessage(textTe, textEn) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const isTe = AppState.lang === 'te';
+  const utterance = new SpeechSynthesisUtterance(isTe ? textTe : textEn);
+  utterance.rate = 0.96;
+  const voices = window.speechSynthesis.getVoices();
+  if (isTe) {
+    const v = voices.find((x) => x.lang.startsWith('te') || x.name.toLowerCase().includes('telugu'));
+    utterance.voice = v || voices.find((x) => x.lang.includes('IN')) || null;
+    utterance.lang = v ? 'te-IN' : 'en-IN';
+  } else {
+    const v = voices.find((x) => x.lang.startsWith('en-IN') || x.lang.startsWith('en'));
+    if (v) utterance.voice = v;
+    utterance.lang = 'en-IN';
+  }
+  window.speechSynthesis.speak(utterance);
+}
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+// ==========================================
+// 6. REAL-TIME PHISHING & SCAM ENGINE
+// ==========================================
+
+const PhishingEngine = {
+  brandSpoofs: [
+    { brand: 'SBI / YONO', regex: /(sbi|yono|statebank)[\w.-]*(kyc|verify|update|login|pan|reward)/i },
+    { brand: 'HDFC Bank', regex: /(hdfc|hdfcbk)[\w.-]*(login|netbanking|kyc|card|points)/i },
+    { brand: 'Electricity (APEPDCL/APCPDCL)', regex: /(apepdcl|apcpdcl|tgspdcl|bijli|electricity)[\w.-]*(bill|cut|disconnect|tonight)/i },
+    { brand: 'Free Fire / BGMI', regex: /(freefire|free-fire|bgmi|pubg)[\w.-]*(diamond|unlimited|uc|hack|reward|claim)/i },
+    { brand: 'UPI / Payment', regex: /(phonepe|paytm|gpay|googlepay)[\w.-]*(reward|cashback|lottery|claim|win)/i }
+  ],
+  suspiciousTlds: ['.xyz', '.top', '.click', '.tk', '.site', '.work', '.cf', '.gq', '.ml', '.buzz', '.live', '.link'],
+  urgencyWords: ['kyc', 'pan card', 'account blocked', 'electricity bill', 'power cut', 'disconnect', 'free diamonds', 'lottery', 'winner', 'urgent', 'within 24 hours', 'part time job', 'telegram task', 'mod apk', 'free-uc'],
+
+  analyze(input) {
+    const text = (input || '').trim();
+    if (!text) {
+      return {
+        score: 100, status: 'safe',
+        verdictTe: 'పరిశీలనకు సిద్ధంగా ఉంది', verdictEn: 'Awaiting Input',
+        reasonsTe: ['దయచేసి ఏదైనా లింక్, SMS లేదా ఫోన్ నంబర్ ఇవ్వండి.'],
+        reasonsEn: ['Paste any URL, phone number, UPI ID, or SMS text to inspect.'],
+        factors: [{ labelEn: 'Ready', labelTe: 'సిద్ధం', points: 50, kind: 'safe', noteEn: 'Waiting for payload', noteTe: 'ఇన్‌పుట్ కోసం వేచి ఉంది' }],
+        voiceTe: 'దయచేసి లింక్ లేదా ఫోన్ నంబర్ ఇవ్వండి.',
+        voiceEn: 'Please enter a link or phone number.'
+      };
+    }
+
+    let score = 100;
+    const reasonsTe = [];
+    const reasonsEn = [];
+    const factors = [];
+
+    // UPI URI inspection
+    if (text.startsWith('upi://')) {
+      const pa = decodeURIComponent((text.match(/pa=([^&]+)/i) || ['', ''])[1]);
+      const pn = decodeURIComponent((text.match(/pn=([^&]+)/i) || ['', 'Merchant'])[1]);
+      if (/refund|support|lottery|kyc|claim|reward/i.test(pa)) {
+        score = 22;
+        reasonsTe.push(`అనుమానాస్పద UPI హ్యాండిల్ (${pa}). రిఫండ్/లాటరీ పేరుతో మోసం కావచ్చు.`);
+        reasonsEn.push(`Suspicious UPI handle (${pa}) mimicking refund/lottery scam.`);
+        factors.push({ labelEn: 'Risky UPI Handle', labelTe: 'అనుమానాస్పద UPI', points: -55, kind: 'danger', noteEn: pa, noteTe: pa });
+      } else {
+        score = 98;
+        reasonsTe.push(`ధృవీకరించబడిన వ్యాపారి UPI ID: "${pn}" (${pa}).`);
+        reasonsEn.push(`Verified merchant UPI ID: "${pn}" (${pa}).`);
+        factors.push({ labelEn: 'Verified VPA', labelTe: 'ధృవీకరించిన UPI', points: 50, kind: 'safe', noteEn: pn, noteTe: pn });
+        factors.push({ labelEn: 'Clean Format', labelTe: 'సురక్షిత ఫార్మాట్', points: 30, kind: 'safe', noteEn: 'Valid upi://pay intent', noteTe: 'సరైన UPI కోడ్' });
+      }
+      return this.finalize(score, reasonsTe, reasonsEn, factors);
+    }
+
+    // Custom user blocklist check
+    const customHit = (AppState.customBlockedDomains || []).find((d) => text.toLowerCase().includes(d.toLowerCase()));
+    if (customHit) {
+      score -= 55;
+      reasonsTe.push(`మీ కస్టమ్ బ్లాక్‌లిస్ట్‌లో ఉన్న డొమైన్ (${customHit}) గుర్తించబడింది.`);
+      reasonsEn.push(`Matched custom AI firewall blocklist entry: ${customHit}.`);
+      factors.push({ labelEn: 'Custom Blocklist', labelTe: 'కస్టమ్ బ్లాక్‌లిస్ట్', points: -55, kind: 'danger', noteEn: customHit, noteTe: customHit });
+    }
+
+    // Protocol check
+    const hasHttp = /^http:\/\//i.test(text) || /\shttp:\/\//i.test(text);
+    const hasHttps = /^https:\/\//i.test(text);
+    if (hasHttp && !hasHttps) {
+      score -= 28;
+      reasonsTe.push('సురక్షితం కాని HTTP లింక్ (HTTPS తాళం గుర్తు లేదు).');
+      reasonsEn.push('Unencrypted HTTP link (missing HTTPS lock).');
+      factors.push({ labelEn: 'Insecure HTTP', labelTe: 'అసురక్షిత HTTP', points: -28, kind: 'warning', noteEn: 'No SSL encryption', noteTe: 'SSL లేదు' });
+    }
+
+    // Risky TLD
+    const tld = this.suspiciousTlds.find((x) => text.toLowerCase().includes(x));
+    if (tld) {
+      score -= 36;
+      reasonsTe.push(`అనుమానాస్పద డొమైన్ (${tld}) — సైబర్ నేరగాళ్ళు ఎక్కువగా వాడేది.`);
+      reasonsEn.push(`High-risk scam domain extension (${tld}).`);
+      factors.push({ labelEn: `Risky TLD (${tld})`, labelTe: `డొమైన్ (${tld})`, points: -36, kind: 'danger', noteEn: 'Common phishing TLD', noteTe: 'ఫిషింగ్ డొమైన్' });
+    }
+
+    // APK link
+    if (/\.apk($|\?|\s)/i.test(text)) {
+      score -= 48;
+      reasonsTe.push('బయటి నుండి వచ్చే హానికరమైన APK ఫైల్ డౌన్‌లోడ్ లింక్.');
+      reasonsEn.push('Direct sideload APK link bypassing Play Protect.');
+      factors.push({ labelEn: 'Malicious APK', labelTe: 'హానికర APK', points: -48, kind: 'danger', noteEn: 'OTP theft risk', noteTe: 'OTP దొంగతనం ప్రమాదం' });
+    }
+
+    // Brand spoofing
+    for (const item of this.brandSpoofs) {
+      if (item.regex.test(text)) {
+        score -= 42;
+        reasonsTe.push(`${item.brand} పేరుతో నకిలీ ఇంపర్సనేషన్ మెసేజ్.`);
+        reasonsEn.push(`Brand spoofing attack impersonating ${item.brand}.`);
+        factors.push({ labelEn: 'Brand Spoof', labelTe: 'నకిలీ బ్రాండ్', points: -42, kind: 'danger', noteEn: item.brand, noteTe: item.brand });
+        break;
+      }
+    }
+
+    // Urgency keywords
+    const urgentHits = this.urgencyWords.filter((w) => text.toLowerCase().includes(w));
+    if (urgentHits.length) {
+      const pen = Math.min(35, urgentHits.length * 14);
+      score -= pen;
+      reasonsTe.push(`భయపెట్టే / ఆశ చూపే పదాలు: "${urgentHits.slice(0, 3).join(', ')}".`);
+      reasonsEn.push(`Urgency/scam trigger words: "${urgentHits.slice(0, 3).join(', ')}".`);
+      factors.push({ labelEn: 'Urgency Traps', labelTe: 'భయపెట్టే పదాలు', points: -pen, kind: 'warning', noteEn: urgentHits.slice(0, 2).join(', '), noteTe: urgentHits.slice(0, 2).join(', ') });
+    }
+
+    // Personal 10-digit SIM pretending to be bank
+    if (/\b(?:\+91[-\s]?)?[6-9]\d{9}\b/.test(text) && /sbi|bank|kyc|pan|bill|electricity/i.test(text)) {
+      score -= 35;
+      reasonsTe.push('బ్యాంక్ పేరుతో 10 అంకెల ప్రైవేట్ మొబైల్ నంబర్ వాడబడింది.');
+      reasonsEn.push('Personal 10-digit mobile SIM impersonating a bank/utility.');
+      factors.push({ labelEn: 'Fake Bank SIM', labelTe: 'నకిలీ బ్యాంక్ SIM', points: -35, kind: 'danger', noteEn: 'Unverified mobile number', noteTe: 'ధృవీకరించని నంబర్' });
+    }
+
+    if (!factors.length) {
+      reasonsTe.push('ఎటువంటి సైబర్ మోసపు గుర్తులు కనిపించలేదు.');
+      reasonsEn.push('No phishing or scam indicators detected.');
+      factors.push(
+        { labelEn: 'Clean Link/Text', labelTe: 'శుభ్రమైన డేటా', points: 48, kind: 'safe', noteEn: 'Zero malicious signatures', noteTe: 'మోసం లేదు' },
+        { labelEn: 'No Spoofing', labelTe: 'నకిలీ బ్రాండ్ లేదు', points: 32, kind: 'safe', noteEn: 'Brand heuristics clear', noteTe: 'సురక్షితం' }
+      );
+    }
+
+    score = Math.max(8, Math.min(100, score));
+    return this.finalize(score, reasonsTe, reasonsEn, factors);
+  },
+
+  finalize(score, reasonsTe, reasonsEn, factors) {
+    let status = 'safe';
+    let verdictTe = 'సురక్షితం (SAFE)';
+    let verdictEn = 'Safe & Verified';
+    let voiceTe = 'ఈ లింక్ సురక్షితమైనది.';
+    let voiceEn = 'This item appears safe and verified.';
+
+    if (score < 40) {
+      status = 'danger';
+      verdictTe = 'ప్రమాదం! సైబర్ మోసం (DANGER)';
+      verdictEn = 'Danger! Cyber Scam Detected';
+      voiceTe = 'హెచ్చరిక! ఇది సైబర్ మోసం. దయచేసి దీన్ని ఓపెన్ చేయకండి.';
+      voiceEn = 'Warning! Cyber scam detected. Do not click or share details.';
+    } else if (score < 80) {
+      status = 'warning';
+      verdictTe = 'హెచ్చరిక! జాగ్రత్త (CAUTION)';
+      verdictEn = 'Caution! Unverified Request';
+      voiceTe = 'హెచ్చరిక. ఈ మెసేజ్ పూర్తిగా సురక్షితం కాదు.';
+      voiceEn = 'Caution. Unverified request detected.';
+    }
+
+    return { score, status, verdictTe, verdictEn, reasonsTe, reasonsEn, factors, voiceTe, voiceEn };
+  }
+};
+
+function addSecurityLog(type, text) {
+  const now = new Date();
+  const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  AppState.securityLogs.unshift({ time, type, text });
+  if (AppState.securityLogs.length > 20) AppState.securityLogs.pop();
+  renderSecurityLogs();
+}
+
+function renderSecurityLogs() {
+  const box = document.getElementById('firewall-log-list');
+  if (!box) return;
+  box.innerHTML = AppState.securityLogs.slice(0, 6).map((l) => {
+    const cls = l.type === 'block' ? 'iw-badge-danger' : l.type === 'warn' ? 'iw-badge-warning' : 'iw-badge-safe';
+    return `<div class="p-2 rounded-lg text-[11px] font-mono flex items-center gap-2 ${cls}">
+      <span class="opacity-75 shrink-0">${l.time}</span>
+      <span class="truncate">${AiFileStudio.escapeHtml(l.text)}</span>
+    </div>`;
+  }).join('');
+}
+
+// ==========================================
+// 7. RUN TRUST ANALYSIS & UPDATE PLOTS
+// ==========================================
+
+function runTrustAnalysis(inputOverride) {
+  const inputEl = document.getElementById('trust-input');
+  const text = inputOverride !== undefined ? inputOverride : (inputEl ? inputEl.value : '');
+  const report = PhishingEngine.analyze(text);
+
+  AppState.lastTrustFactors = report.factors;
+  AppState.stats.trustScans += 1;
+
+  const dayIdx = (new Date().getDay() + 6) % 7;
+  if (report.score < 40) {
+    AppState.stats.threatsBlocked += 1;
+    AppState.pendingBlockedSpike = 6;
+    AppState.weekly.blocked[dayIdx] += 1;
+    if (/free-fire|bgmi|diamond/i.test(text)) AppState.threatCategories.gaming += 1;
+    else if (/sbi|kyc|bank/i.test(text)) AppState.threatCategories.kyc += 1;
+    else AppState.threatCategories.phishing += 1;
+    addSecurityLog('block', `Trust Scan Blocked (${report.score}/100): ${text.slice(0, 42)}`);
+  } else if (report.score < 80) {
+    AppState.threatCategories.phishing += 1;
+    addSecurityLog('warn', `Trust Scan Caution (${report.score}/100): ${text.slice(0, 42)}`);
+  } else {
+    AppState.weekly.safe[dayIdx] += 1;
+    AppState.threatCategories.safe += 1;
+    addSecurityLog('safe', `Verified Safe (${report.score}/100): ${text.slice(0, 42)}`);
+  }
+
+  updateCounters();
+  renderTrustReport(report);
+  InnoCharts.renderAll();
+  return report;
+}
+
+function updateCounters() {
+  const tc = document.getElementById('threats-blocked-counter');
+  if (tc) tc.textContent = AppState.stats.threatsBlocked;
+  const fc = document.getElementById('family-threats-counter');
+  if (fc) fc.textContent = AppState.stats.threatsBlocked;
+  const sc = document.getElementById('family-scans-counter');
+  if (sc) sc.textContent = AppState.stats.trustScans;
+}
+
+function renderTrustReport(report) {
+  const circle = document.getElementById('trust-gauge-circle');
+  const scoreVal = document.getElementById('trust-gauge-score');
+  const verdictEl = document.getElementById('trust-verdict-title');
+  const reasonsList = document.getElementById('trust-reasons-list');
+
+  const safeColor = InnoCharts.getVar('--color-safe', '#10b981');
+  const warnColor = InnoCharts.getVar('--color-warning', '#f59e0b');
+  const dangerColor = InnoCharts.getVar('--color-danger', '#ef4444');
+  const activeColor = report.score >= 80 ? safeColor : report.score >= 40 ? warnColor : dangerColor;
+
+  const circ = 2 * Math.PI * 56;
+  if (circle) {
+    circle.style.strokeDasharray = `${circ}`;
+    circle.style.strokeDashoffset = `${circ - (report.score / 100) * circ}`;
+    circle.style.stroke = activeColor;
+  }
+  if (scoreVal) {
+    scoreVal.textContent = `${report.score}`;
+    scoreVal.style.color = activeColor;
+  }
+  if (verdictEl) {
+    verdictEl.textContent = AppState.lang === 'te' ? report.verdictTe : report.verdictEn;
+    verdictEl.style.color = activeColor;
+  }
+  if (reasonsList) {
+    const arr = AppState.lang === 'te' ? report.reasonsTe : report.reasonsEn;
+    reasonsList.innerHTML = arr.map((r) => `
+      <li class="flex items-start gap-2 text-xs iw-text">
+        <i class="fa-solid fa-${report.score >= 80 ? 'circle-check' : 'triangle-exclamation'} mt-0.5" style="color:${activeColor}"></i>
+        <span>${AiFileStudio.escapeHtml(r)}</span>
+      </li>
+    `).join('');
+  }
+
+  AudioSys.playFeedbackChime(report.score >= 80);
+  speakMessage(report.voiceTe, report.voiceEn);
+}
+
+// ==========================================
+// 8. SOS & NO-SIGNAL ENGINE
+// ==========================================
+
+const SosManager = {
+  activeCoords: { lat: 16.5062, lng: 80.6480 },
+  hasRealGps: false,
+
+  initLocation() {
+    if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          this.activeCoords = { lat: pos.coords.latitude.toFixed(6), lng: pos.coords.longitude.toFixed(6) };
+          this.hasRealGps = true;
+          InnoCharts.renderAll();
+        },
+        () => {},
+        { timeout: 5000, enableHighAccuracy: true }
+      );
+    }
+  },
+
+  triggerEmergency() {
+    AppState.isSosActive = true;
+    document.body.classList.add('sos-active');
+    AudioSys.startEmergencySiren();
+    if ('vibrate' in navigator) {
+      navigator.vibrate([200, 100, 200, 100, 200, 300, 400, 100, 400, 100, 400]);
+    }
+    speakMessage(
+      'అత్యవసర ఎస్.ఓ.ఎస్ అలర్ట్ ప్రారంభమైంది. సైరన్ మోగుతోంది.',
+      'Emergency SOS activated. Siren playing and live location ready.'
+    );
+    const modal = document.getElementById('sos-active-modal');
+    if (modal) modal.classList.remove('hidden');
+    const mapsUrl = `https://maps.google.com/?q=${this.activeCoords.lat},${this.activeCoords.lng}`;
+    const loc = document.getElementById('sos-modal-location');
+    if (loc) loc.innerHTML = `GPS: <strong>${this.activeCoords.lat}, ${this.activeCoords.lng}</strong> (<a href="${mapsUrl}" target="_blank" class="underline" style="color:var(--color-safe)">Open Map</a>)`;
+    const wa = document.getElementById('sos-whatsapp-btn');
+    if (wa) wa.href = this.getWhatsAppLink();
+    const sms = document.getElementById('sos-sms-btn');
+    if (sms) sms.href = this.getSmsLink();
+  },
+
+  silenceEmergency() {
+    AppState.isSosActive = false;
+    document.body.classList.remove('sos-active');
+    AudioSys.stopEmergencySiren();
+    const modal = document.getElementById('sos-active-modal');
+    if (modal) modal.classList.add('hidden');
+  },
+
+  getWhatsAppLink() {
+    const mapsUrl = `https://maps.google.com/?q=${this.activeCoords.lat},${this.activeCoords.lng}`;
+    const msg = `🚨 EMERGENCY SOS (InnoWalls)\nI need immediate help!\n📍 Live Location: ${mapsUrl}\nPolice: 112 | Cyber Crime: 1930`;
+    return `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  },
+
+  getSmsLink() {
+    const mapsUrl = `https://maps.google.com/?q=${this.activeCoords.lat},${this.activeCoords.lng}`;
+    return `sms:112?body=${encodeURIComponent(`EMERGENCY SOS! Location: ${mapsUrl}`)}`;
+  },
+
+  toggleNoSignalMode() {
+    AppState.isNoSignal = !AppState.isNoSignal;
+    const panel = document.getElementById('no-signal-panel');
+    const btn = document.getElementById('no-signal-toggle-btn');
+    if (panel) panel.classList.toggle('hidden', !AppState.isNoSignal);
+    if (btn) btn.classList.toggle('iw-badge-warning', AppState.isNoSignal);
+    if (AppState.isNoSignal) {
+      AppState.offlineQueue.push({ ts: new Date().toISOString(), coords: this.activeCoords });
+      localStorage.setItem('innowalls_offline_queue', JSON.stringify(AppState.offlineQueue));
+      showToast(AppState.lang === 'te' ? 'ఆఫ్‌లైన్ SMS & మోర్స్ అలర్ట్ మోడ్ ఆన్!' : 'No-Signal Offline Relay Activated!', 'warning');
+      speakMessage('సిగ్నల్ లేని ప్రాంతం మోడ్ ఆన్ చేయబడింది.', 'No signal offline mode activated.');
+    } else {
+      showToast(AppState.lang === 'te' ? 'ఆన్‌లైన్ మోడ్‌లో ఉన్నారు.' : 'Returned to Online mode.', 'safe');
+    }
+    InnoCharts.renderAll();
+  }
+};
+
+// ==========================================
+// 9. QR SCANNER, FAKE CALL, WALL 1/3/5
+// ==========================================
+
+let html5QrScanner = null;
+function initQrScanner() {
+  const reader = document.getElementById('qr-reader');
+  const startBtn = document.getElementById('start-qr-btn');
+  const stopBtn = document.getElementById('stop-qr-btn');
+  if (!reader || !startBtn || !stopBtn) return;
+
+  startBtn.addEventListener('click', async () => {
+    if (typeof Html5Qrcode === 'undefined') {
+      showToast('QR library unavailable offline — use demo prop buttons below!', 'warning');
+      return;
+    }
+    try {
+      reader.classList.remove('hidden');
+      startBtn.classList.add('hidden');
+      stopBtn.classList.remove('hidden');
+      if (!html5QrScanner) html5QrScanner = new Html5Qrcode('qr-reader');
+      await html5QrScanner.start(
+        { facingMode: 'environment' },
+        { fps: 10, qrbox: { width: 220, height: 220 } },
+        (decoded) => {
+          stopQrScanner();
+          const inp = document.getElementById('trust-input');
+          if (inp) inp.value = decoded;
+          runTrustAnalysis(decoded);
+        },
+        () => {}
+      );
+    } catch (e) {
+      showToast('Camera unavailable — test using the Judge Demo Cards below!', 'warning');
+      stopQrScanner();
+    }
+  });
+  stopBtn.addEventListener('click', stopQrScanner);
+}
+
+function stopQrScanner() {
+  const reader = document.getElementById('qr-reader');
+  const startBtn = document.getElementById('start-qr-btn');
+  const stopBtn = document.getElementById('stop-qr-btn');
+  const hide = () => {
+    if (reader) reader.classList.add('hidden');
+    if (startBtn) startBtn.classList.remove('hidden');
+    if (stopBtn) stopBtn.classList.add('hidden');
+  };
+  if (html5QrScanner) {
+    html5QrScanner.stop().then(hide).catch(hide);
+  } else hide();
+}
+
+const FakeCallSimulator = {
+  timer: null,
+  activeCaller: 'Mother (అమ్మ)',
+  schedule(caller, sec) {
+    this.activeCaller = caller;
+    const status = document.getElementById('fake-call-status');
+    if (status) {
+      status.textContent = AppState.lang === 'te' ? `${sec} సెకన్లలో "${caller}" నుండి కాల్ వస్తుంది...` : `Incoming call from "${caller}" in ${sec}s...`;
+      status.classList.remove('hidden');
+    }
+    if (this.timer) clearTimeout(this.timer);
+    this.timer = setTimeout(() => {
+      AudioSys.startPhoneRingtone();
+      const nameEl = document.getElementById('fake-call-caller-name');
+      if (nameEl) nameEl.textContent = this.activeCaller;
+      const modal = document.getElementById('fake-call-incoming-modal');
+      if (modal) modal.classList.remove('hidden');
+    }, sec * 1000);
+  },
+  accept() {
+    AudioSys.stopPhoneRingtone();
+    document.getElementById('fake-call-incoming-modal')?.classList.add('hidden');
+    document.getElementById('fake-call-active-modal')?.classList.remove('hidden');
+    speakMessage('హలో, ఎక్కడున్నావు? వెంటనే ఇంటికి రా, అత్యవసర పని ఉంది!', 'Hello, where are you? Please come home right away, it is urgent!');
+  },
+  decline() {
+    AudioSys.stopPhoneRingtone();
+    document.getElementById('fake-call-incoming-modal')?.classList.add('hidden');
+    document.getElementById('fake-call-active-modal')?.classList.add('hidden');
+    document.getElementById('fake-call-status')?.classList.add('hidden');
+  }
+};
+
+const FirewallManager = {
+  testDomain(input) {
+    const domain = (input || '').trim().toLowerCase();
+    const box = document.getElementById('firewall-result');
+    if (!domain || !box) return;
+    const customHit = (AppState.customBlockedDomains || []).some((d) => domain.includes(d.toLowerCase()));
+    const isBlocked = customHit || /hack|mod\.apk|freefire.*diamond|free-fire|teenpatti|xxx|adult|phish|spy|\.apk$/i.test(domain);
+    AudioSys.playFeedbackChime(!isBlocked);
+    if (isBlocked) {
+      AppState.stats.threatsBlocked += 1;
+      AppState.pendingBlockedSpike = 8;
+      AppState.threatCategories.gaming += 1;
+      updateCounters();
+      addSecurityLog('block', `Firewall Blocked: ${domain}`);
+      box.innerHTML = `<div class="p-3.5 rounded-xl iw-badge-danger text-xs"><div class="font-extrabold text-sm mb-1"><i class="fa-solid fa-ban mr-1"></i> ${AppState.lang === 'te' ? 'బ్లాక్ చేయబడింది (BLOCKED)' : 'Traffic BLOCKED'}</div><div>${AiFileStudio.escapeHtml(domain)}</div></div>`;
+      speakMessage(`ఫైర్‌వాల్ ${domain} ను బ్లాక్ చేసింది.`, `Firewall blocked malicious domain ${domain}.`);
+    } else {
+      addSecurityLog('safe', `Firewall Allowed: ${domain}`);
+      box.innerHTML = `<div class="p-3.5 rounded-xl iw-badge-safe text-xs"><div class="font-extrabold text-sm mb-1"><i class="fa-solid fa-circle-check mr-1"></i> ${AppState.lang === 'te' ? 'అనుమతించబడింది (ALLOWED)' : 'Traffic ALLOWED'}</div><div>${AiFileStudio.escapeHtml(domain)}</div></div>`;
+    }
+    InnoCharts.renderAll();
+  }
+};
+
+const FintechManager = {
+  testBankSender(raw) {
+    const val = (raw || '').trim();
+    const box = document.getElementById('fintech-result');
+    if (!val || !box) return;
+    const isHeader = /^[A-Z]{2}-[A-Z]{5,7}$/i.test(val);
+    const isMobile = /(?:\+91[-\s]?|0)?[6-9]\d{9}/.test(val);
+    if (isMobile) {
+      AppState.fintechMetrics.fakeBanks += 1;
+      AppState.threatCategories.kyc += 1;
+      AppState.stats.threatsBlocked += 1;
+      AudioSys.playFeedbackChime(false);
+      box.innerHTML = `<div class="p-3.5 rounded-xl iw-badge-danger text-xs"><div class="font-extrabold mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> ${AppState.lang === 'te' ? 'నకిలీ బ్యాంక్ నంబర్!' : 'Fake Bank Sender!'}</div>${AiFileStudio.escapeHtml(val)} is a personal SIM number. Real banks use TRAI headers like VK-SBIINB.</div>`;
+      speakMessage('హెచ్చరిక! ఇది నకిలీ బ్యాంక్ నంబర్. OTP చెప్పకండి.', 'Warning! Unverified mobile number impersonating a bank.');
+    } else if (isHeader) {
+      AppState.fintechMetrics.safeHeaders += 1;
+      AudioSys.playFeedbackChime(true);
+      box.innerHTML = `<div class="p-3.5 rounded-xl iw-badge-safe text-xs"><div class="font-extrabold mb-1"><i class="fa-solid fa-building-columns mr-1"></i> ${AppState.lang === 'te' ? 'అధికారిక బ్యాంక్ హెడర్' : 'Verified TRAI Bank Header'}</div>${AiFileStudio.escapeHtml(val)} matches standard bank SMS header format.</div>`;
+    } else {
+      AppState.fintechMetrics.unverified += 1;
+      box.innerHTML = `<div class="p-3.5 rounded-xl iw-badge-warning text-xs"><div class="font-extrabold mb-1">Unverified Format</div>Verify directly with your official bank branch.</div>`;
+    }
+    updateCounters();
+    InnoCharts.renderAll();
+  },
+
+  verifyLoanApp(raw) {
+    const name = (raw || '').trim().toLowerCase();
+    const box = document.getElementById('fintech-loan-result');
+    if (!name || !box) return;
+    const approved = ['cred', 'kreditbee', 'tata neu', 'navi', 'bajaj finserv', 'idfc first', 'paytm loan'];
+    const predatory = ['speed loan', '7 days', 'rupee pocket', 'easy rupee', 'fast credit', 'instant cash'];
+    if (predatory.some((p) => name.includes(p))) {
+      AppState.fintechMetrics.illegalLoans += 1;
+      AppState.threatCategories.loans += 1;
+      AppState.stats.threatsBlocked += 1;
+      AudioSys.playFeedbackChime(false);
+      box.innerHTML = `<div class="p-3.5 rounded-xl iw-badge-danger text-xs"><div class="font-extrabold mb-1"><i class="fa-solid fa-skull-crossbones mr-1"></i> ${AppState.lang === 'te' ? 'అక్రమ 7-డేస్ లోన్ యాప్!' : 'Illegal 7-Day Extortion Loan App!'}</div>NOT RBI-registered. High contact/photo blackmail risk. Report to 1930.</div>`;
+      speakMessage('హెచ్చరిక! ఇది అక్రమ లోన్ యాప్.', 'Warning! Predatory illegal loan app detected.');
+    } else if (approved.some((a) => name.includes(a))) {
+      AppState.fintechMetrics.approvedLoans += 1;
+      AudioSys.playFeedbackChime(true);
+      box.innerHTML = `<div class="p-3.5 rounded-xl iw-badge-safe text-xs"><div class="font-extrabold mb-1"><i class="fa-solid fa-shield-check mr-1"></i> RBI-Regulated NBFC Partner</div>"${AiFileStudio.escapeHtml(raw)}" is on the regulated lender list.</div>`;
+    } else {
+      AppState.fintechMetrics.unverified += 1;
+      box.innerHTML = `<div class="p-3.5 rounded-xl iw-badge-warning text-xs"><div class="font-extrabold mb-1">Not in Whitelist</div>Verify RBI NBFC registration before granting permissions.</div>`;
+    }
+    updateCounters();
+    InnoCharts.renderAll();
+  }
+};
+
+const PrivacyManager = {
+  checkPassword(pw) {
+    const val = pw || '';
+    const bar = document.getElementById('pw-strength-bar');
+    const lbl = document.getElementById('pw-strength-label');
+    const tip = document.getElementById('pw-strength-tip');
+    if (!val) {
+      AppState.lastPasswordEntropy = 0;
+      if (bar) bar.style.width = '0%';
+      if (lbl) lbl.textContent = '';
+      if (tip) tip.textContent = '';
+      InnoCharts.renderAll();
+      return;
+    }
+
+    let pool = 0;
+    if (/[a-z]/.test(val)) pool += 26;
+    if (/[A-Z]/.test(val)) pool += 26;
+    if (/[0-9]/.test(val)) pool += 10;
+    if (/[^A-Za-z0-9]/.test(val)) pool += 32;
+    let entropy = pool ? val.length * Math.log2(pool) : 0;
+
+    const traps = ['shiva', 'ramesh', 'india', 'password', 'admin', '123456', 'balaji', 'amma', 'nanna', 'qwerty'];
+    const hasTrap = traps.some((t) => val.toLowerCase().includes(t));
+    if (hasTrap) entropy = Math.max(12, entropy - 26);
+
+    AppState.lastPasswordEntropy = Math.min(110, entropy);
+    const pct = Math.min(100, Math.round((entropy / 96) * 100));
+    const safeColor = InnoCharts.getVar('--color-safe', '#10b981');
+    const warnColor = InnoCharts.getVar('--color-warning', '#f59e0b');
+    const dangerColor = InnoCharts.getVar('--color-danger', '#ef4444');
+    const col = entropy >= 70 ? safeColor : entropy >= 42 ? warnColor : dangerColor;
+
+    if (bar) { bar.style.width = `${pct}%`; bar.style.backgroundColor = col; }
+    if (lbl) {
+      lbl.textContent = entropy >= 70
+        ? (AppState.lang === 'te' ? `బలమైనది (${Math.round(entropy)} bits)` : `Strong (${Math.round(entropy)} bits)`)
+        : entropy >= 42
+          ? (AppState.lang === 'te' ? `మధ్యస్థం (${Math.round(entropy)} bits)` : `Moderate (${Math.round(entropy)} bits)`)
+          : (AppState.lang === 'te' ? `చాలా బలహీనం (${Math.round(entropy)} bits)` : `Weak (${Math.round(entropy)} bits)`);
+      lbl.style.color = col;
+    }
+    if (tip) {
+      tip.textContent = hasTrap
+        ? (AppState.lang === 'te' ? 'సాధారణ పేరు / దేవుళ్ల పేరు హ్యాక్ అవుతుంది!' : 'Common Indian password trap detected!')
+        : '';
+    }
+    InnoCharts.renderAll();
+  }
+};
+
+// ==========================================
+// 10. NAVIGATION, MODES, LANGUAGE & AUTH
+// ==========================================
+
+function switchWall(wallId) {
+  AppState.activeWall = wallId;
+  document.querySelectorAll('.wall-section').forEach((sec) => {
+    sec.classList.toggle('hidden', sec.id !== `section-${wallId}`);
+  });
+  document.querySelectorAll('.nav-pill, .mobile-nav-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.wall === wallId);
+  });
+  if (wallId === 'studio') {
+    const ed = document.getElementById('ai-file-editor');
+    if (ed && !ed.value.trim()) AiFileStudio.loadTemplate('config');
+  }
+  setTimeout(() => InnoCharts.renderAll(), 40);
+}
+
+function switchAgeMode(mode, silent = false) {
+  AppState.ageMode = mode;
+  localStorage.setItem('innowalls_mode', mode);
+  document.body.classList.remove('mode-kid', 'mode-youth', 'mode-parent', 'mode-elder');
+  document.body.classList.add(`mode-${mode}`);
+  document.querySelectorAll('.mode-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  document.getElementById('kid-mode-banner')?.classList.toggle('hidden', mode !== 'kid');
+  document.getElementById('youth-mode-banner')?.classList.toggle('hidden', mode !== 'youth');
+  document.getElementById('elder-sos-oversized-card')?.classList.toggle('hidden', mode !== 'elder');
+
+  if (!silent) {
+    const targetWall = mode === 'kid' ? 'wall1' : mode === 'youth' ? 'wall2' : mode === 'elder' ? 'wall3' : 'wall4';
+    switchWall(targetWall);
+    const msgs = {
+      kid: ['పిల్లల మోడ్ ఆన్ చేయబడింది.', 'Kid Mode activated.'],
+      youth: ['యువత మోడ్ ఆన్ చేయబడింది.', 'Youth Mode activated.'],
+      parent: ['పెద్దల అడ్మిన్ మోడ్.', 'Parent Admin Mode activated.'],
+      elder: ['వృద్ధుల మోడ్ ఆన్ చేయబడింది. పెద్ద బటన్లు సిద్ధం.', 'Elder Mode activated with oversized buttons.']
+    };
+    speakMessage(msgs[mode][0], msgs[mode][1]);
+  }
+}
+
+function setLanguage(lang) {
+  AppState.lang = lang;
+  localStorage.setItem('innowalls_lang', lang);
+  const teBtn = document.getElementById('lang-btn-te');
+  const enBtn = document.getElementById('lang-btn-en');
+  if (teBtn && enBtn) {
+    teBtn.className = lang === 'te' ? 'px-2.5 py-1 rounded-md text-xs font-extrabold iw-btn-primary' : 'px-2.5 py-1 rounded-md text-xs font-semibold iw-muted';
+    enBtn.className = lang === 'en' ? 'px-2.5 py-1 rounded-md text-xs font-extrabold iw-btn-primary' : 'px-2.5 py-1 rounded-md text-xs font-semibold iw-muted';
+  }
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const k = el.dataset.i18n;
+    if (I18N[lang]?.[k]) el.textContent = I18N[lang][k];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
+    const k = el.dataset.i18nPh;
+    if (I18N[lang]?.[k]) el.setAttribute('placeholder', I18N[lang][k]);
+  });
+  renderCurrentUser();
+  ThemeStudio.renderSwatches();
+  InnoCharts.renderAll();
+}
+
+function switchUser(userId) {
+  const user = DEFAULT_USERS[userId];
+  if (!user) return;
+  AppState.currentUser = user;
+  localStorage.setItem('innowalls_user', JSON.stringify(user));
+  closeLoginModal();
+  renderCurrentUser();
+  switchAgeMode(user.mode);
+  showToast(`Switched profile to ${user.name}`, 'safe');
+}
+
+function handleCustomLogin(e) {
+  e.preventDefault();
+  const email = (document.getElementById('login-email')?.value || '').trim() || 'family@innowalls.in';
+  AppState.currentUser = { id: 'custom', name: email.split('@')[0], age: 38, role: 'parent', mode: 'parent', avatar: '🛡️', titleEn: 'Verified Admin', titleTe: 'అడ్మిన్' };
+  localStorage.setItem('innowalls_user', JSON.stringify(AppState.currentUser));
+  closeLoginModal();
+  renderCurrentUser();
+  showToast(`Welcome, ${AppState.currentUser.name}!`, 'safe');
+}
+
+function openLoginModal() { document.getElementById('login-modal')?.classList.remove('hidden'); }
+function closeLoginModal() { document.getElementById('login-modal')?.classList.add('hidden'); }
+function openPitchGuideModal() { document.getElementById('pitch-guide-modal')?.classList.remove('hidden'); }
+function closePitchGuideModal() { document.getElementById('pitch-guide-modal')?.classList.add('hidden'); }
+
+function renderCurrentUser() {
+  const n = document.getElementById('current-user-name');
+  const a = document.getElementById('current-user-avatar');
+  const r = document.getElementById('current-user-role');
+  if (n) n.textContent = AppState.currentUser.name;
+  if (a) a.textContent = AppState.currentUser.avatar;
+  if (r) r.textContent = AppState.lang === 'te' ? AppState.currentUser.titleTe : AppState.currentUser.titleEn;
+}
+
+function resetDemoForJudge() {
+  ['trust-input', 'fintech-sender-input', 'fintech-loan-input', 'firewall-test-input', 'password-input', 'ai-theme-prompt', 'ai-file-prompt'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  ['fintech-result', 'fintech-loan-result', 'firewall-result', 'ai-file-scan-output'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = '';
+  });
+  document.getElementById('ai-file-download-clean')?.classList.add('hidden');
+  AppState.stats = { threatsBlocked: 47, trustScans: 128, familyScore: 96 };
+  AppState.fintechMetrics = { safeHeaders: 9, fakeBanks: 6, illegalLoans: 4, approvedLoans: 7, unverified: 3 };
+  AppState.threatCategories = { phishing: 16, kyc: 12, gaming: 11, loans: 8, safe: 54 };
+  AppState.lastPasswordEntropy = 0;
+  SosManager.silenceEmergency();
+  FakeCallSimulator.decline();
+  stopQrScanner();
+  ThemeStudio.applyTheme('navy', null, true);
+  switchUser('ravi');
+  switchWall('wall4');
+  updateCounters();
+  InnoCharts.renderAll();
+  AudioSys.playFeedbackChime(true);
+  showToast(AppState.lang === 'te' ? 'డెమో రీసెట్ పూర్తయింది!' : 'InnoWalls demo reset for the next judge!', 'safe');
+}
+
+// ==========================================
+// 11. BOOTSTRAP
+// ==========================================
+
+window.addEventListener('DOMContentLoaded', () => {
+  ThemeStudio.init();
+  SosManager.initLocation();
+  setLanguage(AppState.lang);
+  renderCurrentUser();
+  renderSecurityLogs();
+  switchAgeMode(AppState.ageMode, true);
+  switchWall('wall4');
+  initQrScanner();
+  InnoMitraAI.init();
+  InnoCharts.renderAll();
+  InnoCharts.startLiveTelemetry();
+  updateCounters();
+
+  // Judge Demo Props bindings
+  document.getElementById('prop-1-btn')?.addEventListener('click', () => {
+    const payload = 'http://free-fire-free-diamonds.top/claim';
+    const inp = document.getElementById('trust-input');
+    if (inp) inp.value = payload;
+    runTrustAnalysis(payload);
+  });
+  document.getElementById('prop-2-btn')?.addEventListener('click', () => {
+    const payload = 'Dear Customer, Your SBI account is blocked today. Update Pan card at http://sbi-kyc-update.xyz/verify or call 9876543210';
+    const inp = document.getElementById('trust-input');
+    if (inp) inp.value = payload;
+    runTrustAnalysis(payload);
+  });
+  document.getElementById('prop-3-btn')?.addEventListener('click', () => {
+    const payload = 'upi://pay?pa=raghavakirana@icici&pn=Raghava%20Kirana%20Store&am=150&cu=INR';
+    const inp = document.getElementById('trust-input');
+    if (inp) inp.value = payload;
+    runTrustAnalysis(payload);
+  });
+
+  // File upload binding
+  document.getElementById('ai-file-upload')?.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (file) AiFileStudio.handleFileUpload(file);
+  });
+
+  // Chatbot enter key
+  document.getElementById('chat-input')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      InnoMitraAI.sendMessage();
+    }
+  });
+
+  // Register Service Worker
+  if ('serviceWorker' in navigator) {
+    if (location.protocol.startsWith('http')) { navigator.serviceWorker.register('./service-worker.js').catch(() => {}); }
+  }
+});
+
+// ==========================================
+// 12. PWA INSTALL & DOWNLOAD MODAL
+// ==========================================
+
+let deferredInstallPrompt = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const status = document.getElementById('pwa-install-status');
+  if (status) status.textContent = 'Ready — Tap to Install!';
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  showToast(AppState.lang === 'te' ? 'InnoWalls యాప్ ఇన్‌స్టాల్ అయింది!' : 'InnoWalls app installed successfully!', 'safe');
+  closeDownloadModal();
+});
+
+function openDownloadModal() {
+  document.getElementById('download-app-modal')?.classList.remove('hidden');
+}
+
+function closeDownloadModal() {
+  document.getElementById('download-app-modal')?.classList.add('hidden');
+}
+
+async function triggerPwaInstall() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    if (outcome === 'accepted') {
+      showToast('Installing InnoWalls...', 'safe');
+    }
+    return;
+  }
+  showToast(
+    AppState.lang === 'te'
+      ? 'బ్రౌజర్ మెనూ (⋮) → "Install app / Add to Home screen" నొక్కండి, లేదా కింద ఉన్న .html / .zip ఫైల్ డౌన్‌లోడ్ చేయండి!'
+      : 'Use browser menu (⋮) → "Add to Home screen", or download the Offline .html / .zip below!',
+    'warning'
+  );
+}
+
+
+</script>
+</body>
+</html>

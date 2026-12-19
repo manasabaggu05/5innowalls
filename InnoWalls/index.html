@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="te" data-theme="navy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InnoWalls - AI Family Digital Trust (Plots, Themes, Files & Voice AI)</title>
+  <meta name="description" content="5-Wall Telugu + English Digital Safety app with live working plots, AI Theme & File Studio, bidirectional Voice AI, and Instant Chatbot.">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#10b981">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-0">
+
+  <!-- Toast Notification -->
+  <div id="iw-toast" class="hidden"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="iw-header sticky top-0 z-40 px-3 sm:px-5 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-lg" style="background:var(--accent);color:var(--accent-contrast)">
+          <i class="fa-solid fa-shield-halved text-lg"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-black tracking-tight iw-text truncate" data-i18n="app_title">ఇన్నో వాల్స్</h1>
+            <span class="hidden sm:inline text-[10px] px-2 py-0.5 rounded-full font-bold iw-badge-safe">AI 2.0</span>
+          </div>
+          <p class="text-[11px] iw-muted hidden md:block truncate" data-i18n="app_subtitle">10 నుండి 70 ఏళ్ల వరకు ప్రతి ఒక్కరికీ AI డిజిటల్ రక్షణ గోడ</p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Bilingual Switch -->
+        <div class="iw-card-elevated p-0.5 flex items-center gap-0.5">
+          <button id="lang-btn-te" onclick="setLanguage('te')" class="px-2.5 py-1 rounded-md text-xs font-extrabold iw-btn-primary">తెలుగు</button>
+          <button id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md text-xs font-semibold iw-muted">EN</button>
+        </div>
+
+        <!-- Quick Voice AI Mic -->
+        <button id="header-voice-btn" onclick="InnoMitraAI.toggleVoiceInput()" title="Voice AI Assistant (Speak Telugu or English)" class="iw-btn-ghost w-9 h-9 flex items-center justify-center text-sm" aria-label="Voice AI">
+          <i class="fa-solid fa-microphone"></i>
+        </button>
+
+        <!-- Quick AI Theme & Files -->
+        <button onclick="switchWall('studio')" title="AI Theme & File Studio" class="iw-btn-ghost w-9 h-9 hidden sm:flex items-center justify-center text-sm" aria-label="AI Theme & Files">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </button>
+
+        <!-- No Signal Mode -->
+        <button id="no-signal-toggle-btn" onclick="SosManager.toggleNoSignalMode()" title="No Signal Area / Offline Mode" class="iw-btn-ghost px-2.5 h-9 text-xs font-bold flex items-center gap-1.5">
+          <i class="fa-solid fa-tower-broadcast"></i>
+          <span class="hidden lg:inline" data-i18n="btn_no_signal">సిగ్నల్ లేదు</span>
+        </button>
+
+        <!-- One-Tap Reset -->
+        <button onclick="resetDemoForJudge()" title="Reset Demo for Next Judge" class="iw-btn-ghost w-9 h-9 flex items-center justify-center text-sm" aria-label="Reset Demo">
+          <i class="fa-solid fa-rotate-left"></i>
+        </button>
+
+        <!-- Pitch Guide -->
+        <button onclick="openPitchGuideModal()" title="Judge Pitch Guide" class="iw-btn-ghost w-9 h-9 hidden sm:flex items-center justify-center text-sm" aria-label="Pitch Guide">
+          <i class="fa-solid fa-lightbulb"></i>
+        </button>
+
+        <!-- Download / Install App -->
+        <button onclick="openDownloadModal()" title="Download or Install InnoWalls App" class="iw-btn-primary px-2.5 h-9 text-xs font-extrabold flex items-center gap-1.5" aria-label="Download App">
+          <i class="fa-solid fa-download"></i>
+          <span class="hidden sm:inline">App</span>
+        </button>
+
+        <!-- Profile Switcher -->
+        <button onclick="openLoginModal()" class="iw-btn-ghost pl-2 pr-2.5 h-9 flex items-center gap-1.5 text-xs">
+          <span id="current-user-avatar" class="text-base">👨</span>
+          <span id="current-user-name" class="font-bold hidden lg:inline max-w-[92px] truncate">Ravi</span>
+          <span id="current-user-role" class="hidden"></span>
+          <i class="fa-solid fa-chevron-down text-[10px] iw-muted"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= AGE MODE BAR ================= -->
+  <section class="iw-subnav py-2 px-3 sm:px-5">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs iw-muted">
+        <i class="fa-solid fa-users-gear" style="color:var(--accent)"></i>
+        <span>Age Mode (10–70):</span>
+      </div>
+      <div class="grid grid-cols-4 gap-1.5 w-full sm:w-auto">
+        <button onclick="switchAgeMode('kid')" data-mode="kid" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1"><span>👦</span><span data-i18n="mode_kid">పిల్లలు</span></button>
+        <button onclick="switchAgeMode('youth')" data-mode="youth" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1"><span>👩</span><span data-i18n="mode_youth">యువత</span></button>
+        <button onclick="switchAgeMode('parent')" data-mode="parent" class="mode-btn active px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1"><span>👨</span><span data-i18n="mode_parent">పెద్దలు</span></button>
+        <button onclick="switchAgeMode('elder')" data-mode="elder" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1"><span>👴</span><span data-i18n="mode_elder">వృద్ధులు</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DYNAMIC MODE & OFFLINE BANNERS ================= -->
+  <div class="max-w-7xl mx-auto w-full px-3 sm:px-5 space-y-3 mt-3">
+    <!-- Elder Mode -->
+    <div id="elder-sos-oversized-card" class="hidden iw-card p-5 border-2" style="border-color:var(--color-danger)">
+      <div class="text-center mb-3 font-black text-lg" style="color:var(--color-danger)">
+        <i class="fa-solid fa-person-cane mr-1.5"></i> వృద్ధుల రక్షణ మోడ్ (ELDER MODE)
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <button onclick="SosManager.triggerEmergency()" class="elder-oversized-btn iw-btn-danger py-4 px-5 flex items-center justify-center gap-3 pulse-danger-ring">
+          <i class="fa-solid fa-bell text-2xl"></i> <span>అత్యవసర SOS సైరన్</span>
+        </button>
+        <button onclick="speakMessage('నమస్కారం తాతగారు. ఎవరికీ బ్యాంక్ OTP లేదా పాస్‌వర్డ్ చెప్పకండి. ఏదైనా అనుమానం ఉంటే ఇన్నోమిత్ర AI ని అడగండి.', 'Hello Elder. Never share OTP or passwords. Ask InnoMitra AI anytime.')" class="elder-oversized-btn iw-btn-safe py-4 px-5 flex items-center justify-center gap-3">
+          <i class="fa-solid fa-volume-high text-2xl"></i> <span>వాయిస్ సలహా వినండి</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Kid Banner -->
+    <div id="kid-mode-banner" class="hidden iw-card p-4 flex flex-col sm:flex-row items-center justify-between gap-3" style="border-color:var(--accent)">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl">🎮</span>
+        <div>
+          <div class="font-extrabold text-sm iw-text">పిల్లల గేమింగ్ & వెబ్ షీల్డ్ (KID SHIELD)</div>
+          <div class="text-xs iw-muted">ఫేక్ ఫ్రీ-ఫైర్ డైమండ్స్ లింక్స్ & ప్రమాదకర APKలు ఆటోమేటిక్‌గా బ్లాక్ చేయబడతాయి.</div>
+        </div>
+      </div>
+      <button onclick="switchWall('wall1')" class="iw-btn-primary px-4 py-2 text-xs">Firewall చూడండి</button>
+    </div>
+
+    <!-- Youth Banner -->
+    <div id="youth-mode-banner" class="hidden iw-card p-4 flex flex-col sm:flex-row items-center justify-between gap-3" style="border-color:var(--color-warning)">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl">🛡️</span>
+        <div>
+          <div class="font-extrabold text-sm iw-text">యువత యాంటీ-బ్లాక్‌మెయిల్ & మార్ఫింగ్ రక్షణ</div>
+          <div class="text-xs iw-muted">ఫేక్ జాబ్ ఆఫర్లు లేదా ఫోటో మార్ఫింగ్ బెదిరింపులకు భయపడకండి — 1930 సహాయం సిద్ధం.</div>
+        </div>
+      </div>
+      <a href="tel:1930" class="iw-btn-danger px-4 py-2 text-xs"><i class="fa-solid fa-phone mr-1"></i> డయల్ 1930</a>
+    </div>
+
+    <!-- No Signal Banner -->
+    <div id="no-signal-panel" class="hidden iw-card p-4 flex flex-col sm:flex-row items-center justify-between gap-3 iw-badge-warning">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        <div>
+          <div class="font-extrabold text-sm">సిగ్నల్ లేని ప్రాంతం (OFFLINE SOS RELAY ACTIVE)</div>
+          <div class="text-xs opacity-90">ఇంటర్నెట్ లేకపోయినా SMS 112 & ఆఫ్‌లైన్ మోర్స్ వైబ్రేషన్ సిద్ధంగా ఉన్నాయి.</div>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <a href="sms:112?body=SOS%20Emergency%20from%20InnoWalls" class="iw-btn-primary px-3 py-2 text-xs">112 SMS</a>
+        <a href="tel:112" class="iw-btn-danger px-3 py-2 text-xs">112 Call</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DESKTOP TAB NAV ================= -->
+  <nav class="hidden md:block max-w-7xl mx-auto w-full px-5 mt-4">
+    <div class="iw-card p-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar">
+      <button onclick="switchWall('wall4')" data-wall="wall4" class="nav-pill active flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-qrcode"></i> <span data-i18n="wall_trust">వాల్ 4: నమ్మక స్కోర్</span>
+      </button>
+      <button onclick="switchWall('wall1')" data-wall="wall1" class="nav-pill flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-fire"></i> <span data-i18n="wall_firewall">వాల్ 1: ఫైర్‌వాల్</span>
+      </button>
+      <button onclick="switchWall('wall2')" data-wall="wall2" class="nav-pill flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-bell"></i> <span data-i18n="wall_safety">వాల్ 2: భద్రత & SOS</span>
+      </button>
+      <button onclick="switchWall('wall3')" data-wall="wall3" class="nav-pill flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-building-columns"></i> <span data-i18n="wall_fintech">వాల్ 3: బ్యాంక్ రక్షణ</span>
+      </button>
+      <button onclick="switchWall('wall5')" data-wall="wall5" class="nav-pill flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-key"></i> <span data-i18n="wall_privacy">వాల్ 5: గోప్యత</span>
+      </button>
+      <button onclick="switchWall('family')" data-wall="family" class="nav-pill flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-chart-pie"></i> <span data-i18n="nav_family">కుటుంబం & ప్లాట్స్</span>
+      </button>
+      <button onclick="switchWall('studio')" data-wall="studio" class="nav-pill flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="nav_studio">AI థీమ్ & ఫైల్స్</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="max-w-7xl mx-auto w-full px-3 sm:px-5 py-5 flex-1">
+
+    <!-- ============ WALL 4: TRUST SCORE & SCANNER ============ -->
+    <section id="section-wall4" class="wall-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Input + Props -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="iw-card p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="text-lg sm:text-xl font-black iw-text flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved" style="color:var(--color-safe)"></i>
+                <span>Real-Time Trust Score & QR Scanner</span>
+              </h2>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold iw-badge-safe">Regex + Voice</span>
+            </div>
+            <p class="text-xs iw-muted mb-3">ఏదైనా అనుమానాస్పద లింక్, SMS, UPI QR లేదా ఫోన్ నంబర్ పేస్ట్ చేయండి లేదా కెమెరాతో స్కాన్ చేయండి.</p>
+
+            <div id="qr-reader" class="hidden mb-4"></div>
+
+            <textarea id="trust-input" rows="3" class="iw-input w-full p-3 text-sm resize-none mb-3" data-i18n-ph="input_trust_placeholder" placeholder="ఏదైనా లింక్, వెబ్‌సైట్, ఫోన్ నంబర్ లేదా SMS ఇక్కడ పేస్ట్ చేయండి..."></textarea>
+
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="runTrustAnalysis()" class="iw-btn-primary flex-1 py-3 px-4 text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span data-i18n="btn_analyze">వెరిఫై చేయండి</span>
+              </button>
+              <button id="start-qr-btn" class="iw-btn-ghost py-3 px-4 text-sm font-bold flex items-center gap-2">
+                <i class="fa-solid fa-camera" style="color:var(--accent)"></i>
+                <span data-i18n="btn_scan_qr">కెమెరా QR స్కాన్</span>
+              </button>
+              <button id="stop-qr-btn" class="hidden iw-btn-danger py-3 px-4 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-stop"></i>
+                <span data-i18n="btn_stop_scan">కెమెరా ఆపండి</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Demo Prop Cards -->
+          <div class="iw-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold iw-text" data-i18n="props_title">హ్యాకథాన్ జడ్జ్ టెస్ట్ కార్డ్స్:</h3>
+              <a href="qr-props.html" target="_blank" class="text-xs font-bold underline" style="color:var(--accent)">Printable QR Cards ↗</a>
+            </div>
+            <div class="space-y-2.5">
+              <button id="prop-1-btn" class="w-full text-left p-3 iw-card-elevated flex items-center justify-between gap-2 hover:border-red-500">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold" style="color:var(--color-danger)">1. Fake Free-Fire Diamonds Link (Kids Scam)</div>
+                  <div class="text-[11px] iw-muted font-mono truncate">http://free-fire-free-diamonds.top/claim</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold iw-badge-danger shrink-0">Scam Test</span>
+              </button>
+              <button id="prop-2-btn" class="w-full text-left p-3 iw-card-elevated flex items-center justify-between gap-2 hover:border-red-500">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold" style="color:var(--color-danger)">2. Fake SBI KYC SMS (Elders Scam)</div>
+                  <div class="text-[11px] iw-muted font-mono truncate">"Your SBI account is blocked... http://sbi-kyc-update.xyz/verify"</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold iw-badge-danger shrink-0">Scam Test</span>
+              </button>
+              <button id="prop-3-btn" class="w-full text-left p-3 iw-card-elevated flex items-center justify-between gap-2 hover:border-emerald-500">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold" style="color:var(--color-safe)">3. Safe Local Kirana UPI QR (Benchmark)</div>
+                  <div class="text-[11px] iw-muted font-mono truncate">upi://pay?pa=raghavakirana@icici&pn=Raghava%20Kirana</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold iw-badge-safe shrink-0">Safe Test</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gauge + Risk Factor Plot -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="iw-card p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-3 pb-2.5 border-b iw-border">
+              <h3 class="text-sm font-extrabold iw-text" data-i18n="trust_score_label">నమ్మక స్కోర్ విశ్లేషణ</h3>
+              <button onclick="speakMessage(document.getElementById('trust-verdict-title').textContent, document.getElementById('trust-verdict-title').textContent)" class="iw-btn-ghost px-2.5 py-1 text-[11px] font-bold">
+                <i class="fa-solid fa-volume-high mr-1" style="color:var(--accent)"></i> Voice
+              </button>
+            </div>
+
+            <div class="flex flex-col items-center my-2">
+              <div class="trust-gauge">
+                <svg width="150" height="150">
+                  <circle cx="75" cy="75" r="56" stroke="var(--chart-grid)" />
+                  <circle id="trust-gauge-circle" cx="75" cy="75" r="56" stroke="var(--color-safe)" stroke-dasharray="351.86" stroke-dashoffset="10" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="trust-gauge-score" class="text-4xl font-black" style="color:var(--color-safe)">98</span>
+                  <span class="text-[10px] iw-muted font-bold uppercase tracking-wider">/ 100</span>
+                </div>
+              </div>
+              <div id="trust-verdict-title" class="text-lg font-black mt-2 text-center" style="color:var(--color-safe)">సురక్షితం (SAFE)</div>
+            </div>
+
+            <div class="iw-card-elevated p-3 mt-3">
+              <ul id="trust-reasons-list" class="space-y-1.5">
+                <li class="flex items-start gap-2 text-xs iw-text">
+                  <i class="fa-solid fa-circle-check mt-0.5" style="color:var(--color-safe)"></i>
+                  <span>ధృవీకరించబడిన వ్యాపారి UPI ID. ఇది సురక్షితం.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Live Risk Factor Plot -->
+            <div class="mt-4">
+              <div class="text-xs font-extrabold iw-muted uppercase tracking-wider mb-1.5">Live Risk Factor Plot (Hover bars)</div>
+              <div class="chart-box">
+                <canvas id="chart-trust-factors"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WALL 1: FIREWALL & LIVE STREAMING PLOT ============ -->
+    <section id="section-wall1" class="wall-section hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 iw-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-black iw-text" data-i18n="firewall_title">లైవ్ ఫైర్‌వాల్ రక్షణ స్థితి</h2>
+              <p class="text-xs iw-muted" data-i18n="firewall_subtitle">ఫోన్‌లోకి వచ్చే హానికరమైన డేటాను ఆటోమేటిక్‌గా అడ్డుకుంటుంది</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold iw-badge-safe">Active 24/7</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <label class="p-3 iw-card-elevated flex items-center justify-between gap-3 cursor-pointer">
+              <div><div class="text-xs font-extrabold iw-text">Kids Gaming Scam Shield</div><div class="text-[11px] iw-muted">Blocks fake diamonds, UC & mod APKs</div></div>
+              <input type="checkbox" checked class="w-5 h-5 accent-emerald-500">
+            </label>
+            <label class="p-3 iw-card-elevated flex items-center justify-between gap-3 cursor-pointer">
+              <div><div class="text-xs font-extrabold iw-text">Unsafe APK Guard</div><div class="text-[11px] iw-muted">Stops sideloaded OTP-stealing APKs</div></div>
+              <input type="checkbox" checked class="w-5 h-5 accent-emerald-500">
+            </label>
+            <label class="p-3 iw-card-elevated flex items-center justify-between gap-3 cursor-pointer">
+              <div><div class="text-xs font-extrabold iw-text">Adult & Phishing Site Filter</div><div class="text-[11px] iw-muted">Safe browsing for kids & students</div></div>
+              <input type="checkbox" checked class="w-5 h-5 accent-emerald-500">
+            </label>
+          </div>
+
+          <div class="pt-3 border-t iw-border">
+            <label class="text-xs font-extrabold iw-muted block mb-1.5">Test Any App / Domain</label>
+            <div class="flex gap-2">
+              <input id="firewall-test-input" type="text" class="iw-input flex-1 px-3 py-2.5 text-sm" data-i18n-ph="firewall_test_placeholder" placeholder="e.g., hack-diamonds.apk">
+              <button onclick="FirewallManager.testDomain(document.getElementById('firewall-test-input').value)" class="iw-btn-primary px-4 text-xs" data-i18n="firewall_test_btn">Test</button>
+            </div>
+            <div id="firewall-result" class="mt-3"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5">
+          <div class="iw-card p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-sm font-extrabold iw-text">Live Network Traffic Plot</h3>
+                <p class="text-[11px] iw-muted">Streaming allowed vs blocked packets (updates every 2.4s)</p>
+              </div>
+              <div class="text-right">
+                <div id="threats-blocked-counter" class="text-2xl font-black" style="color:var(--color-danger)">47</div>
+                <div class="text-[10px] iw-muted font-bold uppercase">Blocked</div>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="chart-firewall-live"></canvas>
+            </div>
+          </div>
+
+          <div class="iw-card p-5">
+            <h4 class="text-xs font-extrabold iw-muted uppercase tracking-wider mb-2.5">Recent Firewall Events</h4>
+            <div id="firewall-log-list" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WALL 2: PERSONAL SAFETY, SOS & PLOT ============ -->
+    <section id="section-wall2" class="wall-section hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="iw-card p-6 text-center" style="border-color:var(--color-danger)">
+            <h2 class="text-xl font-black iw-text mb-1" data-i18n="safety_title">వ్యక్తిగత రక్షణ & అత్యవసర సహాయం</h2>
+            <p class="text-xs iw-muted mb-5">Dual-tone offline siren + live WhatsApp GPS coordinates + 112 SMS fallback</p>
+            <button onclick="SosManager.triggerEmergency()" class="w-44 h-44 mx-auto rounded-full iw-btn-danger pulse-danger-ring flex flex-col items-center justify-center gap-2 border-4 border-white/40 shadow-2xl">
+              <i class="fa-solid fa-bell text-4xl"></i>
+              <span class="text-lg font-black" data-i18n="btn_sos">SOS</span>
+              <span class="text-[10px] opacity-90">Siren + Live GPS</span>
+            </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+              <a href="#" onclick="window.open(SosManager.getWhatsAppLink(), '_blank'); return false;" class="iw-btn-safe py-3 px-4 text-xs flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Share Live Location
+              </a>
+              <a href="tel:112" class="iw-btn-ghost py-3 px-4 text-xs font-bold flex items-center justify-center gap-2">
+                <i class="fa-solid fa-phone" style="color:var(--color-danger)"></i> Call Police 112
+              </a>
+            </div>
+          </div>
+
+          <div class="iw-card p-5">
+            <h3 class="text-sm font-extrabold iw-text mb-1">Safety Readiness & Signal Plot</h3>
+            <p class="text-[11px] iw-muted mb-2">Updates dynamically with GPS lock & No-Signal Offline queue</p>
+            <div class="chart-box">
+              <canvas id="chart-safety-readiness"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-5">
+          <div class="iw-card p-5 sm:p-6">
+            <h3 class="text-base font-extrabold iw-text mb-1" data-i18n="btn_fake_call">నకిలీ కాల్ ఎస్కేప్ (Fake Call)</h3>
+            <p class="text-xs iw-muted mb-3">Escape uncomfortable situations with a realistic ringtone & Telugu caller dialogue.</p>
+            <select id="fake-call-caller-select" class="iw-input w-full px-3 py-2.5 text-xs mb-3">
+              <option value="Mother (అమ్మ)">Mother (అమ్మ)</option>
+              <option value="Police Inspector (ఇన్‌స్పెక్టర్ రాజేష్)">Police Inspector (ఇన్‌స్పెక్టర్ రాజేష్)</option>
+              <option value="Father (నాన్నగారు)">Father (నాన్నగారు)</option>
+              <option value="Office Boss (ఆఫీస్ బాస్)">Office Boss (ఆఫీస్ బాస్)</option>
+            </select>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="FakeCallSimulator.schedule(document.getElementById('fake-call-caller-select').value, 5)" class="iw-btn-primary py-2.5 text-xs">Ring in 5s</button>
+              <button onclick="FakeCallSimulator.schedule(document.getElementById('fake-call-caller-select').value, 10)" class="iw-btn-ghost py-2.5 text-xs font-bold">Ring in 10s</button>
+            </div>
+            <div id="fake-call-status" class="hidden mt-3 p-2.5 rounded-xl iw-badge-safe text-xs text-center font-bold"></div>
+          </div>
+
+          <div class="iw-card p-5 sm:p-6 space-y-3">
+            <h3 class="text-sm font-extrabold iw-text"><i class="fa-solid fa-shield-cat mr-1.5" style="color:var(--accent)"></i> Anti-Morphing & Cyber Helpline</h3>
+            <p class="text-xs iw-muted">Never pay blackmailers. Save evidence and report immediately.</p>
+            <a href="tel:1930" class="iw-btn-danger w-full py-3 text-xs flex items-center justify-center gap-2">
+              <i class="fa-solid fa-phone"></i> <span data-i18n="safety_helpline">Dial 1930 Cyber Crime</span>
+            </a>
+            <a href="https://cybercrime.gov.in" target="_blank" class="iw-btn-ghost w-full py-2.5 text-xs font-bold flex items-center justify-center gap-2">
+              <i class="fa-solid fa-globe"></i> cybercrime.gov.in
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WALL 3: FINTECH & BANK SHIELD ============ -->
+    <section id="section-wall3" class="wall-section hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="iw-card p-5 sm:p-6 space-y-4">
+            <div>
+              <h2 class="text-lg font-black iw-text" data-i18n="fintech_title">బ్యాంక్, లోన్ & UPI మోసాల నివారణ</h2>
+              <p class="text-xs iw-muted" data-i18n="fintech_desc">Detect fake KYC SMS, 7-day extortion loan apps, and UPI traps</p>
+            </div>
+
+            <div>
+              <label class="text-xs font-bold iw-muted block mb-1">Bank SMS Sender / Mobile Number</label>
+              <div class="flex gap-2">
+                <input id="fintech-sender-input" type="text" class="iw-input flex-1 px-3 py-2.5 text-sm" placeholder="e.g., 9876543210 or VK-SBIINB">
+                <button onclick="FintechManager.testBankSender(document.getElementById('fintech-sender-input').value)" class="iw-btn-primary px-4 text-xs">Check</button>
+              </div>
+              <div class="flex flex-wrap gap-2 mt-2">
+                <button onclick="document.getElementById('fintech-sender-input').value='9876543210';FintechManager.testBankSender('9876543210')" class="iw-btn-ghost px-2.5 py-1 text-[11px] font-bold">Test Fake SIM</button>
+                <button onclick="document.getElementById('fintech-sender-input').value='VK-SBIINB';FintechManager.testBankSender('VK-SBIINB')" class="iw-btn-ghost px-2.5 py-1 text-[11px] font-bold">Test TRAI Header</button>
+              </div>
+              <div id="fintech-result" class="mt-3"></div>
+            </div>
+
+            <div class="pt-3 border-t iw-border">
+              <label class="text-xs font-bold iw-muted block mb-1">Instant Loan App Verifier</label>
+              <div class="flex gap-2">
+                <input id="fintech-loan-input" type="text" class="iw-input flex-1 px-3 py-2.5 text-sm" placeholder="e.g., 7 Days Speed Cash or Cred">
+                <button onclick="FintechManager.verifyLoanApp(document.getElementById('fintech-loan-input').value)" class="iw-btn-danger px-4 text-xs">Verify</button>
+              </div>
+              <div class="flex flex-wrap gap-2 mt-2">
+                <button onclick="document.getElementById('fintech-loan-input').value='7 Days Speed Cash';FintechManager.verifyLoanApp('7 Days Speed Cash')" class="iw-btn-ghost px-2.5 py-1 text-[11px] font-bold">Test Scam Loan</button>
+                <button onclick="document.getElementById('fintech-loan-input').value='Cred';FintechManager.verifyLoanApp('Cred')" class="iw-btn-ghost px-2.5 py-1 text-[11px] font-bold">Test Cred (RBI)</button>
+              </div>
+              <div id="fintech-loan-result" class="mt-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5">
+          <div class="iw-card p-5 sm:p-6">
+            <h3 class="text-sm font-extrabold iw-text mb-1">Fintech Fraud Verification Plot</h3>
+            <p class="text-[11px] iw-muted mb-2">Updates live each time you test a bank sender or loan app</p>
+            <div class="chart-box">
+              <canvas id="chart-fintech-risk"></canvas>
+            </div>
+          </div>
+          <div class="iw-card p-5 iw-badge-warning">
+            <div class="font-extrabold text-sm mb-1"><i class="fa-solid fa-shield-halved mr-1"></i> Golden UPI Rule</div>
+            <p class="text-xs">డబ్బులు స్వీకరించడానికి ఎప్పుడూ UPI PIN అవసరం లేదు! You NEVER enter your UPI PIN to receive money.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WALL 5: PRIVACY & PASSWORD ENTROPY PLOT ============ -->
+    <section id="section-wall5" class="wall-section hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="iw-card p-5 sm:p-6">
+            <h2 class="text-lg font-black iw-text mb-1" data-i18n="privacy_title">గోప్యత & పాస్‌వర్డ్ రక్షణ</h2>
+            <p class="text-xs iw-muted mb-4" data-i18n="privacy_desc">Password entropy analyzer and photo EXIF geotag sanitizer</p>
+
+            <label class="text-xs font-bold iw-muted block mb-1">Test Password Strength (Real-time Entropy Bits)</label>
+            <input id="password-input" type="text" oninput="PrivacyManager.checkPassword(this.value)" class="iw-input w-full px-3 py-2.5 text-sm" placeholder="Type e.g. Shiva@123 or VjW#9mQ!2xLp">
+
+            <div class="w-full h-2.5 rounded-full mt-3 overflow-hidden" style="background:var(--chart-grid)">
+              <div id="pw-strength-bar" class="h-full rounded-full w-0 transition-all duration-300"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs mt-2">
+              <span id="pw-strength-label" class="font-extrabold"></span>
+              <span id="pw-strength-tip" class="font-bold text-[11px]" style="color:var(--color-danger)"></span>
+            </div>
+
+            <div class="mt-5 pt-4 border-t iw-border flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-extrabold iw-text">Need to clean a photo's GPS metadata?</div>
+                <div class="text-[11px] iw-muted">Use the AI File Studio for real canvas EXIF stripping & download.</div>
+              </div>
+              <button onclick="switchWall('studio')" class="iw-btn-primary px-3 py-2 text-xs shrink-0">Open AI Files</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="iw-card p-5 sm:p-6">
+            <h3 class="text-sm font-extrabold iw-text mb-1">Password Entropy Benchmark Plot</h3>
+            <p class="text-[11px] iw-muted mb-2">Live comparison of your password vs industry security baselines</p>
+            <div class="chart-box">
+              <canvas id="chart-password-entropy"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAMILY DASHBOARD: 3 WORKING PLOTS ============ -->
+    <section id="section-family" class="wall-section hidden space-y-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="iw-card p-4">
+          <div class="text-[11px] iw-muted font-bold">Family Score</div>
+          <div class="text-2xl font-black mt-0.5" style="color:var(--color-safe)">96<span class="text-sm iw-muted">/100</span></div>
+        </div>
+        <div class="iw-card p-4">
+          <div class="text-[11px] iw-muted font-bold">Threats Blocked</div>
+          <div id="family-threats-counter" class="text-2xl font-black mt-0.5" style="color:var(--color-danger)">47</div>
+        </div>
+        <div class="iw-card p-4">
+          <div class="text-[11px] iw-muted font-bold">Trust Scans</div>
+          <div id="family-scans-counter" class="text-2xl font-black mt-0.5" style="color:var(--accent)">128</div>
+        </div>
+        <div class="iw-card p-4">
+          <div class="text-[11px] iw-muted font-bold">Active Members</div>
+          <div class="text-2xl font-black mt-0.5 iw-text">4 <span class="text-xs font-bold" style="color:var(--color-safe)">All Safe</span></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 iw-card p-5">
+          <h3 class="text-sm font-extrabold iw-text mb-1">Weekly Cyber Threat Trends Plot</h3>
+          <p class="text-[11px] iw-muted mb-2">Updates immediately as you scan links or block threats</p>
+          <div class="chart-box">
+            <canvas id="chart-family-weekly"></canvas>
+          </div>
+        </div>
+        <div class="lg:col-span-5 iw-card p-5">
+          <h3 class="text-sm font-extrabold iw-text mb-1">Threat Category Donut Plot</h3>
+          <p class="text-[11px] iw-muted mb-2">Hover slices for exact percentages</p>
+          <div class="chart-box">
+            <canvas id="chart-family-donut"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 iw-card p-5">
+          <h3 class="text-sm font-extrabold iw-text mb-1">Household Member Safety Score Plot</h3>
+          <p class="text-[11px] iw-muted mb-2">Ages 11 to 68 in one dashboard</p>
+          <div class="chart-box">
+            <canvas id="chart-family-members"></canvas>
+          </div>
+        </div>
+        <div class="lg:col-span-6 grid grid-cols-2 gap-3">
+          <button onclick="switchUser('arjun')" class="iw-card p-4 text-left hover:border-emerald-500">
+            <div class="flex justify-between items-center mb-2"><span class="text-2xl">👦</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full iw-badge-safe">92%</span></div>
+            <div class="text-sm font-extrabold iw-text">Arjun (11)</div>
+            <div class="text-[11px] iw-muted">Kid Mode · Gaming Shield</div>
+          </button>
+          <button onclick="switchUser('sneha')" class="iw-card p-4 text-left hover:border-emerald-500">
+            <div class="flex justify-between items-center mb-2"><span class="text-2xl">👩</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full iw-badge-safe">98%</span></div>
+            <div class="text-sm font-extrabold iw-text">Sneha (19)</div>
+            <div class="text-[11px] iw-muted">Youth Mode · Anti-Morphing</div>
+          </button>
+          <button onclick="switchUser('ravi')" class="iw-card p-4 text-left hover:border-emerald-500">
+            <div class="flex justify-between items-center mb-2"><span class="text-2xl">👨</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full iw-badge-safe">99%</span></div>
+            <div class="text-sm font-extrabold iw-text">Ravi (42)</div>
+            <div class="text-[11px] iw-muted">Parent Admin · Full Shield</div>
+          </button>
+          <button onclick="switchUser('venkat')" class="iw-card p-4 text-left hover:border-emerald-500">
+            <div class="flex justify-between items-center mb-2"><span class="text-2xl">👴</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full iw-badge-safe">94%</span></div>
+            <div class="text-sm font-extrabold iw-text">Venkat Rao (68)</div>
+            <div class="text-[11px] iw-muted">Elder Mode · Voice Alerts</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AI THEME & FILE STUDIO ============ -->
+    <section id="section-studio" class="wall-section hidden space-y-5">
+      <div class="iw-card p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-xl font-black iw-text flex items-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles" style="color:var(--accent)"></i>
+              <span data-i18n="studio_title">AI థీమ్ & ఫైల్ స్టూడియో</span>
+            </h2>
+            <p class="text-xs iw-muted" data-i18n="studio_subtitle">Switch themes with AI, sanitize uploaded photos/text files, and export live config/CSS/reports</p>
+          </div>
+          <button onclick="InnoMitraAI.toggleVoiceInput()" class="iw-btn-primary px-4 py-2 text-xs flex items-center gap-2 shrink-0">
+            <i class="fa-solid fa-microphone"></i> Speak Theme / File Command
+          </button>
+        </div>
+
+        <!-- Theme Preset Swatches -->
+        <div id="theme-swatches" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-4"></div>
+
+        <!-- Natural Language AI Theme Designer -->
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="ai-theme-prompt" type="text" class="iw-input flex-1 px-3 py-2.5 text-sm" placeholder="Ask AI: 'daylight bright big text for grandfather', 'purple cyber #c084fc', 'calm teal'...">
+          <button onclick="ThemeStudio.generateFromPrompt(document.getElementById('ai-theme-prompt').value)" class="iw-btn-primary px-5 py-2.5 text-xs shrink-0">
+            <i class="fa-solid fa-palette mr-1"></i> Generate Theme with AI
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Real File Scanner & Sanitizer -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="iw-card p-5 sm:p-6">
+            <h3 class="text-sm font-extrabold iw-text mb-1"><i class="fa-solid fa-file-shield mr-1.5" style="color:var(--color-safe)"></i> AI File Scanner & Safe Cleaner</h3>
+            <p class="text-[11px] iw-muted mb-3">Upload any <strong>photo</strong> (real EXIF GPS strip) or <strong>.txt / .csv / .json / .html / .log</strong> file (auto-redacts scam URLs, phones & secrets).</p>
+            <input id="ai-file-upload" type="file" accept="image/*,.txt,.csv,.json,.html,.log,.md,.css,.js" class="hidden">
+            <button onclick="AiFileStudio.triggerFileUpload()" class="w-full py-6 border-2 border-dashed rounded-xl iw-border hover:border-emerald-500 transition flex flex-col items-center gap-1.5">
+              <i class="fa-solid fa-cloud-arrow-up text-3xl" style="color:var(--accent)"></i>
+              <span class="text-xs font-extrabold iw-text">Choose Photo or Text File</span>
+              <span class="text-[10px] iw-muted">100% private in-browser AI inspection</span>
+            </button>
+            <div id="ai-file-scan-output" class="mt-3"></div>
+            <a id="ai-file-download-clean" href="#" download class="hidden iw-btn-safe w-full py-2.5 mt-3 text-xs flex items-center justify-center gap-2">
+              <i class="fa-solid fa-download"></i> Download AI-Cleaned File
+            </a>
+          </div>
+
+          <div class="iw-card p-5">
+            <h3 class="text-sm font-extrabold iw-text mb-1">File Inspection Breakdown Plot</h3>
+            <p class="text-[11px] iw-muted mb-2">Counts clean lines, risky links, phone traps, secrets & EXIF metadata</p>
+            <div class="chart-box">
+              <canvas id="chart-file-scan"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Live File Editor & Exporter -->
+        <div class="lg:col-span-7 iw-card p-5 sm:p-6 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-extrabold iw-text"><i class="fa-solid fa-code mr-1.5" style="color:var(--accent)"></i> AI Live File Editor & Exporter</h3>
+              <p class="text-[11px] iw-muted">Editing: <strong id="ai-editor-filename">innowalls-config.json</strong></p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="AiFileStudio.loadTemplate('config')" class="iw-btn-ghost px-2.5 py-1 text-[11px] font-bold">Config JSON</button>
+              <button onclick="AiFileStudio.loadTemplate('css')" class="iw-btn-ghost px-2.5 py-1 text-[11px] font-bold">Theme CSS</button>
+              <button onclick="AiFileStudio.loadTemplate('report')" class="iw-btn-ghost px-2.5 py-1 text-[11px] font-bold">Report HTML</button>
+            </div>
+          </div>
+
+          <div class="flex gap-2 mb-3">
+            <input id="ai-file-prompt" type="text" class="iw-input flex-1 px-3 py-2 text-xs" placeholder="Ask AI to edit file: 'block evilgambling.xyz', 'switch theme to daylight', 'generate report'...">
+            <button onclick="AiFileStudio.modifyEditorWithAI(document.getElementById('ai-file-prompt').value)" class="iw-btn-primary px-3.5 py-2 text-xs shrink-0">AI Edit</button>
+          </div>
+
+          <textarea id="ai-file-editor" rows="13" class="iw-code w-full p-3 flex-1 min-h-[260px] focus:outline-none"></textarea>
+
+          <div class="flex flex-wrap gap-2.5 mt-3">
+            <button onclick="AiFileStudio.applyEditorLive()" class="iw-btn-primary flex-1 py-2.5 text-xs flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-bolt"></i> Apply Live to App
+            </button>
+            <button onclick="AiFileStudio.downloadEditorFile()" class="iw-btn-ghost flex-1 py-2.5 text-xs font-bold flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-download"></i> Download File
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="iw-subnav py-4 px-5 text-center text-xs iw-muted mt-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span><strong class="iw-text">InnoWalls</strong> — Designed to protect over 1 crore smartphone-using households across Andhra Pradesh.</span>
+      <div class="flex items-center gap-3">
+        <a href="qr-props.html" target="_blank" class="underline" style="color:var(--accent)">QR Props</a>
+        <button onclick="openPitchGuideModal()" class="underline" style="color:var(--accent)">Pitch Guide</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MOBILE BOTTOM NAV ================= -->
+  <nav class="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 px-2 py-1.5">
+    <div class="grid grid-cols-5 gap-1">
+      <button onclick="switchWall('wall4')" data-wall="wall4" class="mobile-nav-btn nav-pill active py-1.5 rounded-xl flex flex-col items-center text-[10px] font-bold"><i class="fa-solid fa-qrcode text-sm mb-0.5"></i>Trust</button>
+      <button onclick="switchWall('wall1')" data-wall="wall1" class="mobile-nav-btn nav-pill py-1.5 rounded-xl flex flex-col items-center text-[10px] font-bold"><i class="fa-solid fa-fire text-sm mb-0.5"></i>Firewall</button>
+      <button onclick="switchWall('wall2')" data-wall="wall2" class="mobile-nav-btn nav-pill py-1.5 rounded-xl flex flex-col items-center text-[10px] font-bold"><i class="fa-solid fa-bell text-sm mb-0.5"></i>SOS</button>
+      <button onclick="switchWall('family')" data-wall="family" class="mobile-nav-btn nav-pill py-1.5 rounded-xl flex flex-col items-center text-[10px] font-bold"><i class="fa-solid fa-chart-pie text-sm mb-0.5"></i>Plots</button>
+      <button onclick="switchWall('studio')" data-wall="studio" class="mobile-nav-btn nav-pill py-1.5 rounded-xl flex flex-col items-center text-[10px] font-bold"><i class="fa-solid fa-wand-magic-sparkles text-sm mb-0.5"></i>AI Studio</button>
+    </div>
+  </nav>
+
+  <!-- ================= FLOATING CHATBOT FAB & DRAWER ================= -->
+  <button onclick="InnoMitraAI.toggleDrawer()" class="chat-fab iw-btn-primary pulse-accent-ring h-14 px-4 rounded-full flex items-center gap-2 text-sm" aria-label="Open InnoMitra AI Chatbot">
+    <i class="fa-solid fa-robot text-lg"></i>
+    <span class="hidden sm:inline font-black">InnoMitra AI</span>
+  </button>
+
+  <aside id="chat-drawer" class="chat-drawer hidden" aria-label="InnoMitra AI Chatbot">
+    <!-- Header -->
+    <div class="px-4 py-3 flex items-center justify-between border-b iw-border" style="background:var(--bg-elevated)">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:var(--accent);color:var(--accent-contrast)">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div>
+          <div class="text-sm font-black iw-text flex items-center gap-1.5">
+            InnoMitra AI <span id="chat-engine-badge" class="text-[9px] px-1.5 py-0.5 rounded-full iw-badge-safe font-bold">Instant AI</span>
+          </div>
+          <div class="text-[10px] iw-muted">Voice AI + Chatbot (తెలుగు & English)</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button id="chat-speak-toggle" onclick="InnoMitraAI.toggleAutoSpeak()" title="Toggle Voice Output" class="iw-btn-ghost w-8 h-8 text-xs flex items-center justify-center"><i class="fa-solid fa-volume-high"></i></button>
+        <button onclick="InnoMitraAI.toggleSettings()" title="Optional Gemini Live API Key" class="iw-btn-ghost w-8 h-8 text-xs flex items-center justify-center"><i class="fa-solid fa-gear"></i></button>
+        <button onclick="InnoMitraAI.toggleDrawer(false)" title="Close" class="iw-btn-ghost w-8 h-8 text-xs flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <!-- Optional Live Gemini API Settings -->
+    <div id="chat-settings-panel" class="hidden px-4 py-2.5 border-b iw-border text-[11px]" style="background:var(--bg-input)">
+      <div class="font-bold iw-text mb-1">Optional: Live Gemini AI Key (Saved locally in browser)</div>
+      <div class="flex gap-1.5">
+        <input id="ai-gemini-key-input" type="password" class="iw-input flex-1 px-2.5 py-1.5 text-[11px]" placeholder="Paste Gemini API key (optional)...">
+        <button onclick="InnoMitraAI.saveApiKey()" class="iw-btn-primary px-3 py-1.5 text-[11px]">Save</button>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5"></div>
+
+    <!-- Quick Prompt Chips -->
+    <div class="px-3 py-2 flex gap-1.5 overflow-x-auto no-scrollbar border-t iw-border">
+      <button onclick="InnoMitraAI.sendMessage('Change theme to daylight')" class="iw-btn-ghost px-2.5 py-1 text-[10px] font-bold whitespace-nowrap">☀️ Daylight Theme</button>
+      <button onclick="InnoMitraAI.sendMessage('Check http://free-fire-free-diamonds.top/claim')" class="iw-btn-ghost px-2.5 py-1 text-[10px] font-bold whitespace-nowrap">🔍 Scan Scam Link</button>
+      <button onclick="InnoMitraAI.sendMessage('Show family threat plots')" class="iw-btn-ghost px-2.5 py-1 text-[10px] font-bold whitespace-nowrap">📊 Show Plots</button>
+      <button onclick="InnoMitraAI.sendMessage('Open AI file studio')" class="iw-btn-ghost px-2.5 py-1 text-[10px] font-bold whitespace-nowrap">📁 Clean File</button>
+      <button onclick="InnoMitraAI.sendMessage('Switch to elder mode')" class="iw-btn-ghost px-2.5 py-1 text-[10px] font-bold whitespace-nowrap">👴 Elder Mode</button>
+    </div>
+
+    <!-- Listening Wave Bar -->
+    <div id="voice-listening-bar" class="hidden px-4 py-2 flex items-center justify-center gap-2 text-xs font-bold iw-badge-danger">
+      <span class="sound-wave-bar w-1 rounded" style="background:var(--color-danger)"></span>
+      <span class="sound-wave-bar w-1 rounded" style="background:var(--color-danger);animation-delay:.18s"></span>
+      <span class="sound-wave-bar w-1 rounded" style="background:var(--color-danger);animation-delay:.35s"></span>
+      <span>Listening (Speak Telugu or English)...</span>
+    </div>
+
+    <!-- Input Row -->
+    <div class="p-3 border-t iw-border flex items-center gap-2" style="background:var(--bg-elevated)">
+      <button id="chat-mic-btn" onclick="InnoMitraAI.toggleVoiceInput()" title="Speak Voice Command" class="iw-btn-ghost w-10 h-10 shrink-0 flex items-center justify-center text-sm" aria-label="Voice Input">
+        <i class="fa-solid fa-microphone"></i>
+      </button>
+      <input id="chat-input" type="text" class="iw-input flex-1 px-3 py-2.5 text-xs" placeholder="Ask or command in Telugu / English...">
+      <button onclick="InnoMitraAI.sendMessage()" class="iw-btn-primary w-10 h-10 shrink-0 flex items-center justify-center text-sm" aria-label="Send">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= MODALS ================= -->
+  <!-- Login Modal -->
+  <div id="login-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="iw-card p-6 sm:p-7 max-w-md w-full relative">
+      <button onclick="closeLoginModal()" class="absolute top-4 right-4 iw-muted hover:opacity-100"><i class="fa-solid fa-xmark text-lg"></i></button>
+      <div class="text-center mb-5">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-2" style="background:var(--accent);color:var(--accent-contrast)"><i class="fa-solid fa-shield-halved text-xl"></i></div>
+        <h3 class="text-xl font-black iw-text" data-i18n="login_title">ఇన్నో వాల్స్ లాగిన్</h3>
+        <p class="text-xs iw-muted" data-i18n="login_subtitle">మీ కుటుంబ భద్రతా ఖాతాలోకి ప్రవేశించండి</p>
+      </div>
+      <div class="mb-4">
+        <div class="text-xs font-bold iw-muted mb-2" data-i18n="login_demo_profiles">డెమో ప్రొఫైల్ ఎంచుకోండి:</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="switchUser('arjun')" class="iw-card-elevated p-2.5 text-left text-xs hover:border-emerald-500"><strong>👦 Arjun (11)</strong><div class="text-[10px] iw-muted">Kid Mode</div></button>
+          <button onclick="switchUser('sneha')" class="iw-card-elevated p-2.5 text-left text-xs hover:border-emerald-500"><strong>👩 Sneha (19)</strong><div class="text-[10px] iw-muted">Youth Mode</div></button>
+          <button onclick="switchUser('ravi')" class="iw-card-elevated p-2.5 text-left text-xs hover:border-emerald-500"><strong>👨 Ravi (42)</strong><div class="text-[10px] iw-muted">Parent Admin</div></button>
+          <button onclick="switchUser('venkat')" class="iw-card-elevated p-2.5 text-left text-xs hover:border-emerald-500"><strong>👴 Venkat (68)</strong><div class="text-[10px] iw-muted">Elder Mode</div></button>
+        </div>
+      </div>
+      <form onsubmit="handleCustomLogin(event)" class="space-y-2.5">
+        <input id="login-email" type="text" value="family@innowalls.in" class="iw-input w-full px-3 py-2 text-xs">
+        <input id="login-password" type="password" value="aptrust2026" class="iw-input w-full px-3 py-2 text-xs">
+        <button type="submit" class="iw-btn-primary w-full py-2.5 text-xs">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SOS Active Modal -->
+  <div id="sos-active-modal" class="fixed inset-0 z-50 bg-red-950/90 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="iw-card p-6 sm:p-8 max-w-md w-full text-center border-4" style="border-color:var(--color-danger)">
+      <div class="w-20 h-20 rounded-full flex items-center justify-center text-3xl mx-auto mb-3 pulse-danger-ring iw-btn-danger"><i class="fa-solid fa-bell"></i></div>
+      <h3 class="text-2xl font-black" style="color:var(--color-danger)">SOS SIREN ACTIVE!</h3>
+      <p class="text-xs iw-muted mt-1">Offline dual-tone alarm & Morse vibration active.</p>
+      <div id="sos-modal-location" class="iw-card-elevated p-3 my-4 text-xs iw-text">Acquiring GPS...</div>
+      <div class="grid grid-cols-2 gap-2.5 mb-3">
+        <a id="sos-whatsapp-btn" href="#" target="_blank" class="iw-btn-safe py-3 text-xs flex items-center justify-center gap-1.5"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a id="sos-sms-btn" href="#" class="iw-btn-primary py-3 text-xs flex items-center justify-center gap-1.5"><i class="fa-solid fa-comment-sms"></i> SMS 112</a>
+      </div>
+      <button onclick="SosManager.silenceEmergency()" class="iw-btn-ghost w-full py-2.5 text-xs font-extrabold"><i class="fa-solid fa-volume-xmark mr-1"></i> Silence Siren</button>
+    </div>
+  </div>
+
+  <!-- Fake Call Modals -->
+  <div id="fake-call-incoming-modal" class="fixed inset-0 z-50 bg-black/95 text-white flex flex-col justify-between p-8 hidden">
+    <div class="text-center pt-12">
+      <div class="w-24 h-24 rounded-full bg-slate-800 mx-auto flex items-center justify-center text-4xl mb-4">👤</div>
+      <h3 id="fake-call-caller-name" class="text-2xl font-extrabold">Mother (అమ్మ)</h3>
+      <p class="text-sm text-emerald-400 animate-pulse mt-1">Incoming Call...</p>
+    </div>
+    <div class="flex justify-around pb-12 max-w-xs mx-auto w-full">
+      <button onclick="FakeCallSimulator.decline()" class="w-20 h-20 rounded-full bg-red-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-phone-slash"></i></button>
+      <button onclick="FakeCallSimulator.accept()" class="w-20 h-20 rounded-full bg-emerald-600 flex items-center justify-center text-2xl animate-bounce"><i class="fa-solid fa-phone"></i></button>
+    </div>
+  </div>
+  <div id="fake-call-active-modal" class="fixed inset-0 z-50 bg-slate-950 text-white flex flex-col justify-between p-8 hidden">
+    <div class="text-center pt-12">
+      <h3 class="text-2xl font-bold">Call Connected</h3>
+      <div class="flex items-center justify-center gap-1.5 my-8">
+        <span class="sound-wave-bar w-1.5 bg-emerald-400 rounded"></span>
+        <span class="sound-wave-bar w-1.5 bg-emerald-400 rounded" style="animation-delay:.2s"></span>
+        <span class="sound-wave-bar w-1.5 bg-emerald-400 rounded" style="animation-delay:.4s"></span>
+      </div>
+    </div>
+    <div class="text-center pb-12">
+      <button onclick="FakeCallSimulator.decline()" class="w-20 h-20 rounded-full bg-red-600 mx-auto flex items-center justify-center text-2xl"><i class="fa-solid fa-phone-slash"></i></button>
+    </div>
+  </div>
+
+  <!-- Pitch Guide Modal -->
+  <div id="pitch-guide-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="iw-card p-6 max-w-xl w-full relative max-h-[85vh] overflow-y-auto">
+      <button onclick="closePitchGuideModal()" class="absolute top-4 right-4 iw-muted"><i class="fa-solid fa-xmark text-lg"></i></button>
+      <h3 class="text-lg font-black iw-text mb-3"><i class="fa-solid fa-trophy mr-1.5" style="color:var(--color-warning)"></i> InnoWalls 2.0 Hackathon Demo Flow</h3>
+      <ol class="list-decimal list-inside space-y-2 text-xs iw-text">
+        <li><strong>Trust Wall + Plot:</strong> Click Prop 1 (Free Fire) → Live gauge drops to Crimson Danger, Risk Factor plot draws, Telugu voice warns.</li>
+        <li><strong>Voice AI & Instant Chatbot:</strong> Tap <strong>InnoMitra AI</strong> → say or type <em>"Change theme to daylight"</em> or <em>"Switch to elder mode"</em>.</li>
+        <li><strong>AI File Studio:</strong> Upload any photo (real EXIF stripped & downloadable) or <code>.txt</code> log (scam links/secrets auto-redacted & plotted). Edit config/CSS/report live!</li>
+        <li><strong>Live Telemetry Plots:</strong> Open Wall 1 Firewall (streaming packets), Wall 3 Fintech risk plot, Wall 5 Password entropy benchmark, and Family Dashboard (3 live charts).</li>
+        <li><strong>Reset:</strong> Tap the circular reset button in the top bar for the next judge!</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Download & Install App Modal -->
+  <div id="download-app-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="iw-card p-6 sm:p-7 max-w-lg w-full relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeDownloadModal()" class="absolute top-4 right-4 iw-muted hover:opacity-100"><i class="fa-solid fa-xmark text-lg"></i></button>
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background:var(--accent);color:var(--accent-contrast)">
+          <i class="fa-solid fa-mobile-screen-button text-2xl"></i>
+        </div>
+        <div>
+          <h3 class="text-xl font-black iw-text">Download & Install InnoWalls</h3>
+          <p class="text-xs iw-muted">Install on Android, iPhone, or Windows PC (Works Offline)</p>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Option 1: Direct PWA Install -->
+        <button id="pwa-install-btn" onclick="triggerPwaInstall()" class="iw-btn-primary w-full py-3 px-4 text-xs flex items-center justify-between gap-3">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-rocket text-base"></i> <strong>Install Native App (PWA)</strong></span>
+          <span id="pwa-install-status" class="text-[10px] opacity-85">Chrome / Edge / Android</span>
+        </button>
+
+        <!-- Option 2: Self-contained single-file offline app -->
+        <a href="./InnoWalls-Offline.html" download="InnoWalls-Offline.html" class="iw-btn-safe w-full py-3 px-4 text-xs flex items-center justify-between gap-3">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-file-arrow-down text-base"></i> <strong>Download Offline App (.html)</strong></span>
+          <span class="text-[10px] opacity-90">1 File · Send via WhatsApp/USB</span>
+        </a>
+
+        <!-- Option 3: Complete ZIP package -->
+        <a href="./InnoWalls-App.zip" download="InnoWalls-App.zip" class="iw-btn-ghost w-full py-3 px-4 text-xs font-bold flex items-center justify-between gap-3">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-file-zipper text-base" style="color:var(--accent)"></i> <strong>Download Full Bundle (.zip)</strong></span>
+          <span class="text-[10px] iw-muted">Includes Windows Launcher + QR Cards</span>
+        </a>
+      </div>
+
+      <div class="iw-card-elevated p-4 mt-4 text-xs space-y-2 iw-text">
+        <div class="font-extrabold" style="color:var(--accent)"><i class="fa-solid fa-circle-info mr-1"></i> Phone Home Screen Install Steps:</div>
+        <p><strong>Android (Chrome):</strong> Tap menu <strong>⋮</strong> → <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</p>
+        <p><strong>iPhone (Safari):</strong> Tap <strong>Share</strong> icon → <strong>"Add to Home Screen"</strong>.</p>
+        <p class="iw-muted text-[11px]">Note: Over local Wi-Fi HTTP, Android Chrome shows "Add to Home screen". For full app-store-style PWA install prompt, deploy to any free HTTPS host (Netlify, Vercel, or Firebase Hosting).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="charts.js"></script>
+  <script src="ai-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
